@@ -4,6 +4,7 @@ import {
   ClientProfileSchema,
   DietitianPublicSummarySchema,
   LinkToDietitianInputSchema,
+  PersonalEstimateSchema,
   UpdateClientProfileInputSchema,
 } from "@fit-sihirbaz/shared";
 import { clientProcedure, dietitianProcedure, router } from "../trpc/trpc";
@@ -26,6 +27,11 @@ export function createClientsRouter(service: ClientsService) {
         }
         throw error;
       }
+    }),
+
+    // Profildeki bilgilerden danışana özel tahmini günlük değerler (bkz. personal-estimate.ts).
+    personalEstimate: clientProcedure.output(PersonalEstimateSchema).query(async ({ ctx }) => {
+      return service.getPersonalEstimate(ctx.user.id);
     }),
 
     updateProfile: clientProcedure

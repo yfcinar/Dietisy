@@ -1,5 +1,10 @@
 import { Injectable } from "@nestjs/common";
-import type { ClientProfile, DietitianPublicSummary, UpdateClientProfileInput } from "@fit-sihirbaz/shared";
+import type {
+  ClientProfile,
+  DietitianPublicSummary,
+  PersonalEstimate,
+  UpdateClientProfileInput,
+} from "@fit-sihirbaz/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { toDietitianPublicSummary } from "../dietitians/dietitians.mapper";
 import {
@@ -9,6 +14,7 @@ import {
   DietitianNotFoundError,
 } from "./clients.errors";
 import { toClientProfile } from "./clients.mapper";
+import { computePersonalEstimate } from "./personal-estimate";
 
 @Injectable()
 export class ClientsService {
@@ -26,6 +32,41 @@ export class ClientsService {
       include: { user: true },
     });
     return toClientProfile(row);
+  }
+
+  // Profildeki veriden danışana özel tahmini günlük değerler (enerji, makro, su...). Kilo olarak
+  // varsa en son ölçüm (ilerleme kaydı), yoksa profildeki kilo kullanılır.
+  async getPersonalEstimate(userId: string, now: Date = new Date()): Promise<PersonalEstimate> {
+    const profile = await this.prisma.clientProfile.upsert({ where: { userId }, update: {}, create: { userId } });
+    const [lastWeight, activePlan] = await Promise.all([
+      this.prisma.progressLog.findFirst({
+        where: { clientId: profile.id, weightKg: { not: null } },
+        orderBy: { logDate: "desc" },
+        select: { weightKg: true, logDate: true },
+      }),
+      this.prisma.dietPlan.findFirst({
+        where: { clientId: profile.id, status: "ACTIVE", targetCalories: { not: null } },
+        orderBy: { startDate: "desc" },
+        select: { targetCalories: true },
+      }),
+    ]);
+
+    const toNumber = (value: unknown) => (value === null || value === undefined ? null : Number(value));
+    const logWeight = toNumber(lastWeight?.weightKg);
+    return computePersonalEstimate({
+      birthDate: profile.birthDate,
+      gender: profile.gender,
+      heightCm: toNumber(profile.heightCm),
+      weightKg: logWeight ?? toNumber(profile.currentWeightKg),
+      weightSource: logWeight !== null ? "PROGRESS_LOG" : "PROFILE",
+      weightDate: logWeight !== null ? (lastWeight?.logDate ?? null) : null,
+      activityLevel: profile.activityLevel,
+      goal: profile.goal,
+      targetWeightKg: toNumber(profile.targetWeightKg),
+      hasMedicalNotes: Boolean(profile.medicalNotes?.trim()),
+      dietitianPlanCalories: activePlan?.targetCalories ?? null,
+      now,
+    });
   }
 
   async updateMyProfile(userId: string, input: UpdateClientProfileInput): Promise<ClientProfile> {
