@@ -16,6 +16,7 @@ import { CertificationUploader } from "@/components/profile/CertificationUploade
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { AccountPrivacyCard } from "@/components/account/AccountPrivacyCard";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -157,6 +158,8 @@ export default function DiyetisyenProfilPage() {
           onUpdated={() => utils.dietitians.getProfile.invalidate()}
         />
       </Card>
+
+      <AccountPrivacyCard />
     </div>
   );
 }

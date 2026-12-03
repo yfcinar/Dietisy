@@ -26,8 +26,11 @@ async function main() {
   }
 }
 
-main().catch((error) => {
-  // eslint-disable-next-line no-console
-  console.error(error);
-  process.exit(1);
-});
+// Redis bağlantıları (BullMQ) açık kalıp süreci asılı bırakmasın diye iş bitince açıkça çıkılır.
+main()
+  .then(() => process.exit(0))
+  .catch((error) => {
+    // eslint-disable-next-line no-console
+    console.error(error);
+    process.exit(1);
+  });

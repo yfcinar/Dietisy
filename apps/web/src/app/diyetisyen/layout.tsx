@@ -2,6 +2,7 @@
 
 import { RequireRole } from "@/components/auth/RequireRole";
 import { EmailVerificationBanner } from "@/components/auth/EmailVerificationBanner";
+import { DeletionPendingBanner } from "@/components/account/DeletionPendingBanner";
 import { DashboardNav } from "@/components/layout/DashboardNav";
 
 const NAV_ITEMS = [
@@ -22,6 +23,7 @@ export default function DiyetisyenLayout({ children }: { children: React.ReactNo
       <div>
         <DashboardNav items={NAV_ITEMS} />
         <EmailVerificationBanner />
+        <DeletionPendingBanner />
         {children}
       </div>
     </RequireRole>

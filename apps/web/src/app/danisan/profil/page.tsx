@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { UpdateProfileInputSchema, type UpdateProfileInput } from "@fit-sihirbaz/shared";
 import { trpc } from "@/lib/trpc";
 import { useAuthStore } from "@/lib/auth-store";
+import { AccountPrivacyCard } from "@/components/account/AccountPrivacyCard";
 import { AvatarUploader } from "@/components/profile/AvatarUploader";
 import { ClientDetailsForm } from "@/components/profile/ClientDetailsForm";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
@@ -82,6 +83,8 @@ export default function DanisanProfilPage() {
       </form>
 
       {profileQuery.data && <ClientDetailsForm profile={profileQuery.data} />}
+
+      <AccountPrivacyCard />
     </div>
   );
 }

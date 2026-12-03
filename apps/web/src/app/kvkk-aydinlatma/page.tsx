@@ -67,6 +67,19 @@ export default function KvkkAydinlatmaPage() {
       <section>
         <h2 className="mb-1 text-lg font-medium text-foreground">6. Saklama süresi</h2>
         <p>Verileriniz, işleme amacının gerektirdiği süre ve yasal saklama yükümlülükleri boyunca saklanır: [SÜRELER].</p>
+        <ul className="mt-2 list-disc space-y-1 pl-5">
+          <li>
+            Hesap silme isteğinden sonra 30 gün bekleme süresi vardır; bu sürede vazgeçebilirsiniz. Süre dolunca kimlik
+            ve iletişim bilgileriniz silinir/anonimleştirilir, ilerleme ölçümleriniz, fotoğraflarınız ve yemek/su
+            günlüğünüz kalıcı olarak silinir.
+          </li>
+          <li>
+            Diyetisyeninizin hazırladığı diyet planları, randevu ve mesaj kayıtları kimliğiniz olmadan diyetisyende
+            saklanabilir. Sipariş ve ödeme kayıtları yasal saklama süresi boyunca tutulur: [YASAL SÜRELER]. Açık rıza
+            kayıtlarınız, rızanın verildiğini ispat amacıyla saklanır.
+          </li>
+          <li>Sağlık verilerinize erişim kayıtları 2 yıl saklanır.</li>
+        </ul>
       </section>
 
       <section>
@@ -75,6 +88,11 @@ export default function KvkkAydinlatmaPage() {
           KVKK m.11 uyarınca; verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, düzeltme, silme veya yok
           etme, aktarıldığı üçüncü kişileri öğrenme, itiraz etme ve zarar halinde tazminat talep etme haklarına
           sahipsiniz. Başvurularınızı [BAŞVURU E-POSTA ADRESİ] üzerinden iletebilirsiniz.
+        </p>
+        <p className="mt-2">
+          Hesabınıza giriş yaptıktan sonra Profilim sayfasından verilerinizin bir kopyasını indirebilir, hesabınızın
+          silinmesini isteyebilir ve (danışan iseniz) sağlık verilerinize kimlerin ne zaman eriştiğini “Verilerime kim
+          baktı?” sayfasından görebilirsiniz.
         </p>
       </section>
     </article>

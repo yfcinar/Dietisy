@@ -28,6 +28,9 @@ API'dedir; web yalnızca arayüzdür. Mobil ve masaüstü sonradan aynı API'yi 
 | Paket | Paket içinde seans hakkı, online / yüz yüze / ikisi, kalan seans, geçerlilik | `appointments`, `packages` |
 | Kayıt | Detaylı danışan profili (meslek, hobi, spor, alerji, kilo, şehir, bütçe...), iki adımlı kayıt | `/kayit`, `ClientDetailsForm` |
 | KVKK | Aydınlatma + koşullar + sağlık verisi açık rızası, sürümlü `ConsentRecord` | `auth.register`, `/kvkk-aydinlatma` |
+| KVKK | Hesap silme: parola + "SİL" onayı, 30 gün bekleme (giriş serbest, vazgeçilebilir), sonra anonimleştirme (kimlik, sağlık/takip verisi, fotoğraflar silinir; plan/mesaj/randevu diyetisyende kimliksiz kalır; sipariş/ödeme ve rıza kayıtları kalır). Diyetisyen: aktif danışan, gelecek randevu veya kalan seans varsa engellenir | `apps/api/src/account`, `AccountPrivacyCard.tsx` |
+| KVKK | Veri indirme (JSON, `account.exportData`) ve sağlık verisi erişim kaydı: diyetisyen okumaları (takip, ilerleme, plan) `DataAccessLog`'a yazılır (10 dk tekrar bastırılır, 2 yıl saklanır), danışan "Verilerime kim baktı?" sayfasından görür | `access-log`, `/danisan/erisim-kayitlari` |
+| KVKK | Günlük saklama işi (BullMQ, 03:30): süresi dolan hesapları anonimleştirir, eski erişim kayıtlarını siler. Elle: `pnpm db:purge-deleted [--dry-run]` | `account/retention.job.ts` |
 | Besin | USDA SR Legacy: 2.469 temel gıda (toplam 2.586) | `pnpm db:import-usda` |
 | Eşleştirme | Danışana özel diyetisyen sıralaması, şeffaf puan + gerekçe | `dietitians/ranking.ts`, `/diyetisyenler` |
 | Vitrin | Danışan değişimi, açık izinle (varsayılan anonim, fotoğrafsız) | `apps/api/src/showcase` |
@@ -61,7 +64,9 @@ ve Türkiye kapsamı doğrulanmadan bağlanmamalı; API anahtarı gerektirir.
 ## Açık işler ve riskler
 
 1. **KVKK metinleri taslaktır** (`/kvkk-aydinlatma`, `/kullanim-kosullari`): hukukçu incelemesi, VERBİS ve gerçek
-   şirket bilgileri şart. Hesap/veri silme akışı **yoktur**. Sağlık verisi erişim audit logu yoktur.
+   şirket bilgileri şart. Hesap silme, veri indirme ve erişim kaydı kodda **vardır** (aşağıdaki tabloya bakın);
+   ancak şu hukuki sorular açıktır: diyetisyende "anonim" kalan plan/mesaj içeriği gerçekten anonim sayılır mı,
+   sağlık kayıtlarının ve sipariş/ödeme kayıtlarının yasal saklama süreleri, VERBİS.
 2. **Ödeme hâlâ mock**; canlıda ödeme kapalıdır. Gerçek sağlayıcı (iyzico/PayTR) için önce plan (CLAUDE.md kural 5).
 3. **Dosyalar yerel diske** yazılıyor (Render'da geçici). Gerçek kullanıcı öncesi R2/S3 şart.
 4. **`dietitians.search` onaysız diyetisyenleri de listeler** (öneriler listelemez). Davranış bilerek mi seçildi,
