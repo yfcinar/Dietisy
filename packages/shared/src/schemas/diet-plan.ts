@@ -230,3 +230,12 @@ export type ApplyDietPlanTemplateResult = z.infer<typeof ApplyDietPlanTemplateRe
 
 export const DeleteDietPlanTemplateInputSchema = z.object({ templateId: z.string().uuid() });
 export type DeleteDietPlanTemplateInput = z.infer<typeof DeleteDietPlanTemplateInputSchema>;
+
+// Diyetisyenin kendi planlarında en sık kullandığı besinler (besin eklerken hızlı seçim için).
+export const FrequentFoodSchema = z.object({
+  id: z.string().uuid(),
+  name: z.string(),
+  calories: z.number(),
+  usageCount: z.number().int(),
+});
+export type FrequentFood = z.infer<typeof FrequentFoodSchema>;

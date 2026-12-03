@@ -6,6 +6,7 @@ import type {
   ApplyDietPlanTemplateResult,
   DietPlanTemplateContent,
   DietPlanTemplateSummary,
+  FrequentFood,
   SaveDietPlanAsTemplateInput,
   UpdateDietPlanMealInput,
   AddDietPlanMealInput,
@@ -352,6 +353,42 @@ export class DietPlansService {
       include: { items: { include: MEAL_ITEM_INCLUDE } },
     });
     return buildMealView(updated);
+  }
+
+  // Diyetisyenin tüm planlarında en çok kullandığı besinler; besin eklerken tek tıkla seçim için.
+  async frequentFoods(dietitianUserId: string, limit = 8): Promise<FrequentFood[]> {
+    const dietitianProfile = await this.getOwnDietitianProfile(dietitianUserId);
+    const grouped = await this.prisma.dietPlanMealItem.groupBy({
+      by: ["foodItemId"],
+      where: {
+        foodItemId: { not: null },
+        dietPlanMeal: { dietPlanDay: { dietPlan: { dietitianId: dietitianProfile.id } } },
+      },
+      _count: { foodItemId: true },
+      orderBy: { _count: { foodItemId: "desc" } },
+      take: limit,
+    });
+    const ids = grouped.flatMap((row) => (row.foodItemId ? [row.foodItemId] : []));
+    if (ids.length === 0) {
+      return [];
+    }
+    const foods = await this.prisma.foodItem.findMany({
+      where: { id: { in: ids } },
+      include: { nutrientData: true },
+    });
+    const byId = new Map(foods.map((food) => [food.id, food]));
+    return grouped.flatMap((row) => {
+      const food = row.foodItemId ? byId.get(row.foodItemId) : undefined;
+      if (!food || !food.nutrientData) return [];
+      return [
+        {
+          id: food.id,
+          name: food.name,
+          calories: Number(food.nutrientData.calories),
+          usageCount: row._count.foodItemId,
+        },
+      ];
+    });
   }
 
   // ── Şablonlar ──────────────────────────────────────────────

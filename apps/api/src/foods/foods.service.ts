@@ -40,7 +40,10 @@ export class FoodsService {
       )
       ${categoryFilter}
       ORDER BY
+        (lower(name) = lower(${input.query}) OR lower(coalesce("nameEn", '')) = lower(${input.query})) DESC,
+        (name ILIKE ${input.query + "%"}) DESC,
         GREATEST(word_similarity(${input.query}, name), word_similarity(${input.query}, coalesce("nameEn", ''))) DESC,
+        length(name) ASC,
         "isVerified" DESC,
         name ASC
       LIMIT ${input.limit}

@@ -17,6 +17,7 @@ import {
   CopyDietPlanDayInputSchema,
   DeleteDietPlanTemplateInputSchema,
   DietPlanTemplateSummarySchema,
+  FrequentFoodSchema,
   SaveDietPlanAsTemplateInputSchema,
   UpdateDietPlanMealInputSchema,
   RemoveDietPlanDayInputSchema,
@@ -176,6 +177,14 @@ export function createDietPlansRouter(service: DietPlansService) {
           mapDietPlanError(error);
         }
       }),
+
+    frequentFoods: dietitianProcedure.output(z.array(FrequentFoodSchema)).query(async ({ ctx }) => {
+      try {
+        return await service.frequentFoods(ctx.user.id);
+      } catch (error) {
+        mapDietPlanError(error);
+      }
+    }),
 
     listTemplates: dietitianProcedure.output(z.array(DietPlanTemplateSummarySchema)).query(async ({ ctx }) => {
       try {

@@ -30,10 +30,17 @@ export function MealItemAdder({ mealId, onAdded }: { mealId: string; onAdded: ()
     { enabled: mode === "FOOD" && query.trim().length > 1 },
   );
   const recipeSearchQuery = trpc.recipes.list.useQuery({ mineOnly: false }, { enabled: mode === "RECIPE" });
+  // Diyetisyenin kendi planlarında en sık kullandığı besinler; arama yapmadan tek tıkla seçilir.
+  const frequentQuery = trpc.dietPlans.frequentFoods.useQuery(undefined, {
+    enabled: mode === "FOOD",
+    staleTime: 60_000,
+  });
+  const utils = trpc.useUtils();
 
   const addItemMutation = trpc.dietPlans.addMealItem.useMutation({
     onSuccess: () => {
       resetSelection();
+      utils.dietPlans.frequentFoods.invalidate();
       onAdded();
     },
     onError: (err) => setError(err.message),
@@ -99,7 +106,39 @@ export function MealItemAdder({ mealId, onAdded }: { mealId: string; onAdded: ()
             placeholder={mode === "FOOD" ? "Besin ara (örn. elma)" : "Tarif ara (örn. çorba)"}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={(event) => {
+              // Enter, ilk arama sonucunu seçer (fareye uzanmadan hızlı ekleme).
+              if (event.key !== "Enter") return;
+              event.preventDefault();
+              const first = mode === "FOOD" ? foodSearchQuery.data?.items[0] : recipeResults[0];
+              if (first) {
+                setSelectedId(first.id);
+                setSelectedName(first.name);
+              }
+            }}
           />
+          {mode === "FOOD" && query.trim().length <= 1 && (frequentQuery.data?.length ?? 0) > 0 && (
+            <div className="mt-2">
+              <p className="mb-1 text-xs text-muted-foreground">Sık kullandıklarınız</p>
+              <div className="flex flex-wrap gap-1.5">
+                {frequentQuery.data?.map((food) => (
+                  <button
+                    key={food.id}
+                    type="button"
+                    data-testid="frequent-food"
+                    title={`${food.calories} kcal/100g · ${food.usageCount} kez kullanıldı`}
+                    onClick={() => {
+                      setSelectedId(food.id);
+                      setSelectedName(food.name);
+                    }}
+                    className="rounded-full border bg-background px-2.5 py-1 text-xs hover:bg-muted"
+                  >
+                    {food.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
           {mode === "FOOD" ? (
             <>
               {foodSearchQuery.isFetching && <p className="mt-1 text-xs text-muted-foreground">Aranıyor...</p>}
@@ -164,6 +203,13 @@ export function MealItemAdder({ mealId, onAdded }: { mealId: string; onAdded: ()
             step="0.1"
             value={quantity}
             onChange={(event) => setQuantity(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                handleAdd();
+              }
+            }}
+            autoFocus
             data-testid="meal-item-quantity"
             className="w-20"
           />

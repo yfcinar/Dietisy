@@ -31,6 +31,10 @@ API'dedir; web yalnızca arayüzdür. Mobil ve masaüstü sonradan aynı API'yi 
 | Besin | USDA SR Legacy: 2.469 temel gıda (toplam 2.586) | `pnpm db:import-usda` |
 | Eşleştirme | Danışana özel diyetisyen sıralaması, şeffaf puan + gerekçe | `dietitians/ranking.ts`, `/diyetisyenler` |
 | Vitrin | Danışan değişimi, açık izinle (varsayılan anonim, fotoğrafsız) | `apps/api/src/showcase` |
+| Diyet yazma | Besin miktarı düzenle/sil, öğün/gün sil, gün kopyala (silme yalnızca taslakta: gönderilmiş planda silmek danışan günlüğünü silerdi), hedefe göre kalori sapması | `diet-plans`, `MealItemRow.tsx` |
+| Diyet yazma | Öğün saati ve danışana not (danışan Diyetlerim'de görür) | `DietPlanMeal.note`, `MealMetaEditor.tsx` |
+| Diyet yazma | Şablonlar: plan yapısı JSON anlık görüntü, şablondan danışan için yeni taslak (silinmiş besinler atlanır) | `DietPlanTemplate`, `TemplatePicker.tsx` |
+| Diyet yazma | Sık kullanılan besin kısayolları, Enter ile ilk sonucu seç/ekle; besin aramasında tam eşleşme ve kısa isim önde | `frequentFoods`, `MealItemAdder.tsx`, `foods.service.ts` |
 
 ## Sıralama algoritması (özet)
 
