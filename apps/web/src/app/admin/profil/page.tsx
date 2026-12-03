@@ -56,7 +56,7 @@ export default function AdminProfilPage() {
 
       <form
         onSubmit={userForm.handleSubmit((values) => updateUserMutation.mutate(values))}
-        className="flex flex-col gap-3 rounded-md border p-4"
+        className="flex flex-col gap-3 rounded-2xl border bg-card p-5 shadow-sm"
       >
         <h2 className="text-sm font-semibold text-foreground">Kişisel Bilgiler</h2>
         <div className="grid grid-cols-2 gap-3">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { MessageCircle } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAuthStore } from "@/lib/auth-store";
 import { Input } from "@/components/ui/input";
@@ -74,7 +75,7 @@ export function MessagesPage({ counterparts }: { counterparts: Counterpart[] }) 
                   <button
                     type="button"
                     onClick={() => startConversationMutation.mutate({ counterpartId: counterpart.id })}
-                    className="w-full rounded-md border px-3 py-1.5 text-left text-sm hover:bg-muted"
+                    className="w-full rounded-xl border bg-card px-3 py-2 text-left text-sm shadow-sm transition-colors hover:border-primary/30 hover:bg-accent"
                   >
                     {counterpart.firstName} {counterpart.lastName}
                   </button>
@@ -86,7 +87,7 @@ export function MessagesPage({ counterparts }: { counterparts: Counterpart[] }) 
 
         <div>
           <p className="mb-2 text-sm font-medium text-foreground">Sohbetler</p>
-          <ul className="divide-y rounded-md border">
+          <ul className="divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
             {conversations.map((conversation) => (
               <li key={conversation.id}>
                 <button
@@ -108,9 +109,17 @@ export function MessagesPage({ counterparts }: { counterparts: Counterpart[] }) 
         </div>
       </div>
 
-      <div className="col-span-2 flex h-[28rem] flex-col rounded-md border">
+      <div className="col-span-2 flex h-[32rem] flex-col rounded-2xl border bg-card shadow-sm">
         {!conversationId ? (
-          <p className="m-auto text-muted-foreground">Bir sohbet seçin veya yeni bir sohbet başlatın.</p>
+          <div className="m-auto flex flex-col items-center gap-3 px-6 text-center">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+              <MessageCircle className="h-7 w-7" />
+            </span>
+            <p className="font-semibold text-foreground">Mesajlaşmaya başla</p>
+            <p className="max-w-xs text-sm text-muted-foreground">
+              Soldan bir sohbet seç veya listeden birini seçerek yeni sohbet başlat.
+            </p>
+          </div>
         ) : (
           <>
             <div className="border-b px-4 py-2 text-sm">

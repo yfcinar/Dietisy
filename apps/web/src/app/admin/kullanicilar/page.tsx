@@ -68,7 +68,7 @@ export default function AdminKullanicilarPage() {
         <QueryErrorNotice message={usersQuery.error.message} onRetry={() => usersQuery.refetch()} />
       )}
 
-      <ul className="divide-y rounded-md border">
+      <ul className="divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
         {usersQuery.data?.items.map((user) => (
           <li key={user.id} className="flex items-center justify-between px-4 py-3">
             <div>

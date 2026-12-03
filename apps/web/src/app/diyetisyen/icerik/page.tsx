@@ -48,7 +48,7 @@ export default function IcerikPage() {
     <div>
       <PageHeader icon={Newspaper} title="Makalelerim" description="Makale yaz, yayınla ve düzenle." />
 
-      <form onSubmit={handleSubmit(onSubmit)} className="mb-8 flex flex-col gap-3 rounded-md border p-4">
+      <form onSubmit={handleSubmit(onSubmit)} className="mb-8 flex flex-col gap-3 rounded-2xl border bg-card p-5 shadow-sm">
         <h2 className="text-sm font-semibold text-foreground">Yeni Makale</h2>
         <div className="space-y-1.5">
           <Label htmlFor="title">Başlık</Label>
@@ -75,7 +75,7 @@ export default function IcerikPage() {
         <QueryErrorNotice message={articlesQuery.error.message} onRetry={() => articlesQuery.refetch()} />
       )}
 
-      <ul className="divide-y rounded-md border">
+      <ul className="divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
         {articlesQuery.data?.map((article) => (
           <li key={article.id} className="flex items-center justify-between px-4 py-3">
             <div>

@@ -45,13 +45,14 @@ export default function GunlukPage() {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <Button variant="outline" size="icon" aria-label="Önceki gün" onClick={() => setDate(shiftDateString(date, -1))}>
+    <div className="space-y-5">
+      <div className="flex items-center justify-between rounded-2xl border bg-gradient-to-br from-accent/80 via-accent/30 to-background p-4 sm:p-5">
+        <Button variant="outline" size="icon" aria-label="Önceki gün" className="bg-background" onClick={() => setDate(shiftDateString(date, -1))}>
           <ChevronLeft />
         </Button>
         <div className="text-center">
-          <h1 className="text-lg font-semibold capitalize text-foreground">{formatDateTr(date)}</h1>
+          <p className="text-xs font-semibold uppercase tracking-wide text-primary">Günlüğüm</p>
+          <h1 className="text-xl font-bold capitalize tracking-tight text-foreground">{formatDateTr(date)}</h1>
           {date === today ? (
             <p className="text-xs text-muted-foreground">Bugün</p>
           ) : (

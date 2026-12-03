@@ -83,7 +83,7 @@ export default function AdminKaynaklarPage() {
         <span className="font-medium">Makale Yönetimi</span> sekmesinden yönetilir.
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="mb-8 flex flex-col gap-3 rounded-md border p-4">
+      <form onSubmit={handleSubmit(onSubmit)} className="mb-8 flex flex-col gap-3 rounded-2xl border bg-card p-5 shadow-sm">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold text-foreground">
             {editingId ? "Kaynağı Düzenle" : "Yeni Kaynak Ekle"}
@@ -131,7 +131,7 @@ export default function AdminKaynaklarPage() {
       {listQuery.isLoading && <Skeleton className="h-40 rounded-lg" />}
 
       {!listQuery.isLoading && listQuery.data && listQuery.data.length > 0 && (
-        <ul className="divide-y rounded-md border">
+        <ul className="divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
           {listQuery.data.map((item) => (
             <li key={item.id} className="flex items-center justify-between gap-4 px-4 py-3">
               <div className="min-w-0">

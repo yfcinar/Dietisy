@@ -24,7 +24,7 @@ export default function AdminIcerikPage() {
         <QueryErrorNotice message={articlesQuery.error.message} onRetry={() => articlesQuery.refetch()} />
       )}
 
-      <ul className="divide-y rounded-md border">
+      <ul className="divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
         {articlesQuery.data?.map((article) => (
           <li key={article.id} className="flex items-center justify-between px-4 py-3">
             <div>

@@ -33,7 +33,7 @@ export default function ErisimKayitlariPage() {
       {entries.length === 0 ? (
         <EmptyState title="Henüz erişim kaydı yok" description="Diyetisyeniniz verilerinize baktığında burada görünür." />
       ) : (
-        <ul className="divide-y rounded-md border">
+        <ul className="divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
           {entries.map((entry) => (
             <li key={entry.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
               <span>

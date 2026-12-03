@@ -92,7 +92,7 @@ export default function AdminReferansDegerleriPage() {
         kullanıcı arayüzünde bu değerler otomatik olarak &quot;Doğrulanmamış&quot; etiketiyle gösterilir.
       </p>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="mb-8 flex flex-col gap-3 rounded-md border p-4">
+      <form onSubmit={handleSubmit(onSubmit)} className="mb-8 flex flex-col gap-3 rounded-2xl border bg-card p-5 shadow-sm">
         <h2 className="text-sm font-semibold text-foreground">Referans Değer Ekle / Düzenle</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <div className="space-y-1.5">
@@ -187,7 +187,7 @@ export default function AdminReferansDegerleriPage() {
         <QueryErrorNotice message={listQuery.error.message} onRetry={() => listQuery.refetch()} />
       )}
 
-      <ul className="divide-y rounded-md border">
+      <ul className="divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
         {listQuery.data?.map((item) => (
           <li key={item.id} className="flex items-center justify-between px-4 py-3">
             <div>

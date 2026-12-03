@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { ClipboardList, Clock, Utensils } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { trpc } from "@/lib/trpc";
 import { MEAL_TYPE_LABELS, TotalsBadge } from "@/components/diet-plans/diet-plan-ui";
 import { EmptyState } from "@/components/EmptyState";
@@ -64,40 +66,47 @@ export default function DiyetlerimPage() {
         </div>
       )}
 
-      <Card className="mb-6 p-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-lg font-semibold text-foreground">{plan.title}</h1>
-              <Badge variant={plan.status === "ACTIVE" ? "success" : "secondary"}>
-                {plan.status === "ACTIVE" ? "Aktif" : "Tamamlandı"}
-              </Badge>
+      <PageHeader
+        icon={ClipboardList}
+        title={plan.title}
+        description={`${plan.startDate}${plan.endDate ? ` – ${plan.endDate}` : ""} · Hedef: ${plan.targetCalories ?? "-"} kcal`}
+        actions={
+          <>
+            <Badge variant={plan.status === "ACTIVE" ? "success" : "secondary"}>
+              {plan.status === "ACTIVE" ? "Aktif" : "Tamamlandı"}
+            </Badge>
+            <div className="rounded-xl border bg-background/80 px-3 py-2 text-right">
+              <p className="text-xs font-semibold uppercase text-muted-foreground">Plan toplamı</p>
+              <TotalsBadge totals={plan.totals} />
             </div>
-            <p className="text-sm text-muted-foreground">
-              {plan.startDate}
-              {plan.endDate ? ` – ${plan.endDate}` : ""} · Hedef: {plan.targetCalories ?? "-"} kcal
-            </p>
-          </div>
-          <div className="text-right">
-            <p className="text-sm font-medium text-foreground">Plan Toplamı</p>
-            <TotalsBadge totals={plan.totals} />
-          </div>
-        </div>
-      </Card>
+          </>
+        }
+      />
 
       {plan.days.map((day) => (
-        <Card key={day.id} className="mb-4 p-4">
-          <div className="mb-2 flex items-center justify-between">
-            <h2 className="font-medium text-foreground">Gün {day.dayNumber}</h2>
+        <Card key={day.id} className="mb-5 p-5">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="flex items-center gap-3 text-lg font-semibold text-foreground">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
+                {day.dayNumber}
+              </span>
+              Gün {day.dayNumber}
+            </h2>
             <TotalsBadge totals={day.totals} />
           </div>
 
           {day.meals.map((meal) => (
-            <div key={meal.id} className="mb-3 rounded-md bg-muted/50 p-3">
-              <div className="mb-1 flex items-center justify-between">
-                <p className="text-sm font-medium text-foreground">
+            <div key={meal.id} className="mb-3 rounded-xl border-l-4 border-primary/60 bg-muted/40 p-4">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <p className="flex items-center gap-2 font-semibold text-foreground">
+                  <Utensils className="h-4 w-4 text-primary" />
                   {MEAL_TYPE_LABELS[meal.mealType]}
-                  {meal.plannedTime ? ` · ${meal.plannedTime}` : ""}
+                  {meal.plannedTime && (
+                    <span className="flex items-center gap-1 text-sm font-normal text-muted-foreground">
+                      <Clock className="h-3.5 w-3.5" />
+                      {meal.plannedTime}
+                    </span>
+                  )}
                 </p>
                 <TotalsBadge totals={meal.totals} />
               </div>

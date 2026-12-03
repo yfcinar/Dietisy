@@ -1,6 +1,8 @@
 "use client";
 
 import { useParams } from "next/navigation";
+import { FilePenLine, UserRound } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import Link from "next/link";
 import { trpc } from "@/lib/trpc";
 import { WeightChart } from "@/components/WeightChart";
@@ -36,30 +38,31 @@ export default function DanisanDetayPage() {
 
   return (
     <div>
-      <div className="mb-6 flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-semibold text-foreground">
-            {client ? `${client.firstName} ${client.lastName}` : "Danışan"}
-          </h1>
-          {client && <p className="text-sm text-muted-foreground">{client.email}</p>}
-        </div>
-        <div className="flex flex-col items-end gap-2">
-          <Button asChild>
-            <Link href={`/diyetisyen/danisanlar/${clientId}/plan-olustur`}>Plan Oluştur / Düzenle</Link>
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={requestConsentMutation.isLoading || requestConsentMutation.isSuccess}
-            onClick={() => requestConsentMutation.mutate({ clientId })}
-          >
-            {requestConsentMutation.isSuccess ? "İzin isteği gönderildi" : "Vitrin izni iste"}
-          </Button>
-          {requestConsentMutation.error && (
-            <p className="max-w-xs text-right text-xs text-destructive">{requestConsentMutation.error.message}</p>
-          )}
-        </div>
-      </div>
+      <PageHeader
+        icon={UserRound}
+        title={client ? `${client.firstName} ${client.lastName}` : "Danışan"}
+        description={client?.email}
+        actions={
+          <>
+            <Button asChild>
+              <Link href={`/diyetisyen/danisanlar/${clientId}/plan-olustur`}>
+                <FilePenLine className="mr-2 h-4 w-4" />
+                Plan oluştur / düzenle
+              </Link>
+            </Button>
+            <Button
+              variant="outline"
+              disabled={requestConsentMutation.isLoading || requestConsentMutation.isSuccess}
+              onClick={() => requestConsentMutation.mutate({ clientId })}
+            >
+              {requestConsentMutation.isSuccess ? "İzin isteği gönderildi" : "Vitrin izni iste"}
+            </Button>
+          </>
+        }
+      />
+      {requestConsentMutation.error && (
+        <p className="-mt-4 mb-6 text-sm text-destructive">{requestConsentMutation.error.message}</p>
+      )}
 
       {(clientsQuery.isError || progressQuery.isError || plansQuery.isError) && (
         <QueryErrorNotice
@@ -77,7 +80,7 @@ export default function DanisanDetayPage() {
         {plansQuery.data && plansQuery.data.length === 0 && (
           <EmptyState title="Henüz bir plan oluşturulmadı" />
         )}
-        <ul className="divide-y rounded-md border">
+        <ul className="divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
           {plansQuery.data?.map((plan) => (
             <li key={plan.id} className="flex items-center justify-between px-4 py-3">
               <div>

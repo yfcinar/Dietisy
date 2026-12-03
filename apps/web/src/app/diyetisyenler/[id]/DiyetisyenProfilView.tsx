@@ -3,7 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { Star } from "lucide-react";
+import { BadgeCheck, Briefcase, MapPin, Package, Star } from "lucide-react";
+import { resolveAvatarUrl } from "@/components/profile/AvatarUploader";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { SESSION_MODE_LABELS } from "@fit-sihirbaz/shared";
 import { TransformationsSection } from "@/components/showcase/TransformationsSection";
 import { trpc } from "@/lib/trpc";
@@ -60,56 +62,160 @@ export function DiyetisyenProfilView() {
   const dietitian = dietitianQuery.data;
 
   return (
-    <div className="mx-auto max-w-2xl">
-      <div className="mb-8">
-        <div className="flex items-center gap-2">
-          <h1 className="text-2xl font-semibold text-foreground">
-            {dietitian.firstName} {dietitian.lastName}
-          </h1>
-          {dietitian.verificationStatus === "VERIFIED" && <Badge variant="success">Onaylı</Badge>}
-        </div>
-        {dietitian.title && <p className="text-muted-foreground">{dietitian.title}</p>}
-        {dietitian.averageRating !== null && (
-          <p className="mt-1 flex items-center gap-1 text-sm text-muted-foreground">
-            <Star className="h-3.5 w-3.5 fill-warning text-warning" />
-            {dietitian.averageRating.toFixed(1)}
-          </p>
-        )}
-        {dietitian.specialties.length > 0 && (
-          <div className="mt-3 flex flex-wrap gap-2">
-            {dietitian.specialties.map((specialty) => (
-              <Badge key={specialty} variant="secondary">
-                {specialty}
-              </Badge>
-            ))}
+    <div className="grid gap-8 lg:grid-cols-3">
+      <div className="space-y-8 lg:col-span-2">
+        {/* Profil kartı */}
+        <Card className="relative overflow-hidden">
+          <div className="h-28 bg-gradient-to-br from-primary to-primary/60" />
+          <div className="px-6 pb-6">
+            <div className="-mt-12 flex flex-wrap items-end gap-4">
+              <Avatar className="h-24 w-24 border-4 border-card shadow-md">
+                {dietitian.avatarUrl && <AvatarImage src={resolveAvatarUrl(dietitian.avatarUrl) ?? undefined} alt="" />}
+                <AvatarFallback className="bg-primary/10 text-3xl font-semibold text-primary">
+                  {dietitian.firstName[0]}
+                </AvatarFallback>
+              </Avatar>
+              <div className="min-w-0 pb-1">
+                <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground">
+                  {dietitian.firstName} {dietitian.lastName}
+                  {dietitian.verificationStatus === "VERIFIED" && (
+                    <BadgeCheck className="h-6 w-6 text-primary" aria-label="Onaylı diyetisyen" />
+                  )}
+                </h1>
+                {dietitian.title && <p className="text-muted-foreground">{dietitian.title}</p>}
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground">
+              {dietitian.averageRating !== null && (
+                <span className="flex items-center gap-1 font-medium text-foreground">
+                  <Star className="h-4 w-4 fill-warning text-warning" />
+                  {dietitian.averageRating.toFixed(1)}
+                  <span className="font-normal text-muted-foreground">({reviewsQuery.data?.length ?? 0} yorum)</span>
+                </span>
+              )}
+              {dietitian.city && (
+                <span className="flex items-center gap-1">
+                  <MapPin className="h-4 w-4" />
+                  {dietitian.city}
+                </span>
+              )}
+              {dietitian.yearsOfExperience !== null && (
+                <span className="flex items-center gap-1">
+                  <Briefcase className="h-4 w-4" />
+                  {dietitian.yearsOfExperience} yıl deneyim
+                </span>
+              )}
+            </div>
+
+            {dietitian.specialties.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-2">
+                {dietitian.specialties.map((specialty) => (
+                  <Badge key={specialty} variant="secondary">
+                    {specialty}
+                  </Badge>
+                ))}
+              </div>
+            )}
+            {dietitian.bio && (
+              <div className="mt-5 border-t pt-5">
+                <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">Hakkında</h2>
+                <p className="whitespace-pre-line text-foreground/90">{dietitian.bio}</p>
+              </div>
+            )}
           </div>
-        )}
-        {dietitian.bio && <p className="mt-4 whitespace-pre-line text-foreground/90">{dietitian.bio}</p>}
+        </Card>
+
+        <TransformationsSection dietitianId={params.id} />
+
+        <section>
+          <h2 className="mb-3 text-lg font-semibold text-foreground">Yorumlar</h2>
+
+          {canReview && (
+            <form
+              onSubmit={handleReviewSubmit}
+              className="mb-6 flex flex-col gap-3 rounded-2xl border bg-card p-5 shadow-sm"
+            >
+              <div className="space-y-1.5">
+                <Label>Puan</Label>
+                <Select value={String(rating)} onValueChange={(value) => setRating(Number(value))}>
+                  <SelectTrigger className="w-40">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {[5, 4, 3, 2, 1].map((value) => (
+                      <SelectItem key={value} value={String(value)}>
+                        {value} yıldız
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="comment">Yorum (opsiyonel)</Label>
+                <Textarea id="comment" rows={3} value={comment} onChange={(event) => setComment(event.target.value)} />
+              </div>
+              {reviewError && <p className="text-sm text-destructive">{reviewError}</p>}
+              <Button type="submit" disabled={createReviewMutation.isLoading} className="self-start">
+                {createReviewMutation.isLoading ? "Gönderiliyor..." : "Yorumu Gönder"}
+              </Button>
+            </form>
+          )}
+
+          {reviewsQuery.data && reviewsQuery.data.length === 0 && <EmptyState title="Henüz yorum yapılmamış" />}
+          <ul className="space-y-3">
+            {reviewsQuery.data?.map((review) => (
+              <li key={review.id} className="rounded-2xl border bg-card p-4 shadow-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-medium text-foreground">
+                    {review.clientFirstName} {review.clientLastName}
+                  </span>
+                  <div className="flex">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className={i < review.rating ? "h-4 w-4 fill-warning text-warning" : "h-4 w-4 text-muted-foreground/30"}
+                      />
+                    ))}
+                  </div>
+                </div>
+                {review.comment && <p className="mt-2 text-sm text-foreground/90">{review.comment}</p>}
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
 
-      <TransformationsSection dietitianId={params.id} />
-
-      <h2 className="mb-3 text-lg font-semibold text-foreground">Paketler</h2>
-      {packagesQuery.data && packagesQuery.data.items.length === 0 && (
-        <EmptyState title="Aktif paket yok" description="Bu diyetisyenin şu anda aktif bir paketi yok." />
-      )}
-      <div className="space-y-3">
+      {/* Paketler: büyük ekranda sağda sabit */}
+      <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+        <h2 className="text-lg font-semibold text-foreground">Paketler</h2>
+        {packagesQuery.data && packagesQuery.data.items.length === 0 && (
+          <EmptyState icon={Package} title="Aktif paket yok" description="Bu diyetisyenin şu anda aktif bir paketi yok." />
+        )}
         {packagesQuery.data?.items.map((pkg) => (
-          <Card key={pkg.id} className="p-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="font-medium text-foreground">{pkg.title}</p>
-                <p className="text-sm text-muted-foreground">
-                  {pkg.durationDays} gün{pkg.sessionCount ? ` · ${pkg.sessionCount} görüşme` : ""} · {SESSION_MODE_LABELS[pkg.sessionMode]}
-                </p>
-              </div>
-              <p className="text-lg font-semibold text-foreground">
-                {pkg.price} {pkg.currency}
+          <Card key={pkg.id} className="space-y-3 p-5 transition-shadow hover:shadow-lg hover:shadow-primary/10">
+            <div className="flex items-start justify-between gap-3">
+              <p className="font-semibold text-foreground">{pkg.title}</p>
+              <p className="shrink-0 text-xl font-bold text-foreground">
+                {pkg.price} <span className="text-xs font-medium text-muted-foreground">{pkg.currency}</span>
               </p>
             </div>
-            {pkg.description && <p className="mt-2 text-sm text-muted-foreground">{pkg.description}</p>}
+            <div className="flex flex-wrap gap-1.5">
+              <Badge variant="outline" className="font-normal">
+                {pkg.durationDays} gün
+              </Badge>
+              {pkg.sessionCount ? (
+                <Badge variant="outline" className="font-normal">
+                  {pkg.sessionCount} görüşme
+                </Badge>
+              ) : null}
+              <Badge variant="outline" className="font-normal">
+                {SESSION_MODE_LABELS[pkg.sessionMode]}
+              </Badge>
+            </div>
+            {pkg.description && <p className="text-sm text-muted-foreground">{pkg.description}</p>}
             {isClient ? (
-              <Button asChild className="mt-3 w-full">
+              <Button asChild className="w-full">
                 <Link href={`/danisan/satin-al/${pkg.id}`}>Satın Al</Link>
               </Button>
             ) : (
@@ -117,73 +223,14 @@ export function DiyetisyenProfilView() {
                 type="button"
                 disabled
                 title="Satın almak için danışan hesabıyla giriş yapmalısınız"
-                className="mt-3 w-full"
+                className="w-full"
               >
                 Satın Al
               </Button>
             )}
           </Card>
         ))}
-      </div>
-
-      <h2 className="mb-3 mt-8 text-lg font-semibold text-foreground">Yorumlar</h2>
-
-      {canReview && (
-        <form onSubmit={handleReviewSubmit} className="mb-6 flex flex-col gap-3 rounded-md border p-4">
-          <div className="space-y-1.5">
-            <Label>Puan</Label>
-            <Select value={String(rating)} onValueChange={(value) => setRating(Number(value))}>
-              <SelectTrigger className="w-40">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {[5, 4, 3, 2, 1].map((value) => (
-                  <SelectItem key={value} value={String(value)}>
-                    {value} yıldız
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="comment">Yorum (opsiyonel)</Label>
-            <Textarea
-              id="comment"
-              rows={3}
-              value={comment}
-              onChange={(event) => setComment(event.target.value)}
-            />
-          </div>
-          {reviewError && <p className="text-sm text-destructive">{reviewError}</p>}
-          <Button type="submit" disabled={createReviewMutation.isLoading} className="self-start">
-            {createReviewMutation.isLoading ? "Gönderiliyor..." : "Yorumu Gönder"}
-          </Button>
-        </form>
-      )}
-
-      {reviewsQuery.data && reviewsQuery.data.length === 0 && (
-        <EmptyState title="Henüz yorum yapılmamış" />
-      )}
-      <ul className="space-y-3">
-        {reviewsQuery.data?.map((review) => (
-          <li key={review.id} className="rounded-md border p-4">
-            <div className="flex items-center gap-2">
-              <div className="flex">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star
-                    key={i}
-                    className={i < review.rating ? "h-4 w-4 fill-warning text-warning" : "h-4 w-4 text-muted-foreground/30"}
-                  />
-                ))}
-              </div>
-              <span className="text-sm text-muted-foreground">
-                {review.clientFirstName} {review.clientLastName}
-              </span>
-            </div>
-            {review.comment && <p className="mt-1 text-sm text-foreground/90">{review.comment}</p>}
-          </li>
-        ))}
-      </ul>
+      </aside>
     </div>
   );
 }

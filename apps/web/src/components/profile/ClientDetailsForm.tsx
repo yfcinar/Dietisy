@@ -111,7 +111,7 @@ export function ClientDetailsForm({
   return (
     <form
       onSubmit={form.handleSubmit((values) => mutation.mutate(values))}
-      className="flex flex-col gap-3 rounded-md border p-4"
+      className="flex flex-col gap-3 rounded-2xl border bg-card p-5 shadow-sm"
     >
       <h2 className="text-sm font-semibold text-foreground">{title}</h2>
       <p className="text-xs text-muted-foreground">

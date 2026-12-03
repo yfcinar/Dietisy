@@ -64,7 +64,7 @@ export default function TariflerPage() {
     <div>
       <PageHeader icon={ChefHat} title="Tariflerim" description="Kendi tariflerini ekle; diyet planlarında kullan." />
 
-      <form onSubmit={handleSubmit(onSubmit)} className="mb-8 flex flex-col gap-3 rounded-md border p-4">
+      <form onSubmit={handleSubmit(onSubmit)} className="mb-8 flex flex-col gap-3 rounded-2xl border bg-card p-5 shadow-sm">
         <h2 className="text-sm font-semibold text-foreground">Yeni Tarif</h2>
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1.5">
@@ -130,7 +130,7 @@ export default function TariflerPage() {
         <QueryErrorNotice message={recipesQuery.error.message} onRetry={() => recipesQuery.refetch()} />
       )}
 
-      <ul className="divide-y rounded-md border">
+      <ul className="divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
         {recipesQuery.data?.map((recipe) => (
           <li key={recipe.id} className="px-4 py-3">
             <div className="flex items-center gap-2">

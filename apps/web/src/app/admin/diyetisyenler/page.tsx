@@ -31,7 +31,7 @@ export default function AdminDiyetisyenlerPage() {
         <QueryErrorNotice message={dietitiansQuery.error.message} onRetry={() => dietitiansQuery.refetch()} />
       )}
 
-      <ul className="divide-y rounded-md border">
+      <ul className="divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
         {dietitiansQuery.data?.map((dietitian) => (
           <li key={dietitian.id} className="flex items-start justify-between gap-4 px-4 py-3">
             <div className="min-w-0 flex-1">
