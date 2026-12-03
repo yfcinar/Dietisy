@@ -1,23 +1,51 @@
 import Link from "next/link";
-import { ClipboardList, LineChart, MessageCircle, Search, Sparkles, UserPlus, Utensils } from "lucide-react";
+import {
+  CalendarCheck,
+  ClipboardList,
+  Droplets,
+  FileText,
+  LineChart,
+  MessageCircle,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
+import { LandingHero } from "@/components/landing/LandingHero";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-const FEATURES = [
+const CLIENT_FEATURES = [
   {
     icon: ClipboardList,
-    title: "Kişiselleştirilmiş Diyet Planları",
-    description: "Diyetisyeniniz size özel öğün planları oluşturur, kalori ve makro hedeflerinizi takip eder.",
+    title: "Kişiselleştirilmiş diyet planları",
+    description: "Diyetisyenin sana özel öğün planı yazar; planın “Diyetlerim” sayfana düşer.",
+  },
+  {
+    icon: Droplets,
+    title: "Günlük öğün ve su takibi",
+    description: "Yedim / yemedim işaretle, su ekle. Diyetisyenin girdiğin her değeri görür ve yorum bırakır.",
   },
   {
     icon: LineChart,
-    title: "İlerleme Takibi",
-    description: "Kilo, ölçüm ve fotoğraflarınızı düzenli olarak kaydedin, zaman içindeki değişiminizi görün.",
+    title: "Sana özel tahmini değerler",
+    description: "Boy, kilo ve hedefine göre kalori, makro ve su tahminini; hangi adımın ne kadar güvenilir olduğuyla birlikte gör.",
+  },
+];
+
+const DIETITIAN_FEATURES = [
+  {
+    icon: Users,
+    title: "Danışan takibi",
+    description: "Danışanlarının günlük kayıtlarını, uyum yüzdesini ve ölçüm geçmişini tek ekranda izle.",
   },
   {
-    icon: MessageCircle,
-    title: "Diyetisyeninizle Mesajlaşma",
-    description: "Sorularınızı doğrudan diyetisyeninize sorun, randevu alın, ilerlemenizi birlikte değerlendirin.",
+    icon: FileText,
+    title: "Hızlı diyet yazma",
+    description: "Sık kullandığın besinler, gün kopyalama ve şablonlarla planı dakikalar içinde hazırla, tek tıkla gönder.",
+  },
+  {
+    icon: CalendarCheck,
+    title: "Paket, randevu ve mesaj",
+    description: "Seans haklı paketler sat, randevuları ve mesajlaşmayı aynı panelden yönet.",
   },
 ];
 
@@ -27,62 +55,71 @@ const STEPS = [
   { title: "Planını takip et", description: "Diyet planını, randevularını ve ilerlemeni tek yerden yönet." },
 ];
 
+const TRUST = [
+  "Onay sürecinden geçen diyetisyenler",
+  "Ücretsiz danışan kaydı",
+  "Sağlık verin açık rızanla işlenir; istediğin an indir veya sil",
+];
+
+function FeatureGrid({ title, items }: { title: string; items: typeof CLIENT_FEATURES }) {
+  return (
+    <div>
+      <h3 className="mb-4 text-lg font-semibold text-foreground">{title}</h3>
+      <div className="grid gap-4">
+        {items.map((feature) => (
+          <Card
+            key={feature.title}
+            className="group border-border/60 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/5"
+          >
+            <CardHeader className="flex-row items-center gap-3 space-y-0 pb-2">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                <feature.icon className="h-5 w-5" />
+              </div>
+              <CardTitle className="text-base">{feature.title}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground">{feature.description}</p>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function LandingPage() {
   return (
-    <div className="flex flex-col gap-24 py-4">
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden rounded-3xl border bg-gradient-to-b from-accent/60 via-accent/20 to-background px-6 py-20 text-center sm:py-28">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_50%_0%,hsl(var(--primary)/0.18),transparent)]"
-        />
-        <div className="mx-auto flex max-w-2xl flex-col items-center gap-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full border bg-background/80 px-3 py-1 text-xs font-medium text-muted-foreground shadow-sm backdrop-blur">
-            <Sparkles className="h-3.5 w-3.5 text-primary" />
-            Diyetisyenler ve danışanlar için
-          </span>
-          <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-6xl">Fit Sihirbaz</h1>
-          <p className="text-balance text-lg text-muted-foreground">
-            Diyetisyenlerin danışanlarını yönettiği, danışanların diyet planlarını ve ilerlemesini takip
-            ettiği, literatür referanslı bir beslenme platformu.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Button asChild size="lg" className="shadow-lg shadow-primary/20">
-              <Link href="/kayit">Hemen Başla</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="bg-background">
-              <Link href="/diyetisyenler">Diyetisyenleri Keşfet</Link>
-            </Button>
-          </div>
-        </div>
+    <div className="flex flex-col gap-20 py-4">
+      <LandingHero />
+
+      {/* Güven şeridi */}
+      <section aria-label="Güven">
+        <ul className="grid gap-3 sm:grid-cols-3">
+          {TRUST.map((item) => (
+            <li key={item} className="flex items-center gap-2 rounded-xl border bg-card px-4 py-3 text-sm text-foreground">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-primary" />
+              {item}
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* Özellikler */}
+      {/* İki kitle için özellikler */}
       <section>
-        <div className="grid gap-6 sm:grid-cols-3">
-          {FEATURES.map((feature) => (
-            <Card
-              key={feature.title}
-              className="group border-border/60 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/5"
-            >
-              <CardHeader>
-                <div className="mb-1 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                  <feature.icon className="h-6 w-6" />
-                </div>
-                <CardTitle className="pt-2 text-base">{feature.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground">{feature.description}</p>
-              </CardContent>
-            </Card>
-          ))}
+        <div className="mb-8 text-center">
+          <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">Herkes için tek platform</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Danışanlar ve diyetisyenler aynı veriyle, aynı yerde buluşur.</p>
+        </div>
+        <div className="grid gap-8 md:grid-cols-2">
+          <FeatureGrid title="Danışanlar için" items={CLIENT_FEATURES} />
+          <FeatureGrid title="Diyetisyenler için" items={DIETITIAN_FEATURES} />
         </div>
       </section>
 
       {/* Nasıl çalışır */}
       <section>
         <div className="mb-12 text-center">
-          <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">Nasıl Çalışır?</h2>
+          <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">Nasıl çalışır?</h2>
           <p className="mt-2 text-sm text-muted-foreground">Üç adımda platforma katıl.</p>
         </div>
         <div className="relative grid gap-10 sm:grid-cols-3">
@@ -102,20 +139,30 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* CTA bandı */}
+      {/* Kapanış çağrısı: iki yol */}
       <section className="relative isolate -mx-4 overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-primary/80 px-6 py-16 text-center text-primary-foreground shadow-xl shadow-primary/20 sm:mx-0">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_20%_0%,hsl(0_0%_100%/0.15),transparent)]"
         />
-        <div className="mx-auto flex max-w-md flex-col items-center gap-4">
-          <h2 className="text-2xl font-semibold sm:text-3xl">Hemen ücretsiz kayıt ol</h2>
+        <div className="mx-auto flex max-w-lg flex-col items-center gap-4">
+          <h2 className="text-2xl font-semibold sm:text-3xl">Hemen ücretsiz başla</h2>
           <p className="text-sm text-primary-foreground/85">
-            Danışan veya diyetisyen olarak birkaç dakikada hesabını oluştur, platformu keşfetmeye başla.
+            Danışan olarak diyetisyenini bul ya da diyetisyen olarak danışanlarını yönetmeye başla.
           </p>
-          <Button asChild size="lg" variant="secondary" className="shadow-lg">
-            <Link href="/kayit">Kayıt Ol</Link>
-          </Button>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Button asChild size="lg" variant="secondary" className="shadow-lg">
+              <Link href="/kayit?rol=danisan">Danışan olarak başla</Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+            >
+              <Link href="/kayit?rol=diyetisyen">Diyetisyen olarak katıl</Link>
+            </Button>
+          </div>
         </div>
       </section>
     </div>

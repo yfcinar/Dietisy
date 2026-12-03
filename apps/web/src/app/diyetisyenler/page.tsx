@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Star, Users } from "lucide-react";
 import { trpc } from "@/lib/trpc";
@@ -19,6 +19,11 @@ export default function DiyetisyenlerPage() {
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(PAGE_SIZE);
   const searchQuery = trpc.dietitians.search.useQuery({ query: query || undefined, limit });
+  // Ana sayfadaki arama kutusu /diyetisyenler?q=... ile gelir; URL yalnızca ilk yüklemede okunur.
+  useEffect(() => {
+    const initial = new URLSearchParams(window.location.search).get("q");
+    if (initial) setQuery(initial);
+  }, []);
   const role = useAuthStore((state) => state.user?.role);
   const recommendedQuery = trpc.dietitians.recommended.useQuery({ limit: 6 }, { enabled: role === "CLIENT" });
 

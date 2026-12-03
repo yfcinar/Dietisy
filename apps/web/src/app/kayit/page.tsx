@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { RegisterForm } from "@/components/auth/RegisterForm";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -11,7 +12,10 @@ export default function RegisterPage() {
           <CardDescription>Danışan veya diyetisyen olarak ücretsiz hesap oluştur.</CardDescription>
         </CardHeader>
         <CardContent>
-          <RegisterForm />
+          {/* useSearchParams (rol=...) için Suspense gerekir */}
+          <Suspense fallback={null}>
+            <RegisterForm />
+          </Suspense>
         </CardContent>
       </Card>
       <p className="mt-6 text-sm text-muted-foreground">

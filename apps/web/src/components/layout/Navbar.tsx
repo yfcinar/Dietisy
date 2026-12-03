@@ -37,7 +37,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-20 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4">
-        <Link href="/" className="text-lg font-semibold tracking-tight text-primary">
+        <Link href="/" className="whitespace-nowrap text-lg font-semibold tracking-tight text-primary">
           Fit Sihirbaz
         </Link>
         <div className="flex items-center gap-1 text-sm">
@@ -49,10 +49,11 @@ export function Navbar() {
           <Button asChild variant="ghost" size="sm">
             <Link href="/diyetisyenler">Diyetisyenler</Link>
           </Button>
-          <Button asChild variant="ghost" size="sm">
+          {/* Dar ekranda menü taşmasın: ikincil bağlantılar altbilgide de var */}
+          <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
             <Link href="/makaleler">Makaleler</Link>
           </Button>
-          <Button asChild variant="ghost" size="sm">
+          <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
             <Link href="/referans-degerleri">Referans Değerleri</Link>
           </Button>
 

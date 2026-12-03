@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RegisterInputSchema, type RegisterInput } from "@fit-sihirbaz/shared";
@@ -17,6 +17,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 export function RegisterForm() {
   const router = useRouter();
+  const initialRole = useSearchParams().get("rol") === "diyetisyen" ? "DIETITIAN" : "CLIENT";
   const setSession = useAuthStore((s) => s.setSession);
   const [serverError, setServerError] = useState<string | null>(null);
   // Danışan kaydı iki adımlıdır: 1) hesap + rızalar, 2) diyetisyen eşleştirme için ayrıntılı bilgiler.
@@ -32,7 +33,8 @@ export function RegisterForm() {
   } = useForm<RegisterInput>({
     resolver: zodResolver(RegisterInputSchema),
     defaultValues: {
-      role: "CLIENT",
+      // Ana sayfadaki "Danışanım / Diyetisyenim" seçimi /kayit?rol=... ile gelir.
+      role: initialRole,
       consents: { privacyNotice: false as unknown as true, termsOfService: false as unknown as true, healthDataExplicit: false },
     },
   });
