@@ -23,6 +23,7 @@ import type {
 } from "@fit-sihirbaz/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { NotificationsService } from "../notifications/notifications.service";
+import { AccessLogService } from "../access-log/access-log.service";
 import {
   ClientNotLinkedError,
   DietPlanAccessDeniedError,
@@ -84,6 +85,8 @@ export class DietPlansService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly notifications: NotificationsService,
+    // KVKK erişim kaydı; opsiyonel (birim testlerde verilmeden de kurulabilir).
+    private readonly accessLog?: AccessLogService,
   ) {}
 
   async create(dietitianUserId: string, input: CreateDietPlanInput): Promise<DietPlanSummary> {
@@ -555,6 +558,9 @@ export class DietPlansService {
       throw new DietPlanNotFoundError();
     }
     await this.assertCanViewPlan(userId, role, plan);
+    if (role === "DIETITIAN") {
+      await this.accessLog?.record({ userId, role }, plan.clientId, "DIET_PLAN");
+    }
     return toDietPlanDetail(plan);
   }
 
@@ -578,6 +584,7 @@ export class DietPlansService {
         throw new MissingClientIdError();
       }
       const profile = await this.getOwnDietitianProfile(userId);
+      await this.accessLog?.record({ userId, role }, clientId, "DIET_PLAN");
       const plans = await this.prisma.dietPlan.findMany({
         where: { clientId, dietitianId: profile.id },
         orderBy: { createdAt: "desc" },

@@ -40,6 +40,9 @@ import type { NotificationsService } from "../notifications/notifications.servic
 import { createAdminReferenceIntakesRouter, createReferenceIntakesRouter } from "../reference-intakes/reference-intakes.router";
 import type { ReferenceIntakesService } from "../reference-intakes/reference-intakes.service";
 import { createPostsRouter } from "../posts/posts.router";
+import { createAccountRouter } from "../account/account.router";
+import type { AccountService } from "../account/account.service";
+import type { AccessLogService } from "../access-log/access-log.service";
 import type { PostsService } from "../posts/posts.service";
 import { router } from "./trpc";
 
@@ -66,6 +69,8 @@ interface AppRouterDeps {
   notificationsService: NotificationsService;
   referenceIntakesService: ReferenceIntakesService;
   postsService: PostsService;
+  accountService: AccountService;
+  accessLogService: AccessLogService;
   allowMockPayments: boolean;
 }
 
@@ -91,6 +96,7 @@ export function createAppRouter(deps: AppRouterDeps) {
     notifications: createNotificationsRouter(deps.notificationsService),
     referenceIntakes: createReferenceIntakesRouter(deps.referenceIntakesService),
     posts: createPostsRouter(deps.postsService),
+    account: createAccountRouter(deps.accountService, deps.accessLogService, deps.rateLimiter),
     admin: router({
       foods: createAdminFoodsRouter(deps.foodsService),
       dietitians: createAdminDietitiansRouter(deps.dietitiansService),

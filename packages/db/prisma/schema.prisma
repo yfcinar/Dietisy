@@ -119,6 +119,11 @@ model User {
   expoPushToken    String?
   isEmailVerified  Boolean  @default(false)
   isActive         Boolean  @default(true)
+  // KVKK hesap silme: istek zamanı, kalıcı anonimleştirmenin yapılacağı zaman (istekten 30 gün sonra)
+  // ve anonimleştirmenin yapıldığı zaman. Bekleme süresince kullanıcı giriş yapıp vazgeçebilir.
+  deletionRequestedAt  DateTime?
+  deletionScheduledFor DateTime?
+  anonymizedAt         DateTime?
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 
@@ -905,4 +910,31 @@ model ShowcaseConsent {
 
   @@unique([clientId, dietitianId])
   @@index([dietitianId])
+}
+
+// ─────────────────────────────────────────────────────────────
+// Sağlık verisi erişim kaydı (KVKK: kim, kimin hangi verisine, ne zaman baktı)
+// ─────────────────────────────────────────────────────────────
+
+enum DataAccessResource {
+  CLIENT_PROFILE
+  DIET_PLAN
+  TRACKING
+  PROGRESS
+  DAY_COMMENT
+  DATA_EXPORT
+}
+
+// Danışanın sağlık verisine diyetisyen/yönetici erişimini kaydeder. Aynı (actor, danışan, kaynak)
+// için kısa sürede tekrar yazılmaz (bkz. DataAccessLogService). 2 yıl sonra temizlenir.
+model DataAccessLog {
+  id              String             @id @default(uuid())
+  actorUserId     String
+  actorRole       Role
+  subjectClientId String
+  resource        DataAccessResource
+  createdAt       DateTime           @default(now())
+
+  @@index([subjectClientId, createdAt])
+  @@index([actorUserId, subjectClientId, resource, createdAt])
 }

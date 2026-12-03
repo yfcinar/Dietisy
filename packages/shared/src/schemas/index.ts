@@ -22,3 +22,5 @@ export * from "./food-source";
 export * from "./tracking";
 
 export * from "./showcase";
+
+export * from "./account";

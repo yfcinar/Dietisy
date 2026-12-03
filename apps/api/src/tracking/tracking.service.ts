@@ -15,6 +15,7 @@ import type {
 } from "@fit-sihirbaz/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { NotificationsService } from "../notifications/notifications.service";
+import { AccessLogService } from "../access-log/access-log.service";
 import { calculateItemNutrients } from "../diet-plans/diet-plans.calculator";
 import {
   ClientProfileNotFoundError,
@@ -89,6 +90,8 @@ export class TrackingService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly notifications: NotificationsService,
+    // KVKK erişim kaydı; opsiyonel (birim testlerde verilmeden de kurulabilir).
+    private readonly accessLog?: AccessLogService,
   ) {}
 
   // ---- Danışan: yazma ----
@@ -212,6 +215,9 @@ export class TrackingService {
 
   async getDay(userId: string, role: Role, input: GetTrackingDayInput): Promise<TrackingDay> {
     const { clientId, dietitianId } = await this.resolveViewer(userId, role, input.clientId);
+    if (role === "DIETITIAN") {
+      await this.accessLog?.record({ userId, role }, clientId, "TRACKING");
+    }
     const date = parseDate(input.date);
     const days = await this.loadDays(clientId, date, date, dietitianId);
     return days[0];
@@ -219,12 +225,14 @@ export class TrackingService {
 
   async getRange(dietitianUserId: string, input: TrackingRangeInput): Promise<TrackingDaySummary[]> {
     const { clientId, dietitianId } = await this.resolveViewer(dietitianUserId, "DIETITIAN", input.clientId);
+    await this.accessLog?.record({ userId: dietitianUserId, role: "DIETITIAN" }, clientId, "TRACKING");
     const days = await this.loadDays(clientId, parseDate(input.from), parseDate(input.to), dietitianId);
     return days.map(toDaySummary);
   }
 
   async addComment(dietitianUserId: string, input: AddDayCommentInput): Promise<DayComment> {
     const { clientId, dietitianId } = await this.resolveViewer(dietitianUserId, "DIETITIAN", input.clientId);
+    await this.accessLog?.record({ userId: dietitianUserId, role: "DIETITIAN" }, clientId, "DAY_COMMENT");
     const row = await this.prisma.dayComment.create({
       data: {
         clientId,

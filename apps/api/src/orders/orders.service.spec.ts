@@ -60,6 +60,21 @@ describe("OrdersService", () => {
       );
     });
 
+    it("hesabı silinme sürecindeki diyetisyenin paketini satın almayı reddeder", async () => {
+      prisma.clientProfile.findUnique.mockResolvedValue({ id: "client-1" });
+      prisma.package.findUnique.mockResolvedValue({
+        id: "pkg-1",
+        price: "1000",
+        isActive: true,
+        dietitianId: "dietitian-1",
+        dietitian: { commissionRate: "0.15", user: { deletionScheduledFor: new Date("2027-01-01") } },
+      });
+      await expect(service.create("client-user-1", { packageId: "pkg-1" })).rejects.toBeInstanceOf(
+        PackageNotFoundError,
+      );
+      expect(prisma.order.create).not.toHaveBeenCalled();
+    });
+
     it("komisyonu doğru hesaplayarak PENDING sipariş oluşturur", async () => {
       prisma.clientProfile.findUnique.mockResolvedValue({ id: "client-1" });
       prisma.package.findUnique.mockResolvedValue({

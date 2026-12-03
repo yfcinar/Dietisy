@@ -26,9 +26,10 @@ export class OrdersService {
 
     const pkg = await this.prisma.package.findUnique({
       where: { id: input.packageId },
-      include: { dietitian: true },
+      include: { dietitian: { include: { user: { select: { deletionScheduledFor: true } } } } },
     });
-    if (!pkg || !pkg.isActive) {
+    // Hesabı silinme sürecindeki diyetisyenden yeni paket satın alınamaz.
+    if (!pkg || !pkg.isActive || pkg.dietitian.user?.deletionScheduledFor) {
       throw new PackageNotFoundError();
     }
 

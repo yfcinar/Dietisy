@@ -93,13 +93,16 @@ describe("DietitiansService", () => {
       expect(result.items).toHaveLength(1);
     });
 
-    it("yalnızca onaylı (VERIFIED) diyetisyenleri sorgular", async () => {
+    it("yalnızca onaylı (VERIFIED) ve silme sürecinde olmayan diyetisyenleri sorgular", async () => {
       prisma.clientProfile.findUnique.mockResolvedValue(clientRow());
       prisma.dietitianProfile.findMany.mockResolvedValue([]);
 
       await service.recommended("client-user", 10);
 
-      expect(prisma.dietitianProfile.findMany.mock.calls[0][0].where).toEqual({ verificationStatus: "VERIFIED" });
+      expect(prisma.dietitianProfile.findMany.mock.calls[0][0].where).toEqual({
+        verificationStatus: "VERIFIED",
+        user: { isActive: true, deletionScheduledFor: null },
+      });
     });
 
     it("danışanın hedefine uygun diyetisyeni öne çıkarır ve gerekçe/puan döner", async () => {

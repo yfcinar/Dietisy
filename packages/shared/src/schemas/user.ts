@@ -18,6 +18,8 @@ export const PublicUserSchema = z.object({
   // .url() yerine düz string — mutlak URL'ler (ileride gerçek S3/R2) de burada geçerli olur.
   avatarUrl: z.string().nullable().optional(),
   isEmailVerified: z.boolean(),
+  // Hesap silme bekleme sürecindeyse kalıcı silinme zamanı (aksi halde yok).
+  deletionScheduledFor: z.string().nullable().optional(),
 });
 export type PublicUser = z.infer<typeof PublicUserSchema>;
 
@@ -56,6 +58,8 @@ export const AdminUserSummarySchema = z.object({
   lastName: z.string(),
   isActive: z.boolean(),
   isEmailVerified: z.boolean(),
+  // Hesap silme bekleme sürecindeyse kalıcı silinme zamanı (aksi halde yok).
+  deletionScheduledFor: z.string().nullable().optional(),
   createdAt: z.string(),
 });
 export type AdminUserSummary = z.infer<typeof AdminUserSummarySchema>;

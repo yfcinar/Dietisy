@@ -51,6 +51,8 @@ export class DietitiansService {
 
   async search(input: DietitianSearchInput): Promise<DietitianSearchResult> {
     const where: Prisma.DietitianProfileWhereInput = {
+      // Silme bekleyen veya anonimleştirilmiş hesaplar pazaryerinde görünmez.
+      user: { isActive: true, deletionScheduledFor: null },
       ...(input.specialty ? { specialties: { has: input.specialty } } : {}),
       ...(input.minRating !== undefined ? { averageRating: { gte: input.minRating } } : {}),
       ...(input.query
@@ -85,7 +87,7 @@ export class DietitiansService {
     const profile = await this.prisma.clientProfile.findUnique({ where: { userId: clientUserId } });
 
     const rows = await this.prisma.dietitianProfile.findMany({
-      where: { verificationStatus: "VERIFIED" },
+      where: { verificationStatus: "VERIFIED", user: { isActive: true, deletionScheduledFor: null } },
       include: {
         user: true,
         packages: { where: { isActive: true }, select: { price: true, sessionMode: true } },
@@ -146,7 +148,7 @@ export class DietitiansService {
       where: { id: dietitianProfileId },
       include: { user: true },
     });
-    if (!row) {
+    if (!row || row.user.anonymizedAt) {
       throw new DietitianProfileNotFoundError();
     }
     return toDietitianPublicSummary(row);

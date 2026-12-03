@@ -11,5 +11,6 @@ export function toPublicUser(user: User): PublicUser {
     phone: user.phone,
     avatarUrl: user.avatarUrl,
     isEmailVerified: user.isEmailVerified,
+    deletionScheduledFor: user.deletionScheduledFor ? user.deletionScheduledFor.toISOString() : null,
   };
 }

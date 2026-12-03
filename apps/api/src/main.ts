@@ -31,6 +31,8 @@ import { ArticlesService } from "./articles/articles.service";
 import { NotificationsService } from "./notifications/notifications.service";
 import { ReferenceIntakesService } from "./reference-intakes/reference-intakes.service";
 import { PostsService } from "./posts/posts.service";
+import { AccountService } from "./account/account.service";
+import { AccessLogService } from "./access-log/access-log.service";
 import { createAppRouter } from "./trpc/app.router";
 import { createContextFactory } from "./trpc/context";
 import type { Env } from "./config/env.validation";
@@ -77,6 +79,8 @@ async function bootstrap() {
     notificationsService: app.get(NotificationsService),
     referenceIntakesService: app.get(ReferenceIntakesService),
     postsService: app.get(PostsService),
+    accountService: app.get(AccountService),
+    accessLogService: app.get(AccessLogService),
     allowMockPayments: config.get("ALLOW_MOCK_PAYMENTS", { infer: true }),
   });
   app.use(

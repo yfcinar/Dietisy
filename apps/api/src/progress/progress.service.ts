@@ -1,6 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import type { AddProgressLogInput, ProgressLog, Role } from "@fit-sihirbaz/shared";
 import { PrismaService } from "../prisma/prisma.service";
+import { AccessLogService } from "../access-log/access-log.service";
 import {
   ClientProfileNotFoundError,
   DietitianProfileNotFoundError,
@@ -11,7 +12,11 @@ import { toProgressLog } from "./progress.mapper";
 
 @Injectable()
 export class ProgressService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    // KVKK erişim kaydı; opsiyonel (birim testlerde verilmeden de kurulabilir).
+    private readonly accessLog?: AccessLogService,
+  ) {}
 
   async addLog(clientUserId: string, input: AddProgressLogInput): Promise<ProgressLog> {
     const clientProfile = await this.prisma.clientProfile.findUnique({ where: { userId: clientUserId } });
@@ -58,6 +63,7 @@ export class ProgressService {
         throw new ProgressAccessDeniedError();
       }
       resolvedClientId = clientId;
+      await this.accessLog?.record({ userId, role }, clientId, "PROGRESS");
     } else {
       throw new ProgressAccessDeniedError();
     }

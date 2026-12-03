@@ -27,6 +27,8 @@ import { ReferenceIntakesModule } from "./reference-intakes/reference-intakes.mo
 import { UploadsModule } from "./uploads/uploads.module";
 import { PostsModule } from "./posts/posts.module";
 import { JobsModule } from "./jobs/jobs.module";
+import { AccessLogModule } from "./access-log/access-log.module";
+import { AccountModule } from "./account/account.module";
 import { validateEnv } from "./config/env.validation";
 
 @Module({
@@ -62,6 +64,8 @@ import { validateEnv } from "./config/env.validation";
     ReferenceIntakesModule,
     UploadsModule,
     PostsModule,
+    AccessLogModule,
+    AccountModule,
   ],
 })
 export class AppModule {}
