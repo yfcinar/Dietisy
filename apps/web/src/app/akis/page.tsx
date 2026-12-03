@@ -1,5 +1,7 @@
 "use client";
 
+import { Rss } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { useState } from "react";
 import { Heart, ImagePlus, MessageCircle, Trash2 } from "lucide-react";
 import type { Post } from "@fit-sihirbaz/shared";
@@ -227,7 +229,7 @@ function AkisContent() {
 
   return (
     <div className="mx-auto max-w-xl">
-      <h1 className="mb-6 text-2xl font-semibold text-foreground">Akış</h1>
+      <PageHeader icon={Rss} title="Akış" description="Topluluktan paylaşımlar. Sen de paylaş, beğen, yorum yap." />
 
       <PostComposer onCreated={() => feedQuery.refetch()} />
 

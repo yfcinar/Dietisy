@@ -1,5 +1,7 @@
 "use client";
 
+import { Package as PackageIcon } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -144,7 +146,7 @@ export default function PaketlerPage() {
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-semibold text-foreground">Paketlerim</h1>
+      <PageHeader icon={PackageIcon} title="Paketlerim" description="Satışa sunduğun paketleri, seans haklarını ve fiyatları yönet." />
 
       <form onSubmit={handleSubmit(onSubmit)} className="mb-8 flex flex-col gap-3 rounded-md border p-4">
         <h2 className="text-sm font-semibold text-foreground">Yeni Paket</h2>

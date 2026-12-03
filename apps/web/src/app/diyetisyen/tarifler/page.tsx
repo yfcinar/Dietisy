@@ -1,5 +1,7 @@
 "use client";
 
+import { ChefHat } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -60,7 +62,7 @@ export default function TariflerPage() {
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-semibold text-foreground">Tariflerim</h1>
+      <PageHeader icon={ChefHat} title="Tariflerim" description="Kendi tariflerini ekle; diyet planlarında kullan." />
 
       <form onSubmit={handleSubmit(onSubmit)} className="mb-8 flex flex-col gap-3 rounded-md border p-4">
         <h2 className="text-sm font-semibold text-foreground">Yeni Tarif</h2>

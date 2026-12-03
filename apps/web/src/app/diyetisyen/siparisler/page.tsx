@@ -1,5 +1,7 @@
 "use client";
 
+import { Receipt } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { trpc } from "@/lib/trpc";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
 import { EmptyState } from "@/components/EmptyState";
@@ -21,7 +23,7 @@ export default function SiparislerPage() {
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-semibold text-foreground">Siparişlerim</h1>
+      <PageHeader icon={Receipt} title="Siparişlerim" description="Satışlarını, komisyonu ve kazancını takip et." />
 
       <Card className="mb-6 p-4">
         <p className="text-xs font-semibold uppercase text-muted-foreground">Toplam Kazanç (Ödenen Siparişler)</p>

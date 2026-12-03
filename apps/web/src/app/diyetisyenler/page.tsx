@@ -2,11 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Star, Users } from "lucide-react";
+import { BadgeCheck, MapPin, Search, Sparkles, Star, Stethoscope, Users, Video } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAuthStore } from "@/lib/auth-store";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
 import { EmptyState } from "@/components/EmptyState";
+import { resolveAvatarUrl } from "@/components/profile/AvatarUploader";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,6 +17,38 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const PAGE_SIZE = 20;
+
+interface CardDietitian {
+  id: string;
+  firstName: string;
+  lastName: string;
+  avatarUrl: string | null;
+  title: string | null;
+  specialties: string[];
+  averageRating: number | null;
+  city: string | null;
+  verificationStatus: string;
+}
+
+function DietitianAvatar({ dietitian, size = "h-14 w-14" }: { dietitian: CardDietitian; size?: string }) {
+  return (
+    <Avatar className={size}>
+      {dietitian.avatarUrl && <AvatarImage src={resolveAvatarUrl(dietitian.avatarUrl) ?? undefined} alt="" />}
+      <AvatarFallback className="bg-primary/10 text-lg font-semibold text-primary">{dietitian.firstName[0]}</AvatarFallback>
+    </Avatar>
+  );
+}
+
+function Rating({ value, count }: { value: number | null; count?: number }) {
+  if (value === null) return <span className="text-xs text-muted-foreground">Henüz puan yok</span>;
+  return (
+    <span className="flex items-center gap-1 text-sm font-medium text-foreground">
+      <Star className="h-4 w-4 fill-warning text-warning" />
+      {value.toFixed(1)}
+      {count !== undefined && <span className="font-normal text-muted-foreground">({count})</span>}
+    </span>
+  );
+}
 
 export default function DiyetisyenlerPage() {
   const [query, setQuery] = useState("");
@@ -27,24 +62,36 @@ export default function DiyetisyenlerPage() {
   const role = useAuthStore((state) => state.user?.role);
   const recommendedQuery = trpc.dietitians.recommended.useQuery({ limit: 6 }, { enabled: role === "CLIENT" });
 
+  const total = searchQuery.data?.total;
+
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-semibold text-foreground">Diyetisyenler</h1>
-
-      <Input
-        type="text"
-        placeholder="İsim veya uzmanlık ara..."
-        value={query}
-        onChange={(event) => {
-          setQuery(event.target.value);
-          setLimit(PAGE_SIZE);
-        }}
-        className="mb-6 max-w-md"
+      <PageHeader
+        icon={Stethoscope}
+        title="Diyetisyenler"
+        description="Uzmanlık alanına, isme veya şehre göre onaylı diyetisyenleri keşfet; sana uygun olanı seç."
       />
 
+      <div className="relative mb-8">
+        <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+        <Input
+          type="text"
+          placeholder="İsim veya uzmanlık ara... (örn. sporcu beslenmesi)"
+          value={query}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setLimit(PAGE_SIZE);
+          }}
+          className="h-12 rounded-2xl pl-12 text-base shadow-sm"
+        />
+      </div>
+
       {role === "CLIENT" && !query && recommendedQuery.data && recommendedQuery.data.items.length > 0 && (
-        <section className="mb-10">
-          <h2 className="mb-1 text-lg font-semibold text-foreground">Sizin için önerilenler</h2>
+        <section className="mb-12">
+          <h2 className="mb-1 flex items-center gap-2 text-xl font-semibold text-foreground">
+            <Sparkles className="h-5 w-5 text-primary" />
+            Sizin için önerilenler
+          </h2>
           {recommendedQuery.data.personalized ? (
             <p className="mb-4 text-sm text-muted-foreground">
               Hedefiniz, şehriniz, görüşme tercihiniz ve bütçenize göre sıralandı. Sıralama yalnızca uygunluk ve
@@ -59,50 +106,68 @@ export default function DiyetisyenlerPage() {
               . Şimdilik genel kaliteye göre sıralandı.
             </p>
           )}
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2">
             {recommendedQuery.data.items.map((dietitian) => (
-              <Link key={dietitian.id} href={`/diyetisyenler/${dietitian.id}`}>
-                <Card className="h-full p-4 transition-shadow hover:shadow-md">
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <p className="font-medium text-foreground">
-                        {dietitian.firstName} {dietitian.lastName}
-                      </p>
+              <Link key={dietitian.id} href={`/diyetisyenler/${dietitian.id}`} className="group">
+                <Card className="h-full border-primary/20 p-5 transition-all group-hover:-translate-y-0.5 group-hover:shadow-lg group-hover:shadow-primary/10">
+                  <div className="flex items-start gap-4">
+                    <DietitianAvatar dietitian={dietitian} />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-start justify-between gap-2">
+                        <p className="flex items-center gap-1.5 font-semibold text-foreground">
+                          {dietitian.firstName} {dietitian.lastName}
+                          {dietitian.verificationStatus === "VERIFIED" && <BadgeCheck className="h-4 w-4 text-primary" />}
+                        </p>
+                        {recommendedQuery.data.personalized && <Badge variant="success">%{dietitian.score} uyum</Badge>}
+                      </div>
                       {dietitian.title && <p className="text-sm text-muted-foreground">{dietitian.title}</p>}
                     </div>
-                    {recommendedQuery.data.personalized && <Badge variant="success">%{dietitian.score} uyum</Badge>}
                   </div>
                   {dietitian.reasons.length > 0 && recommendedQuery.data.personalized && (
-                    <ul className="mt-2 list-disc space-y-0.5 pl-4 text-xs text-foreground/80">
+                    <ul className="mt-3 space-y-1 text-xs text-foreground/80">
                       {dietitian.reasons.slice(0, 3).map((reason) => (
-                        <li key={reason}>{reason}</li>
+                        <li key={reason} className="flex gap-1.5">
+                          <span className="text-primary">✓</span>
+                          {reason}
+                        </li>
                       ))}
                     </ul>
                   )}
-                  <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                    {dietitian.averageRating !== null && (
+                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t pt-3 text-xs text-muted-foreground">
+                    <Rating value={dietitian.averageRating} count={dietitian.reviewCount} />
+                    {dietitian.city && (
                       <span className="flex items-center gap-1">
-                        <Star className="h-3.5 w-3.5 fill-warning text-warning" />
-                        {dietitian.averageRating.toFixed(1)} ({dietitian.reviewCount})
+                        <MapPin className="h-3.5 w-3.5" />
+                        {dietitian.city}
                       </span>
                     )}
-                    {dietitian.city && <span>{dietitian.city}</span>}
-                    {dietitian.sessionModes.includes("ONLINE") && <Badge variant="outline">Online</Badge>}
+                    {dietitian.sessionModes.includes("ONLINE") && (
+                      <Badge variant="outline">
+                        <Video className="mr-1 h-3 w-3" />
+                        Online
+                      </Badge>
+                    )}
                     {dietitian.sessionModes.includes("IN_PERSON") && <Badge variant="outline">Yüz yüze</Badge>}
-                    {dietitian.startingPrice !== null && <span>{dietitian.startingPrice} TRY'den</span>}
+                    {dietitian.startingPrice !== null && (
+                      <span className="ml-auto text-sm font-semibold text-foreground">{dietitian.startingPrice} TRY&apos;den</span>
+                    )}
                   </div>
                 </Card>
               </Link>
             ))}
           </div>
-          <h2 className="mb-3 mt-10 text-lg font-semibold text-foreground">Tüm diyetisyenler</h2>
         </section>
       )}
 
+      <div className="mb-4 flex items-end justify-between">
+        <h2 className="text-xl font-semibold text-foreground">Tüm diyetisyenler</h2>
+        {total !== undefined && <span className="text-sm text-muted-foreground">{total} sonuç</span>}
+      </div>
+
       {searchQuery.isLoading && (
-        <div className="grid gap-4 sm:grid-cols-2">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <Skeleton key={i} className="h-28 rounded-lg" />
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <Skeleton key={i} className="h-44 rounded-2xl" />
           ))}
         </div>
       )}
@@ -113,33 +178,53 @@ export default function DiyetisyenlerPage() {
         <EmptyState icon={Users} title="Sonuç bulunamadı" description="Farklı bir isim veya uzmanlık deneyin." />
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {searchQuery.data?.items.map((dietitian) => (
-          <Link key={dietitian.id} href={`/diyetisyenler/${dietitian.id}`}>
-            <Card className="p-4 transition-shadow hover:shadow-md">
-              <div className="flex items-center gap-2 font-medium text-foreground">
-                {dietitian.firstName} {dietitian.lastName}
-                {dietitian.verificationStatus === "VERIFIED" && <Badge variant="success">Onaylı</Badge>}
+          <Link key={dietitian.id} href={`/diyetisyenler/${dietitian.id}`} className="group">
+            <Card className="flex h-full flex-col gap-3 p-5 transition-all group-hover:-translate-y-0.5 group-hover:shadow-lg group-hover:shadow-primary/10">
+              <div className="flex items-center gap-4">
+                <DietitianAvatar dietitian={dietitian} />
+                <div className="min-w-0">
+                  <p className="flex items-center gap-1.5 font-semibold text-foreground">
+                    <span className="truncate">
+                      {dietitian.firstName} {dietitian.lastName}
+                    </span>
+                    {dietitian.verificationStatus === "VERIFIED" && (
+                      <BadgeCheck className="h-4 w-4 shrink-0 text-primary" aria-label="Onaylı" />
+                    )}
+                  </p>
+                  {dietitian.title && <p className="line-clamp-2 text-sm text-muted-foreground">{dietitian.title}</p>}
+                </div>
               </div>
-              {dietitian.title && <p className="text-sm text-muted-foreground">{dietitian.title}</p>}
               {dietitian.specialties.length > 0 && (
-                <p className="mt-1 text-xs text-muted-foreground/80">{dietitian.specialties.join(", ")}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {dietitian.specialties.slice(0, 3).map((specialty) => (
+                    <Badge key={specialty} variant="secondary" className="font-normal">
+                      {specialty}
+                    </Badge>
+                  ))}
+                </div>
               )}
-              {dietitian.averageRating !== null && (
-                <p className="mt-2 flex items-center gap-1 text-sm text-muted-foreground">
-                  <Star className="h-3.5 w-3.5 fill-warning text-warning" />
-                  {dietitian.averageRating.toFixed(1)}
-                </p>
-              )}
+              <div className="mt-auto flex items-center justify-between border-t pt-3 text-xs text-muted-foreground">
+                <Rating value={dietitian.averageRating} />
+                {dietitian.city && (
+                  <span className="flex items-center gap-1">
+                    <MapPin className="h-3.5 w-3.5" />
+                    {dietitian.city}
+                  </span>
+                )}
+              </div>
             </Card>
           </Link>
         ))}
       </div>
 
       {searchQuery.data && searchQuery.data.items.length < searchQuery.data.total && (
-        <Button variant="outline" className="mt-6" onClick={() => setLimit((current) => current + PAGE_SIZE)}>
-          Daha Fazla Yükle
-        </Button>
+        <div className="mt-8 text-center">
+          <Button variant="outline" size="lg" onClick={() => setLimit((current) => current + PAGE_SIZE)}>
+            Daha fazla yükle
+          </Button>
+        </div>
       )}
     </div>
   );

@@ -1,5 +1,7 @@
 "use client";
 
+import { LineChart } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -71,7 +73,7 @@ export default function IlerlemePage() {
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-semibold text-foreground">İlerleme</h1>
+      <PageHeader icon={LineChart} title="İlerleme" description="Kilo ve ölçümlerini kaydet, değişimini grafikte izle." />
       <p className="mb-6 max-w-2xl text-sm text-muted-foreground">
         Ölçümlerinizi ve isterseniz ilerleme fotoğraflarınızı buradan kaydedin. Kaydettiğiniz veriler
         otomatik olarak bağlı olduğunuz diyetisyeninizle paylaşılır.

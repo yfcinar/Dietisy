@@ -1,5 +1,7 @@
 "use client";
 
+import { UserRound } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -77,7 +79,7 @@ export default function DiyetisyenProfilPage() {
 
   return (
     <div className="mx-auto max-w-xl space-y-8">
-      <h1 className="text-2xl font-semibold text-foreground">Profilim</h1>
+      <PageHeader icon={UserRound} title="Profilim" description="Kişisel ve uzmanlık bilgilerini düzenle; danışanlar seni bu profille görür." />
 
       <Card className="p-4">
         <AvatarUploader

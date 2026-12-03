@@ -2,32 +2,39 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface DashboardNavItem {
   href: string;
   label: string;
+  icon?: LucideIcon;
 }
 
+// Panel içi menü: kaydırılabilir hap şeklinde sekmeler; aktif sayfa dolu yeşil.
 export function DashboardNav({ items }: { items: readonly DashboardNavItem[] }) {
   const pathname = usePathname();
 
   return (
-    <nav className="mb-8 flex flex-wrap gap-x-1 gap-y-2 border-b text-sm">
+    <nav
+      aria-label="Panel menüsü"
+      className="mb-6 flex gap-1 overflow-x-auto rounded-2xl border bg-card p-1.5 text-sm shadow-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+    >
       {items.map((item) => {
-        const isActive = pathname === item.href;
+        const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`);
         return (
           <Link
             key={item.href}
             href={item.href}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "-mb-px border-b-2 px-3 py-2.5 font-medium transition-colors",
+              "flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 font-medium transition-colors",
               isActive
-                ? "border-primary text-foreground"
-                : "border-transparent text-muted-foreground hover:border-border hover:text-foreground",
+                ? "bg-primary text-primary-foreground shadow-md shadow-primary/20"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground",
             )}
           >
+            {item.icon && <item.icon className="h-4 w-4" />}
             {item.label}
           </Link>
         );

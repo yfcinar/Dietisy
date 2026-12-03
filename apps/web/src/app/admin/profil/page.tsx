@@ -1,5 +1,7 @@
 "use client";
 
+import { UserRound } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -46,7 +48,7 @@ export default function AdminProfilPage() {
 
   return (
     <div className="mx-auto max-w-xl space-y-8">
-      <h1 className="text-2xl font-semibold text-foreground">Profilim</h1>
+      <PageHeader icon={UserRound} title="Profilim" description="Hesap bilgilerini düzenle." />
 
       <Card className="p-4">
         <AvatarUploader avatarUrl={meQuery.data?.avatarUrl ?? null} onUpdated={() => utils.auth.me.invalidate()} />

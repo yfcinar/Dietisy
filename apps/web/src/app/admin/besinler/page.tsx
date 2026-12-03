@@ -1,5 +1,7 @@
 "use client";
 
+import { Apple } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
@@ -94,7 +96,7 @@ export default function AdminBesinlerPage() {
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-semibold text-foreground">Besin Onayı</h1>
+      <PageHeader icon={Apple} title="Besin Onayı" description="Kullanıcıların eklediği besinleri incele ve onayla." />
 
       <form onSubmit={handleSubmit(onCreateSubmit)} className="mb-8 flex flex-col gap-3 rounded-md border p-4">
         <h2 className="text-sm font-semibold text-foreground">Yeni Besin Ekle</h2>

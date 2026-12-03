@@ -1,5 +1,7 @@
 "use client";
 
+import { Newspaper } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { trpc } from "@/lib/trpc";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
 import { EmptyState } from "@/components/EmptyState";
@@ -16,7 +18,7 @@ export default function AdminIcerikPage() {
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-semibold text-foreground">Makale Yönetimi</h1>
+      <PageHeader icon={Newspaper} title="Makale Yönetimi" description="Yayındaki makaleleri yönet." />
 
       {articlesQuery.isError && (
         <QueryErrorNotice message={articlesQuery.error.message} onRetry={() => articlesQuery.refetch()} />

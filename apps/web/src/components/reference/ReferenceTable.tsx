@@ -5,6 +5,8 @@ import {
   REFERENCE_NUTRIENT_LABELS,
   REFERENCE_SEX_LABELS,
 } from "@fit-sihirbaz/shared";
+import { Scale } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { trpc } from "@/lib/trpc";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
 import { EmptyState } from "@/components/EmptyState";
@@ -26,12 +28,11 @@ export function ReferenceTable() {
 
   return (
     <div>
-      <h1 className="mb-2 text-2xl font-semibold text-foreground">Referans Besin Alım Değerleri</h1>
-      <p className="mb-6 max-w-2xl text-sm text-muted-foreground">
-        Yaş, cinsiyet ve yaşam evresine göre günlük referans besin öğesi alım değerleri (BeBiS&apos;teki TÜBER/DRI
-        tablolarına benzer şekilde). Sarı etiketli satırlar henüz resmi TÜBER kaynağıyla doğrulanmamış, genel
-        uluslararası ortalama yer tutucu değerlerdir — klinik karar için tek başına kullanılmamalıdır.
-      </p>
+      <PageHeader
+        icon={Scale}
+        title="Referans Besin Alım Değerleri"
+        description="Yaş, cinsiyet ve yaşam evresine göre günlük referans besin öğesi alım değerleri. Sarı etiketli satırlar henüz resmi TÜBER kaynağıyla doğrulanmamış, genel uluslararası ortalama yer tutucu değerlerdir; klinik karar için tek başına kullanılmamalıdır."
+      />
 
       {referenceQuery.isLoading && <Skeleton className="h-64 rounded-lg" />}
       {referenceQuery.isError && (

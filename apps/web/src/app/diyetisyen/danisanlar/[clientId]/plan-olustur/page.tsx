@@ -1,5 +1,7 @@
 "use client";
 
+import { FilePenLine } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -42,7 +44,7 @@ export default function PlanOlusturPage() {
 
   return (
     <div className="mx-auto max-w-xl">
-      <h1 className="mb-6 text-2xl font-semibold text-foreground">Diyet Planı Oluştur</h1>
+      <PageHeader icon={FilePenLine} title="Diyet Planı Oluştur" description="Sıfırdan başla ya da kayıtlı şablonundan yeni bir taslak üret." />
 
       {existingPlansQuery.isError && (
         <QueryErrorNotice

@@ -1,5 +1,7 @@
 "use client";
 
+import { Users } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import type { Role } from "@fit-sihirbaz/shared";
@@ -36,7 +38,7 @@ export default function AdminKullanicilarPage() {
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-semibold text-foreground">Kullanıcılar</h1>
+      <PageHeader icon={Users} title="Kullanıcılar" description="Tüm hesapları ara, pasifleştir veya yeniden etkinleştir." />
 
       <div className="mb-6 flex gap-3">
         <Input

@@ -1,5 +1,7 @@
 "use client";
 
+import { ShoppingBag } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { SESSION_MODE_LABELS } from "@fit-sihirbaz/shared";
@@ -48,7 +50,7 @@ export default function SatinAlPage() {
 
   return (
     <div className="mx-auto max-w-lg">
-      <h1 className="mb-6 text-2xl font-semibold text-foreground">Satın Alma Onayı</h1>
+      <PageHeader icon={ShoppingBag} title="Satın Alma Onayı" description="Paket bilgilerini kontrol et ve satın almayı tamamla." />
 
       <Card className="p-4">
         <p className="font-medium text-foreground">{pkg.title}</p>

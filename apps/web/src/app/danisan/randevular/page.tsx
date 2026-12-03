@@ -1,5 +1,7 @@
 "use client";
 
+import { CalendarDays } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { useState } from "react";
 import { APPOINTMENT_TYPE_LABELS, SESSION_MODE_LABELS, type AppointmentType } from "@fit-sihirbaz/shared";
 import { trpc } from "@/lib/trpc";
@@ -54,7 +56,7 @@ export default function DanisanRandevularPage() {
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-semibold text-foreground">Randevularım</h1>
+      <PageHeader icon={CalendarDays} title="Randevularım" description="Randevu al, yaklaşan ve geçmiş randevularını gör." />
 
       {dietitians.length === 0 ? (
         <p className="mb-6 text-muted-foreground">Randevu talep edebilmek için önce bir diyetisyene bağlı olmalısınız.</p>

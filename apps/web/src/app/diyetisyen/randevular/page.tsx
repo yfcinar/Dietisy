@@ -1,5 +1,7 @@
 "use client";
 
+import { CalendarDays } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { trpc } from "@/lib/trpc";
 import { APPOINTMENT_TYPE_LABELS, type AppointmentStatus } from "@fit-sihirbaz/shared";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
@@ -27,7 +29,7 @@ export default function DiyetisyenRandevularPage() {
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-semibold text-foreground">Randevu Takvimi</h1>
+      <PageHeader icon={CalendarDays} title="Randevu Takvimi" description="Randevuları gör, onayla ve yönet." />
 
       {appointmentsQuery.isError && (
         <QueryErrorNotice message={appointmentsQuery.error.message} onRetry={() => appointmentsQuery.refetch()} />

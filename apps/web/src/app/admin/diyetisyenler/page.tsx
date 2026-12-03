@@ -1,5 +1,7 @@
 "use client";
 
+import { BadgeCheck } from "lucide-react";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { trpc } from "@/lib/trpc";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
 import { EmptyState } from "@/components/EmptyState";
@@ -23,7 +25,7 @@ export default function AdminDiyetisyenlerPage() {
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-semibold text-foreground">Diyetisyen Doğrulama</h1>
+      <PageHeader icon={BadgeCheck} title="Diyetisyen Doğrulama" description="Başvuran diyetisyenlerin kimlik ve lisans bilgilerini incele, onayla veya reddet." />
 
       {dietitiansQuery.isError && (
         <QueryErrorNotice message={dietitiansQuery.error.message} onRetry={() => dietitiansQuery.refetch()} />

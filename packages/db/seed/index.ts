@@ -726,6 +726,78 @@ async function main() {
     });
   }
 
+  // ─────────────────────────────────────────────────────────────
+  // Demo içerik: makaleler ve akış paylaşımları (sayfalar boş görünmesin).
+  // Makale metinleri genel bilgi niteliğindedir; kaynaklar sourceCitations alanındadır.
+  // ─────────────────────────────────────────────────────────────
+
+  const demoArticles = [
+    {
+      slug: "gunde-ne-kadar-su-icmeliyiz",
+      title: "Günde ne kadar su içmeliyiz?",
+      tags: ["su", "hidrasyon"],
+      sourceCitations: [
+        "EFSA Panel on Dietetic Products, Nutrition and Allergies (NDA). Scientific Opinion on Dietary Reference Values for water. EFSA Journal 2010;8(3):1459.",
+      ],
+      body: [
+        "Herkes için geçerli tek bir su miktarı yoktur. Avrupa Gıda Güvenliği Otoritesi (EFSA), yetişkinler için toplam su alımında yeterli düzeyi kadınlarda günde yaklaşık 2,0 litre, erkeklerde yaklaşık 2,5 litre olarak belirtir.",
+        "Bu miktar yalnızca içtiğiniz sudan oluşmaz: içeceklerin yanı sıra yemeklerin içindeki su da buna dahildir; kabaca yüzde 20'si yiyeceklerden gelir. Bu nedenle içecek olarak gereken miktar daha düşüktür.",
+        "İhtiyaç; sıcak havada, yoğun egzersizde, hamilelikte ve emzirmede artar. Susuzluk hissi ve idrar renginin açık sarı olması, pratik takip yollarıdır. Böbrek veya kalp hastalığı gibi durumlarda sıvı miktarını mutlaka diyetisyeniniz veya doktorunuzla belirleyin.",
+      ].join("\n\n"),
+    },
+    {
+      slug: "tuz-seker-doymus-yag-dso-sinirlari",
+      title: "Tuz, şeker ve doymuş yağ: DSÖ'nün önerdiği sınırlar",
+      tags: ["tuz", "şeker", "yağ", "sağlıklı beslenme"],
+      sourceCitations: [
+        "WHO. Healthy diet fact sheet.",
+        "WHO. Guideline: Sugars intake for adults and children (2015).",
+        "WHO. Saturated fatty acid and trans-fatty acid intake for adults and children: guideline (2023).",
+      ],
+      body: [
+        "Dünya Sağlık Örgütü (DSÖ), günlük beslenmede üç öğenin sınırlanmasını önerir.",
+        "Sodyum: günde 2 gramdan az (yaklaşık 5 gram tuza denk gelir). Serbest şekerler: toplam enerjinin yüzde 10'undan az; yüzde 5'in altına inmek ek fayda sağlar. Doymuş yağ: toplam enerjinin yüzde 10'undan az.",
+        "Günlük 2000 kcal alan biri için yüzde 10 yaklaşık 50 gram serbest şeker ve yaklaşık 22 gram doymuş yağa karşılık gelir. Paketli ürünlerin etiketindeki sodyum ve şeker değerlerine bakmak en kolay başlangıçtır.",
+      ].join("\n\n"),
+    },
+    {
+      slug: "kilo-verirken-protein-neden-onemli",
+      title: "Kilo verirken protein neden önemli?",
+      tags: ["protein", "kilo verme"],
+      sourceCitations: [
+        "Leidy HJ ve ark. The role of protein in weight loss and maintenance. Am J Clin Nutr. 2015.",
+      ],
+      body: [
+        "Kalori kısıtlaması sırasında vücut yalnızca yağ değil, bir miktar kas dokusu da kaybedebilir. Çalışmaların derlemeleri, kilo verirken günlük protein alımının vücut ağırlığının kilogramı başına yaklaşık 1,2–1,6 gram olmasının tokluğa ve kas kütlesinin korunmasına yardımcı olabileceğini gösterir.",
+        "Sağlıklı yetişkinler için günlük gereksinim (RDA) kilogram başına 0,8 gramdır; yani yüksek protein hedefleri bu düzeyin üzerindedir. Böbrek hastalığı gibi durumlarda yüksek protein uygun değildir; miktarı mutlaka diyetisyeniniz belirlemelidir.",
+        "Protein tek başına çözüm değildir: toplam kalori, uyku, hareket ve sürdürülebilirlik de sonucu belirler.",
+      ].join("\n\n"),
+    },
+  ];
+  for (const [index, article] of demoArticles.entries()) {
+    await prisma.article.upsert({
+      where: { slug: article.slug },
+      update: {},
+      create: {
+        ...article,
+        authorId: ayseUser.id,
+        publishedAt: new Date(Date.now() - (index + 1) * 86_400_000 * 3),
+      },
+    });
+  }
+
+  const demoPosts: Array<{ authorId: string; content: string }> = [
+    { authorId: ayseUser.id, content: "Bu hafta danışanlarımdan en çok gelen soru: akşam yemeğini kaça kadar yemeliyim? Yatmadan 2-3 saat önce bitirmek çoğu kişi için uygun bir başlangıç." },
+    { authorId: mehmetUser.id, content: "Antrenman günlerinde karbonhidratı tamamen kesmeyin: egzersiz öncesi ve sonrası öğünler performansı ve toparlanmayı destekler." },
+    { authorId: elifUser.id, content: "İlk haftayı tamamladım! Günlük takip sayesinde ne yediğimi çok daha iyi fark ediyorum." },
+  ];
+  for (const post of demoPosts) {
+    const existing = await prisma.post.findFirst({ where: { authorId: post.authorId, content: post.content } });
+    if (!existing) {
+      await prisma.post.create({ data: post });
+    }
+  }
+
   console.log(
     `Seed tamamlandı: 1 FoodSource, ${sampleFoods.length} FoodItem, 1 admin, 3 diyetisyen, 3 danışan, 3 paket, 2 ödenmiş sipariş, 2 yorum, 1 randevu, 7 referans alım değeri (yer tutucu).`,
   );

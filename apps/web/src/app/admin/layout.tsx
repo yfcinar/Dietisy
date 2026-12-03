@@ -1,16 +1,17 @@
 "use client";
 
+import { Apple, BadgeCheck, Calculator, Library, Newspaper, UserRound, Users } from "lucide-react";
 import { RequireRole } from "@/components/auth/RequireRole";
 import { DashboardNav } from "@/components/layout/DashboardNav";
 
 const NAV_ITEMS = [
-  { href: "/admin/diyetisyenler", label: "Diyetisyenler" },
-  { href: "/admin/besinler", label: "Besinler" },
-  { href: "/admin/kaynaklar", label: "Besin Kaynakçası" },
-  { href: "/admin/kullanicilar", label: "Kullanıcılar" },
-  { href: "/admin/icerik", label: "Makale Yönetimi" },
-  { href: "/admin/referans-degerleri", label: "Referans Değerleri" },
-  { href: "/admin/profil", label: "Profilim" },
+  { href: "/admin/diyetisyenler", label: "Diyetisyenler", icon: BadgeCheck },
+  { href: "/admin/besinler", label: "Besinler", icon: Apple },
+  { href: "/admin/kaynaklar", label: "Besin Kaynakçası", icon: Library },
+  { href: "/admin/kullanicilar", label: "Kullanıcılar", icon: Users },
+  { href: "/admin/icerik", label: "Makale Yönetimi", icon: Newspaper },
+  { href: "/admin/referans-degerleri", label: "Referans Değerleri", icon: Calculator },
+  { href: "/admin/profil", label: "Profilim", icon: UserRound },
 ] as const;
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
