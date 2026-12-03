@@ -3,7 +3,6 @@
 import Link from "next/link";
 import {
   BMI_CATEGORY_LABELS,
-  PERSONAL_ESTIMATE_FIELD_LABELS,
   type ActivityLevel,
   type Goal,
   type PersonalEstimate,
@@ -15,6 +14,9 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { EstimateGoalStep } from "./EstimateGoalStep";
+import { EstimateProfileStep } from "./EstimateProfileStep";
+import { EstimateSteps } from "./EstimateSteps";
 
 const GOAL_LABELS: Record<Goal, string> = {
   WEIGHT_LOSS: "Kilo verme",
@@ -54,18 +56,23 @@ function Stat({ label, value, hint }: { label: string; value: string; hint?: str
 }
 
 // Danışana özel TAHMİNİ günlük değerler. Hesap sunucuda yapılır (clients.personalEstimate);
-// bu bileşen yalnızca gösterir.
+// bu bileşen akışı yönetir: 1) Bilgilerin (eksikleri topla) → 2) Hedefin (kilo ver/al sorusu) → 3) Sonuçların.
 export function PersonalEstimateView() {
   const estimateQuery = trpc.clients.personalEstimate.useQuery();
+  const profileQuery = trpc.clients.getProfile.useQuery();
 
-  if (estimateQuery.isLoading) {
+  if (estimateQuery.isLoading || profileQuery.isLoading) {
     return <Skeleton className="h-64 rounded-lg" />;
   }
   if (estimateQuery.isError) {
     return <QueryErrorNotice message={estimateQuery.error.message} onRetry={() => estimateQuery.refetch()} />;
   }
+  if (profileQuery.isError) {
+    return <QueryErrorNotice message={profileQuery.error.message} onRetry={() => profileQuery.refetch()} />;
+  }
   const estimate = estimateQuery.data;
-  if (!estimate) {
+  const profile = profileQuery.data;
+  if (!estimate || !profile) {
     return null;
   }
 
@@ -74,41 +81,34 @@ export function PersonalEstimateView() {
       <div>
         <h1 className="text-2xl font-semibold text-foreground">Sana özel tahmini değerler</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Profilindeki bilgilerden genel formüllerle hesaplanır. Bunlar bir tahmindir, tıbbi öneri değildir;
+          Üç adımda ilerliyoruz: bilgilerin, hedefin, sonuçların. Bunlar bir tahmindir, tıbbi öneri değildir;
           diyetisyeninin planı her zaman önceliklidir.
         </p>
       </div>
 
-      {!estimate.ready ? <NotReady estimate={estimate} /> : <Ready estimate={estimate} />}
-    </div>
-  );
-}
+      <EstimateProfileStep estimate={estimate} profile={profile} />
 
-function NotReady({ estimate }: { estimate: PersonalEstimate }) {
-  return (
-    <Card className="space-y-3 p-5">
-      {estimate.invalidReason ? (
-        <p className="text-sm text-foreground">{estimate.invalidReason}</p>
-      ) : (
-        <>
-          <p className="text-sm font-medium text-foreground">Değerlerini hesaplayabilmemiz için profilini tamamla</p>
-          <p className="text-sm text-muted-foreground">Eksik bilgiler:</p>
-          <ul className="list-disc pl-5 text-sm text-foreground">
-            {estimate.missing.map((field) => (
-              <li key={field}>{PERSONAL_ESTIMATE_FIELD_LABELS[field]}</li>
-            ))}
-          </ul>
-        </>
+      {estimate.invalidReason && (
+        <Alert variant="destructive">
+          <AlertDescription>{estimate.invalidReason}</AlertDescription>
+        </Alert>
       )}
-      {estimate.dietitianPlanCalories !== null && (
+      {estimate.dietitianPlanCalories !== null && !estimate.ready && (
         <p className="text-sm text-muted-foreground">
           Diyetisyeninin planındaki günlük kalori hedefi: <strong>{estimate.dietitianPlanCalories} kcal</strong>
         </p>
       )}
-      <Link href="/danisan/profil" className="inline-block text-sm font-medium text-primary hover:underline">
-        Profilimi tamamla →
-      </Link>
-    </Card>
+
+      <EstimateGoalStep estimate={estimate} profile={profile} />
+
+      {estimate.ready && (
+        <>
+          <h2 className="pt-2 text-lg font-semibold text-foreground">3 · Sonuçların</h2>
+          <Ready estimate={estimate} />
+          <EstimateSteps steps={estimate.steps} />
+        </>
+      )}
+    </div>
   );
 }
 
@@ -187,7 +187,7 @@ function Ready({ estimate }: { estimate: PersonalEstimate }) {
               Sodyum: en çok <strong>{limits.sodiumMgMax} mg</strong>
             </li>
             <li>
-              Eklenmiş şeker: en çok <strong>{limits.addedSugarGMax} g</strong>
+              Serbest (eklenmiş) şeker: en çok <strong>{limits.addedSugarGMax} g</strong>
             </li>
             <li>
               Doymuş yağ: en çok <strong>{limits.saturatedFatGMax} g</strong>
@@ -219,7 +219,11 @@ function Ready({ estimate }: { estimate: PersonalEstimate }) {
             <p className="text-sm text-foreground">
               Tahmini değişim: <strong>{body.weeklyChangeKg > 0 ? "+" : ""}{body.weeklyChangeKg} kg/hafta</strong>
               {body.weeksToGoal !== null && inputs.targetWeightKg !== null && (
-                <> — {inputs.targetWeightKg} kg hedefine yaklaşık <strong>{body.weeksToGoal} hafta</strong></>
+                <>
+                  {" "}
+                  — {inputs.targetWeightKg} kg hedefine yaklaşık <strong>{body.weeksToGoal} hafta</strong> (kilo
+                  azaldıkça metabolizma yavaşladığı için gerçekte daha uzun sürebilir)
+                </>
               )}
             </p>
           )}
@@ -251,18 +255,6 @@ function Ready({ estimate }: { estimate: PersonalEstimate }) {
           </Link>
         </Card>
       )}
-
-      <details className="rounded-md border p-4 text-sm text-muted-foreground">
-        <summary className="cursor-pointer font-medium text-foreground">Nasıl hesaplandı?</summary>
-        <ul className="mt-3 list-disc space-y-1 pl-5">
-          <li>Bazal metabolizma: Mifflin-St Jeor denklemi (yaş, boy, kilo, cinsiyet).</li>
-          <li>Günlük harcama: bazal metabolizma × aktivite katsayısı (1.2 – 1.9).</li>
-          <li>Hedef: kilo vermede en çok %15 (en çok 750 kcal) açık, kilo almada %10, kas kazanımında %8 fazla.</li>
-          <li>Protein: hedefe göre 0.9–1.8 g/kg (yüksek BMI&apos;da düzeltilmiş kilo), yağ: enerjinin %28&apos;i, karbonhidrat: kalan (en az 130 g).</li>
-          <li>Lif: 1000 kcal başına 14 g. Su: kilo başına yaklaşık 33 ml. Sodyum, şeker ve doymuş yağ üst sınırları DSÖ önerilerindendir.</li>
-          <li>18 yaş altında, hamilelik/emzirme ve hastalık durumlarında bu formüller yetersizdir; diyetisyeninize danışın.</li>
-        </ul>
-      </details>
     </>
   );
 }

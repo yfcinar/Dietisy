@@ -41,7 +41,8 @@ export class ClientsService {
     const [lastWeight, activePlan] = await Promise.all([
       this.prisma.progressLog.findFirst({
         where: { clientId: profile.id, weightKg: { not: null } },
-        orderBy: { logDate: "desc" },
+        // Aynı gün birden fazla ölçüm varsa en son girilen geçerlidir.
+        orderBy: [{ logDate: "desc" }, { createdAt: "desc" }],
         select: { weightKg: true, logDate: true },
       }),
       this.prisma.dietPlan.findFirst({

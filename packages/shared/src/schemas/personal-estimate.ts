@@ -38,6 +38,44 @@ export const BMI_CATEGORY_LABELS: Record<BmiCategory, string> = {
 export const WeightSourceSchema = z.enum(["PROGRESS_LOG", "PROFILE"]);
 export type WeightSource = z.infer<typeof WeightSourceSchema>;
 
+// Her hesap adımının kanıt düzeyi (kullanıcıya açıkça gösterilir):
+//  VALIDATED    : ölçümlerle karşılaştırılarak doğrulanmış denklem (yine de bireyde sapma olabilir)
+//  GUIDELINE    : resmi kurumların (DSÖ, IOM/NASEM, EFSA) veya sistematik derlemelerin önerisi
+//  RULE_OF_THUMB: yaygın pratik kural; kesin kanıtı sınırlı, kişiden kişiye değişir
+export const EvidenceLevelSchema = z.enum(["VALIDATED", "GUIDELINE", "RULE_OF_THUMB"]);
+export type EvidenceLevel = z.infer<typeof EvidenceLevelSchema>;
+
+export const EVIDENCE_LEVEL_LABELS: Record<EvidenceLevel, string> = {
+  VALIDATED: "Doğrulanmış denklem",
+  GUIDELINE: "Kılavuz önerisi",
+  RULE_OF_THUMB: "Pratik kural (kanıtı sınırlı)",
+};
+
+export const EstimateStepSchema = z.object({
+  key: z.string(),
+  title: z.string(),
+  // Kişinin kendi sayılarıyla yazılmış işlem, ör. "10×78 + 6.25×165 − 5×30 − 161 = 1500 kcal".
+  formula: z.string(),
+  evidence: EvidenceLevelSchema,
+  // Dayanak ve sınırlılık açıklaması (kaynak adıyla).
+  basis: z.string(),
+});
+export type EstimateStep = z.infer<typeof EstimateStepSchema>;
+
+export const GoalAdviceSchema = z.object({
+  // BMI'ye göre önerilen hedef; 18 yaş altında null (karar diyetisyende).
+  suggestedGoal: GoalSchema.nullable(),
+  reason: z.string(),
+});
+export type GoalAdvice = z.infer<typeof GoalAdviceSchema>;
+
+export const GoalPreviewSchema = z.object({
+  goal: GoalSchema,
+  targetCalories: z.number().int(),
+  weeklyChangeKg: z.number().nullable(),
+});
+export type GoalPreview = z.infer<typeof GoalPreviewSchema>;
+
 export const PersonalEstimateSchema = z.object({
   // false ise hesap yapılamadı: neden `missing` (eksik zorunlu alanlar) veya `invalidReason`.
   ready: z.boolean(),
@@ -105,5 +143,10 @@ export const PersonalEstimateSchema = z.object({
   meals: z.array(z.object({ mealType: MealTypeSchema, calories: z.number().int() })),
   // Aktif diyet planının kalori hedefi (varsa); diyetisyenin planı tahminden önceliklidir.
   dietitianPlanCalories: z.number().int().nullable(),
+  // "Kilo vermeli miyim, almalı mıyım?" sorusuna BMI'ye dayalı açık gerekçeli öneri ve her seçeneğin sonucu.
+  goalAdvice: GoalAdviceSchema.nullable(),
+  goalPreviews: z.array(GoalPreviewSchema),
+  // Hesabın adım adım dökümü (kişinin kendi sayılarıyla, kanıt düzeyi ve dayanağıyla).
+  steps: z.array(EstimateStepSchema),
 });
 export type PersonalEstimate = z.infer<typeof PersonalEstimateSchema>;

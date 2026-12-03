@@ -43,7 +43,9 @@ describe("ClientsService.getPersonalEstimate", () => {
     const result = await service.getPersonalEstimate("user-1", NOW);
     expect(result.inputs).toMatchObject({ weightKg: 68.5, weightSource: "PROGRESS_LOG", weightDate: "2026-11-30" });
     expect(prisma.progressLog.findFirst).toHaveBeenCalledWith(
-      expect.objectContaining({ where: { clientId: "client-1", weightKg: { not: null } }, orderBy: { logDate: "desc" } }),
+      expect.objectContaining({ where: { clientId: "client-1", weightKg: { not: null } },
+        orderBy: [{ logDate: "desc" }, { createdAt: "desc" }],
+      }),
     );
   });
 

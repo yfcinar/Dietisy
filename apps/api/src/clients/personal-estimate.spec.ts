@@ -87,7 +87,8 @@ describe("computePersonalEstimate", () => {
     });
 
     it("su, üst sınırlar ve öğün dağılımını verir", () => {
-      expect(result.water).toEqual({ ml: 2300, glasses: 12 });
+      // EFSA yeterli alım (kadın 2,0 L toplam) × %80 içecek payı
+      expect(result.water).toEqual({ ml: 1600, glasses: 8 });
       expect(result.limits).toEqual({ sodiumMgMax: 2000, addedSugarGMax: 47, saturatedFatGMax: 21 });
       expect(result.meals).toEqual([
         { mealType: "BREAKFAST", calories: 470 },
@@ -227,6 +228,121 @@ describe("computePersonalEstimate", () => {
       expect(result.body?.bmiCategory).toBe("OBESE");
       // 72.25 + 0.25*(120-72.25) = 84.19 → 1.0 g/kg
       expect(result.macros?.proteinG).toBe(84);
+    });
+  });
+
+  describe("su (EFSA yeterli alım)", () => {
+    it("cinsiyete göre toplam suyun içecek payını verir; kiloya bağlı değildir", () => {
+      expect(computePersonalEstimate(input({ gender: "MALE" })).water?.ml).toBe(2000);
+      expect(computePersonalEstimate(input({ gender: "FEMALE" })).water?.ml).toBe(1600);
+      expect(computePersonalEstimate(input({ gender: "OTHER" })).water?.ml).toBe(1800);
+      expect(computePersonalEstimate(input({ gender: "FEMALE", weightKg: 120 })).water?.ml).toBe(1600);
+    });
+  });
+
+  describe("desteklenen yaş", () => {
+    it("14 yaşın altını hesaplamaz", () => {
+      const result = computePersonalEstimate(input({ birthDate: new Date("2016-01-01") }));
+      expect(result.ready).toBe(false);
+      expect(result.invalidReason).toMatch(/14-100/);
+    });
+  });
+
+  describe("hedef önerisi (kilo vermeli mi, almalı mı?)", () => {
+    const advice = (overrides: Partial<EstimateInput>) => computePersonalEstimate(input(overrides)).goalAdvice;
+
+    it("fazla kilolu: kilo verme önerir, gerekçede sayıları gösterir", () => {
+      const result = advice({}); // BMI 25,7 — sağlıklı üst sınır 67,8 kg
+      expect(result?.suggestedGoal).toBe("WEIGHT_LOSS");
+      expect(result?.reason).toMatch(/25,7/);
+      expect(result?.reason).toMatch(/fazla kilolu/);
+      expect(result?.reason).toMatch(/2,2 kg üstündesiniz/);
+      expect(result?.reason).toMatch(/kas kütlesini ayırt etmez/);
+    });
+
+    it("normal: korumayı önerir", () => {
+      const result = advice({ weightKg: 55 });
+      expect(result?.suggestedGoal).toBe("MAINTENANCE");
+      expect(result?.reason).toMatch(/normal/);
+    });
+
+    it("zayıf: kilo almayı önerir", () => {
+      const result = advice({ weightKg: 50, heightCm: 170 });
+      expect(result?.suggestedGoal).toBe("WEIGHT_GAIN");
+      expect(result?.reason).toMatch(/alt sınırı/);
+    });
+
+    it("obez: kilo vermeyi önerir ve diyetisyen eşliğini vurgular", () => {
+      const result = advice({ weightKg: 120, heightCm: 170 });
+      expect(result?.suggestedGoal).toBe("WEIGHT_LOSS");
+      expect(result?.reason).toMatch(/diyetisyen eşliğinde/);
+    });
+
+    it("18 yaş altında öneri yapmaz", () => {
+      const result = advice({ birthDate: new Date("2011-05-01") });
+      expect(result?.suggestedGoal).toBeNull();
+      expect(result?.reason).toMatch(/diyetisyen/);
+    });
+
+    it("normal BMI'da kilo verme seçilirse uyarır; fazla kilolu biri kilo almak isterse uyarır", () => {
+      const loss = computePersonalEstimate(input({ weightKg: 55, targetWeightKg: null }));
+      expect(loss.warnings.join(" ")).toMatch(/kilo vermek gerekmeyebilir/);
+      const gain = computePersonalEstimate(input({ goal: "WEIGHT_GAIN", targetWeightKg: null }));
+      expect(gain.warnings.join(" ")).toMatch(/kilo alma hedefini diyetisyeninizle/);
+    });
+  });
+
+  describe("hedef önizlemeleri", () => {
+    it("her seçenek için hedef kalori ve haftalık değişimi verir", () => {
+      const previews = computePersonalEstimate(input()).goalPreviews;
+      expect(previews.map((p) => p.goal)).toEqual(["WEIGHT_LOSS", "MAINTENANCE", "WEIGHT_GAIN", "MUSCLE_GAIN"]);
+      expect(previews.map((p) => p.targetCalories)).toEqual([1870, 2200, 2420, 2380]);
+      expect(previews.find((p) => p.goal === "WEIGHT_LOSS")?.weeklyChangeKg).toBe(-0.3);
+      expect(previews.find((p) => p.goal === "MAINTENANCE")?.weeklyChangeKg).toBeNull();
+    });
+
+    it("hesap yapılamıyorsa veya 18 yaş altındaysa önizleme vermez", () => {
+      expect(computePersonalEstimate(input({ weightKg: null })).goalPreviews).toEqual([]);
+      expect(computePersonalEstimate(input({ birthDate: new Date("2011-05-01") })).goalPreviews).toEqual([]);
+    });
+  });
+
+  describe("hesap adımları ve kanıt düzeyi", () => {
+    const result = computePersonalEstimate(input());
+    const step = (key: string) => result.steps.find((s) => s.key === key);
+
+    it("kişinin kendi sayılarıyla işlemi gösterir", () => {
+      expect(step("bmr")?.formula).toBe("10 × 70 + 6,25 × 165 − 5 × 30 − 161 = 1420 kcal");
+      expect(step("tdee")?.formula).toBe("1420 × 1,55 (orta aktif) = 2201 kcal");
+      expect(step("target")?.formula).toMatch(/%15 \(330 kcal\)/);
+      expect(step("target")?.formula).toMatch(/1870 kcal/);
+      expect(step("protein")?.formula).toBe("70 kg × 1,4 g/kg = 98 g");
+      expect(step("fiber")?.formula).toBe("14 g × 1,87 = 26 g");
+      expect(step("bmi")?.formula).toMatch(/70 ÷ \(1,65\)² = 25,7 → fazla kilolu/);
+      expect(step("timeline")?.formula).toMatch(/−0,3 kg\/hafta.*10 kg ÷ 0,3 ≈ 34 hafta/);
+    });
+
+    it("kanıt düzeylerini dürüstçe ayırır: doğrulanmış / kılavuz / pratik kural", () => {
+      expect(step("bmr")?.evidence).toBe("VALIDATED");
+      expect(step("tdee")?.evidence).toBe("RULE_OF_THUMB");
+      expect(step("target")?.evidence).toBe("RULE_OF_THUMB");
+      expect(step("timeline")?.evidence).toBe("RULE_OF_THUMB");
+      for (const key of ["protein", "fat_carbs", "fiber", "water", "limits", "bmi"]) {
+        expect(step(key)?.evidence).toBe("GUIDELINE");
+      }
+    });
+
+    it("sınırlılıkları açıkça yazar", () => {
+      expect(step("bmr")?.basis).toMatch(/Frankenfield 2005/);
+      expect(step("bmr")?.basis).toMatch(/obezlerde doğruluğu daha düşüktür/);
+      expect(step("timeline")?.basis).toMatch(/Hall/);
+      expect(step("timeline")?.basis).toMatch(/daha uzun/);
+      expect(step("water")?.basis).toMatch(/EFSA/);
+    });
+
+    it("hedef kilo yoksa süre adımı eklenmez; hesap yapılamıyorsa adım yoktur", () => {
+      expect(computePersonalEstimate(input({ goal: "MAINTENANCE", targetWeightKg: null })).steps.some((s) => s.key === "timeline")).toBe(false);
+      expect(computePersonalEstimate(input({ weightKg: null })).steps).toEqual([]);
     });
   });
 
