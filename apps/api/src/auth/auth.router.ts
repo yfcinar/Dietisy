@@ -38,10 +38,9 @@ function setRefreshCookie(res: Context["res"], refreshToken: string): void {
   res.cookie(REFRESH_COOKIE_NAME, refreshToken, {
     httpOnly: true,
     secure: IS_PRODUCTION,
-    // Prod'da web ve API ayrı domain'lerde (dietisy-web/-api.onrender.com) çalışıyor —
-    // tarayıcı bunu cross-site sayar, "lax" cross-site fetch/XHR isteklerinde cookie
-    // göndermeyi engeller (sadece top-level navigation'da gönderir). "none" (secure
-    // gerektirir, prod'da zaten açık) cross-site fetch'lerde de cookie gönderilmesini sağlar.
+    // Prod'da web (dietisy.com) ve API (api.dietisy.com) ayrı alt alan adlarında çalışıyor.
+    // Aynı site sayılırlar ama "none" (secure gerektirir, prod'da zaten açık) farklı alan adlı
+    // kurulumlarda (ör. önizleme ortamları) da cookie gönderilmesini garanti eder.
     // Yerelde web+api aynı host (localhost farklı portlar) olduğundan "lax" yeterli.
     sameSite: IS_PRODUCTION ? "none" : "lax",
     maxAge: THIRTY_DAYS_MS,

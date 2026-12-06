@@ -1,0 +1,6 @@
+# Linux'ta çalışacak dosyalar her zaman LF kalsın (CRLF kabuk betiklerini bozar).
+Dockerfile text eol=lf
+.dockerignore text eol=lf
+deploy/** text eol=lf
+.github/** text eol=lf
+*.sh text eol=lf

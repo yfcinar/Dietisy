@@ -1,0 +1,13 @@
+dietisy.com {
+	encode zstd gzip
+	reverse_proxy web:3000
+}
+
+www.dietisy.com {
+	redir https://dietisy.com{uri} permanent
+}
+
+api.dietisy.com {
+	encode zstd gzip
+	reverse_proxy api:4000
+}

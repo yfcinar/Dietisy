@@ -42,6 +42,11 @@ async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, { rawBody: true });
   const config = app.get(ConfigService<Env, true>);
 
+  // Canlıda Caddy (ters vekil) önünde çalışır: gerçek istemci IP'si (hız sınırı, erişim kaydı) için
+  // bir vekil atlamasına güvenilir. Port dışarı açık olmadığı için X-Forwarded-For taklit edilemez.
+  if (process.env.NODE_ENV === "production") {
+    app.set("trust proxy", 1);
+  }
   app.use(cookieParser());
   const allowedOrigins = config
     .get("WEB_ORIGIN", { infer: true })
