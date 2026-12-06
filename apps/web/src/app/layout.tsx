@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="tr" className={`${fontSans.variable} ${fontDisplay.variable} ${fontSerif.variable}`}>
-      <body className="relative flex min-h-screen flex-col font-sans antialiased">
+      <body className="relative flex min-h-screen flex-col overflow-x-clip font-sans antialiased">
         {/* Tüm sayfaların üstüne yayılan ince yeşil zemin: sayfalar boş/düz görünmesin */}
         <div
           aria-hidden
