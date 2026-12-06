@@ -23,7 +23,7 @@ export function WelcomeBanner({ name, message, actions }: WelcomeBannerProps) {
       <Leaf aria-hidden className="pointer-events-none absolute -bottom-8 right-6 -z-10 h-44 w-44 rotate-12 text-white/5" />
       <div className="flex flex-wrap items-center justify-between gap-6">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-lime">{greeting()}</p>
+          <p className="eyebrow text-lime">{greeting()}</p>
           <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">{name}</h1>
           <p className="mt-3 max-w-xl text-base text-forest-foreground/75 sm:text-lg">{message}</p>
         </div>

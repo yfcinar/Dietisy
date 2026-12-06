@@ -40,8 +40,8 @@ const DIETITIAN_POINTS = [
 // Vurgulu başlık: dik kalın sözcük + italik serif sözcük
 function Heading({ children, accent, className }: { children: React.ReactNode; accent: string; className?: string }) {
   return (
-    <h2 className={`font-display text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl ${className ?? ""}`}>
-      {children} <span className="font-serif text-[1.1em] font-normal italic">{accent}</span>
+    <h2 className={`font-display text-display-lg font-extrabold ${className ?? ""}`}>
+      {children} <span className="accent-serif">{accent}</span>
     </h2>
   );
 }
@@ -69,7 +69,7 @@ export default function LandingPage() {
       {/* Danışanlar için: bento */}
       <section>
         <div className="mb-10 max-w-2xl">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary">Danışanlar için</p>
+          <p className="mb-3 eyebrow text-primary">Danışanlar için</p>
           <Heading accent="seninle" className="text-foreground">
             Her gün
           </Heading>
@@ -136,7 +136,7 @@ export default function LandingPage() {
         />
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-lime">Diyetisyenler için</p>
+            <p className="mb-3 eyebrow text-lime">Diyetisyenler için</p>
             <Heading accent="tek panelde">Danışanların</Heading>
             <p className="mt-4 max-w-lg text-lg text-forest-foreground/75">
               Defterden, tablodan ve mesaj gruplarından kurtul. Takip, diyet yazma, paket ve randevu bir arada.
@@ -184,8 +184,8 @@ export default function LandingPage() {
             <Mail className="h-7 w-7" />
           </span>
           <div>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Aklında soru mu var? <span className="font-serif text-[1.1em] font-normal italic text-primary">Bize yaz.</span>
+            <h2 className="font-display text-display-md font-extrabold">
+              Aklında soru mu var? <span className="accent-serif text-primary">Bize yaz.</span>
             </h2>
             <p className="mt-2 max-w-xl text-foreground/70">
               Platform, diyetisyen başvurusu veya verinle ilgili her konuda iletişim formundan bize ulaşabilirsin.
@@ -202,8 +202,8 @@ export default function LandingPage() {
       {/* Kapanış */}
       <section className="relative isolate overflow-hidden rounded-[2rem] bg-sage px-6 py-16 text-center sm:py-24">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_80%_at_50%_0%,hsl(0_0%_100%/0.5),transparent)]" />
-        <h2 className="mx-auto max-w-3xl font-display text-5xl font-extrabold leading-[1.02] tracking-tight text-foreground sm:text-7xl">
-          Hazır mısın? <span className="font-serif text-[1.1em] font-normal italic text-primary">Bugün başla.</span>
+        <h2 className="mx-auto max-w-3xl font-display text-display-xl font-extrabold text-foreground">
+          Hazır mısın? <span className="accent-serif text-primary">Bugün başla.</span>
         </h2>
         <p className="mx-auto mt-5 max-w-md text-lg text-foreground/70">
           Kayıt ücretsiz. Danışan olarak diyetisyenini bul ya da diyetisyen olarak danışanlarını yönetmeye başla.

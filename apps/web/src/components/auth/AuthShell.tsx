@@ -36,7 +36,7 @@ export function AuthShell({ title, description, children, footer }: AuthShellPro
         </Link>
         <div>
           <h2 className="font-display text-4xl font-extrabold leading-[1.02] tracking-tight">
-            Beslenme yolculuğun <span className="font-serif text-[1.1em] font-normal italic text-lime">tek platformda</span>
+            Beslenme yolculuğun <span className="accent-serif text-lime">tek platformda</span>
           </h2>
           <p className="mt-3 max-w-sm text-sm text-forest-foreground/75">
             Diyetisyenler ve danışanlar aynı veriyle, aynı yerde buluşur.

@@ -73,12 +73,12 @@ export function LandingHero() {
             Onaylı diyetisyenler · Kişiye özel planlar
           </span>
 
-          <h1 className="mt-6 font-display text-[3rem] font-extrabold leading-[0.96] tracking-tight text-foreground sm:text-7xl lg:text-[5.75rem]">
+          <h1 className="mt-6 font-display text-display-xl font-extrabold text-foreground">
             Beslenme
             <br />
             yolculuğun
             <br />
-            <span className="font-serif text-[1.1em] font-normal italic text-primary">tek platformda</span>
+            <span className="accent-serif text-primary">tek platformda</span>
           </h1>
 
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/75 sm:text-xl">

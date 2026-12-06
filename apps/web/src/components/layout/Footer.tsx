@@ -22,7 +22,7 @@ const LEGAL_LINKS = [
 function LinkColumn({ title, links }: { title: string; links: Array<{ href: string; label: string }> }) {
   return (
     <div>
-      <p className="text-sm font-semibold uppercase tracking-wider text-lime">{title}</p>
+      <p className="eyebrow text-lime">{title}</p>
       <ul className="mt-4 space-y-2.5">
         {links.map((link) => (
           <li key={link.href}>

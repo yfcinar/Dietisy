@@ -54,12 +54,96 @@
   * {
     @apply border-border;
   }
+  html {
+    /* Türkçe karakterler ve sayılar için net, tutarlı çizim */
+    text-rendering: optimizeLegibility;
+    font-optical-sizing: auto;
+    font-variant-numeric: lining-nums;
+    -webkit-text-size-adjust: 100%;
+  }
   body {
     @apply bg-background text-foreground;
+    line-height: 1.6;
+    letter-spacing: -0.003em;
   }
-  /* Başlıklar ekran yazı tipiyle (Bricolage Grotesque) */
+  /* Başlıklar ekran yazı tipiyle (Bricolage Grotesque): dengeli satır kırma, sıkı iz aralığı */
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
   h1,
   h2 {
-    @apply font-display tracking-tight;
+    @apply tracking-tight;
+    line-height: 1.08;
+  }
+  h3,
+  h4 {
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+  /* Paragraflarda tek sözcüklü yetim satırları önler */
+  p,
+  li,
+  blockquote {
+    text-wrap: pretty;
+  }
+  /* Sayısal sütunlar ve ölçümler hizalı dursun */
+  table,
+  input[type="number"],
+  .tabular {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  small,
+  .text-xs {
+    letter-spacing: 0.005em;
+  }
+}
+
+@layer components {
+  /* Küçük, büyük harfli üst başlık (bölüm etiketi) */
+  .eyebrow {
+    @apply text-xs font-bold uppercase text-primary;
+    letter-spacing: 0.16em;
+  }
+  /* Akıcı ekran başlıkları: ara ekran genişliklerinde de orantılı kalır */
+  .text-display-xl {
+    font-size: clamp(2.75rem, 1.2rem + 6.2vw, 5.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+  .text-display-lg {
+    font-size: clamp(2.25rem, 1.1rem + 4.2vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+  .text-display-md {
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+  /* İtalik serif vurgu sözcüğü: gövde boyuna göre optik olarak dengelenir */
+  .accent-serif {
+    @apply font-serif font-normal italic;
+    font-size: 1.12em;
+    letter-spacing: -0.01em;
+    line-height: 0.9;
+  }
+  /* Uzun metin (makale, KVKK, kullanım koşulları) okuma ölçüsü */
+  .prose-fs {
+    max-width: 68ch;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+  .prose-fs h2 {
+    @apply mt-10 mb-3 text-2xl font-bold;
+  }
+  .prose-fs h3 {
+    @apply mt-8 mb-2 text-xl font-bold;
+  }
+  .prose-fs p + p {
+    margin-top: 1em;
   }
 }

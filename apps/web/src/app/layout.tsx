@@ -5,7 +5,12 @@ import "./globals.css";
 // Yazı tipleri: gövde Manrope, başlıklar Bricolage Grotesque, vurgulu (italik) sözcükler Instrument Serif.
 // latin-ext: Türkçe karakterler (ğ, ş, ı, İ...) için gerekli.
 const fontSans = Manrope({ subsets: ["latin", "latin-ext"], variable: "--font-sans", display: "swap" });
-const fontDisplay = Bricolage_Grotesque({ subsets: ["latin", "latin-ext"], variable: "--font-display", display: "swap" });
+const fontDisplay = Bricolage_Grotesque({
+  subsets: ["latin", "latin-ext"],
+  axes: ["opsz"], // optik boyut: büyük başlıklar daha ince ve zarif çizilir
+  variable: "--font-display",
+  display: "swap",
+});
 const fontSerif = Instrument_Serif({
   subsets: ["latin", "latin-ext"],
   weight: "400",
