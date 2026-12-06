@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BookOpen, LogIn, LogOut, Mail, Rss, UserPlus, Users, type LucideIcon } from "lucide-react";
+import { BookOpen, Calculator, LogIn, LogOut, Mail, Rss, UserPlus, Users, type LucideIcon } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { trpc } from "@/lib/trpc";
 import { PANEL_HREFS } from "@/lib/panel-routes";
@@ -36,6 +36,7 @@ const LINKS: NavLink[] = [
   { href: "/akis", label: "Akış", icon: Rss, authOnly: true },
   { href: "/diyetisyenler", label: "Diyetisyenler", icon: Users },
   { href: "/makaleler", label: "Makaleler", icon: BookOpen },
+  { href: "/kalori-hesaplama", label: "Kalori Hesapla", icon: Calculator },
   { href: "/iletisim", label: "İletişim", icon: Mail },
 ];
 

@@ -23,6 +23,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://dietisy.com"),
   title: { default: "Dietisy", template: "%s | Dietisy" },
   description: "Diyetisyen-danışan ilişkisini ve beslenme takibini dijitalleştiren platform.",
 };

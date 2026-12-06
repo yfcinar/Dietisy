@@ -5,6 +5,7 @@ import { Logo } from "@/components/brand/Logo";
 const PRODUCT_LINKS = [
   { href: "/diyetisyenler", label: "Diyetisyenler" },
   { href: "/makaleler", label: "Makaleler" },
+  { href: "/kalori-hesaplama", label: "Kalori Hesaplama" },
   { href: "/iletisim", label: "İletişim" },
 ];
 

@@ -28,3 +28,5 @@ export * from "./account";
 export * from "./personal-estimate";
 
 export * from "./contact";
+
+export * from "./calculator";

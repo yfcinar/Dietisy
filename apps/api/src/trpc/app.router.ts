@@ -44,6 +44,7 @@ import { createAccountRouter } from "../account/account.router";
 import type { AccountService } from "../account/account.service";
 import type { AccessLogService } from "../access-log/access-log.service";
 import { createAdminContactRouter, createContactRouter } from "../contact/contact.router";
+import { createCalculatorRouter } from "../calculator/calculator.router";
 import type { ContactService } from "../contact/contact.service";
 import type { PostsService } from "../posts/posts.service";
 import { router } from "./trpc";
@@ -101,6 +102,7 @@ export function createAppRouter(deps: AppRouterDeps) {
     posts: createPostsRouter(deps.postsService),
     account: createAccountRouter(deps.accountService, deps.accessLogService, deps.rateLimiter),
     contact: createContactRouter(deps.contactService, deps.rateLimiter),
+    calculator: createCalculatorRouter(deps.rateLimiter),
     admin: router({
       foods: createAdminFoodsRouter(deps.foodsService),
       dietitians: createAdminDietitiansRouter(deps.dietitiansService),
