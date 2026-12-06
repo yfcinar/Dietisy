@@ -4,8 +4,8 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222 20% 12%;
+    --background: 75 18% 96%;
+    --foreground: 150 28% 9%;
 
     --card: 0 0% 100%;
     --card-foreground: 222 20% 12%;
@@ -14,18 +14,18 @@
     --popover-foreground: 222 20% 12%;
 
     /* primary/ring türetildi: brand-600 #15803d */
-    --primary: 142 72% 29%;
+    --primary: 142 62% 23%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 14% 96%;
+    --secondary: 80 14% 93%;
     --secondary-foreground: 222 20% 12%;
 
-    --muted: 220 14% 96%;
-    --muted-foreground: 220 9% 46%;
+    --muted: 80 14% 93%;
+    --muted-foreground: 150 8% 38%;
 
     /* brand-50 tonunda ince yeşil vurgu (hover/callout arka planları için) */
-    --accent: 152 76% 96%;
-    --accent-foreground: 142 65% 22%;
+    --accent: 104 30% 91%;
+    --accent-foreground: 142 55% 17%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
@@ -36,11 +36,17 @@
     --warning: 38 92% 50%;
     --warning-foreground: 26 60% 15%;
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 142 72% 29%;
+    --border: 90 10% 87%;
+    --input: 90 10% 87%;
+    --ring: 142 62% 23%;
 
     --radius: 0.5rem;
+
+    /* vitrin paleti */
+    --sage: 104 28% 88%;
+    --lime: 72 76% 68%;
+    --forest: 150 40% 9%;
+    --forest-foreground: 80 20% 96%;
   }
 }
 
@@ -50,5 +56,10 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  /* Başlıklar ekran yazı tipiyle (Bricolage Grotesque) */
+  h1,
+  h2 {
+    @apply font-display tracking-tight;
   }
 }

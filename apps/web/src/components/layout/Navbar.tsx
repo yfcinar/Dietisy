@@ -78,7 +78,9 @@ export function Navbar() {
                 aria-label={link.label}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-lg px-2.5 py-2 font-medium transition-colors",
+                  "items-center gap-1.5 rounded-lg px-2.5 py-2 font-medium transition-colors",
+                  // Telefonda yalnızca "Diyetisyenler" kalır; diğerleri altbilgide
+                  link.href === "/diyetisyenler" ? "flex" : "hidden sm:flex",
                   active
                     ? "bg-accent text-accent-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -115,7 +117,7 @@ export function Navbar() {
             </div>
           ) : (
             <div className="ml-2 flex items-center gap-2 border-l pl-3">
-              <Button asChild variant="outline" size="sm">
+              <Button asChild variant="outline" size="sm" className="hidden sm:inline-flex">
                 <Link href="/giris">
                   <LogIn className="mr-1.5 h-4 w-4" />
                   Giriş Yap

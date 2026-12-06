@@ -1,5 +1,18 @@
 import type { Metadata } from "next";
+import { Bricolage_Grotesque, Instrument_Serif, Manrope } from "next/font/google";
 import "./globals.css";
+
+// Yazı tipleri: gövde Manrope, başlıklar Bricolage Grotesque, vurgulu (italik) sözcükler Instrument Serif.
+// latin-ext: Türkçe karakterler (ğ, ş, ı, İ...) için gerekli.
+const fontSans = Manrope({ subsets: ["latin", "latin-ext"], variable: "--font-sans", display: "swap" });
+const fontDisplay = Bricolage_Grotesque({ subsets: ["latin", "latin-ext"], variable: "--font-display", display: "swap" });
+const fontSerif = Instrument_Serif({
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
 import { Providers } from "./providers";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -11,8 +24,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="tr">
-      <body className="relative flex min-h-screen flex-col">
+    <html lang="tr" className={`${fontSans.variable} ${fontDisplay.variable} ${fontSerif.variable}`}>
+      <body className="relative flex min-h-screen flex-col font-sans antialiased">
         {/* Tüm sayfaların üstüne yayılan ince yeşil zemin: sayfalar boş/düz görünmesin */}
         <div
           aria-hidden
