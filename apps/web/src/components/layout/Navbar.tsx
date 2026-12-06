@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { BookOpen, LogIn, LogOut, Mail, Rss, UserPlus, Users, type LucideIcon } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { trpc } from "@/lib/trpc";
+import { PANEL_HREFS } from "@/lib/panel-routes";
 import { useAuthStore } from "@/lib/auth-store";
 import { resolveAvatarUrl } from "@/components/profile/AvatarUploader";
 import { Button } from "@/components/ui/button";
@@ -22,12 +23,6 @@ const PROFILE_HREFS: Record<string, string> = {
   CLIENT: "/danisan/profil",
   DIETITIAN: "/diyetisyen/profil",
   ADMIN: "/admin/profil",
-};
-
-const PANEL_HREFS: Record<string, string> = {
-  CLIENT: "/danisan/panel",
-  DIETITIAN: "/diyetisyen/panel",
-  ADMIN: "/admin/diyetisyenler",
 };
 
 interface NavLink {

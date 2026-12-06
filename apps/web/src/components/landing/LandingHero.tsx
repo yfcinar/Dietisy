@@ -8,13 +8,8 @@ import { useAuthStore } from "@/lib/auth-store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
+import { PANEL_HREFS } from "@/lib/panel-routes";
 import { PhoneMockup } from "./PhoneMockup";
-
-const PANEL_HREFS: Record<string, string> = {
-  CLIENT: "/danisan/panel",
-  DIETITIAN: "/diyetisyen/panel",
-  ADMIN: "/admin/diyetisyenler",
-};
 
 const AUDIENCES = [
   {

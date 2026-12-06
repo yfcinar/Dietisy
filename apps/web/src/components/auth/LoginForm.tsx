@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { LoginInputSchema, type LoginInput } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { useAuthStore } from "@/lib/auth-store";
+import { PANEL_HREFS } from "@/lib/panel-routes";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -29,7 +30,7 @@ export function LoginForm() {
     try {
       const result = await loginMutation.mutateAsync(values);
       setSession(result.user, result.tokens.accessToken);
-      router.push("/");
+      router.push(PANEL_HREFS[result.user.role] ?? "/");
       router.refresh();
     } catch (error) {
       setServerError(error instanceof Error ? error.message : "Giriş başarısız oldu");

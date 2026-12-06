@@ -12,6 +12,7 @@ import {
   Users,
 } from "lucide-react";
 import { DietitianMock } from "@/components/landing/DietitianMock";
+import { PanelRedirect } from "@/components/auth/PanelRedirect";
 import { LandingHero } from "@/components/landing/LandingHero";
 import { Button } from "@/components/ui/button";
 
@@ -49,6 +50,7 @@ function Heading({ children, accent, className }: { children: React.ReactNode; a
 export default function LandingPage() {
   return (
     <div className="flex flex-col gap-24 py-2 sm:gap-28">
+      <PanelRedirect />
       <LandingHero />
 
       {/* Güven şeridi */}
