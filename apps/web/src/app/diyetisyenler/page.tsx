@@ -82,7 +82,7 @@ export default function DiyetisyenlerPage() {
             setQuery(event.target.value);
             setLimit(PAGE_SIZE);
           }}
-          className="h-12 rounded-2xl pl-12 text-base shadow-sm"
+          className="h-12 rounded-full pl-12 text-base shadow-sm"
         />
       </div>
 

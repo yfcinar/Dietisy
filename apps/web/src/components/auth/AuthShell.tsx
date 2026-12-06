@@ -22,33 +22,35 @@ interface AuthShellProps {
 export function AuthShell({ title, description, children, footer }: AuthShellProps) {
   return (
     <div className="mx-auto grid max-w-5xl items-stretch gap-0 overflow-hidden rounded-3xl border bg-card shadow-xl shadow-primary/5 lg:grid-cols-2">
-      <aside className="relative isolate hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-primary to-primary/75 p-10 text-primary-foreground lg:flex">
+      <aside className="relative isolate hidden flex-col justify-between overflow-hidden bg-forest p-10 text-forest-foreground lg:flex">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_80%_0%,hsl(0_0%_100%/0.2),transparent)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_80%_0%,hsl(var(--lime)/0.28),transparent)]"
         />
         <Leaf aria-hidden className="pointer-events-none absolute -bottom-10 -right-6 -z-10 h-72 w-72 rotate-12 text-white/10" />
         <Link href="/" className="flex items-center gap-2">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-lime text-forest">
             <Leaf className="h-5 w-5" />
           </span>
-          <span className="text-xl font-bold tracking-tight">Fit Sihirbaz</span>
+          <span className="font-display text-xl font-extrabold tracking-tight">Fit Sihirbaz</span>
         </Link>
         <div>
-          <h2 className="text-3xl font-bold leading-tight tracking-tight">Beslenme yolculuğun tek platformda</h2>
-          <p className="mt-3 max-w-sm text-sm text-primary-foreground/85">
+          <h2 className="font-display text-4xl font-extrabold leading-[1.02] tracking-tight">
+            Beslenme yolculuğun <span className="font-serif text-[1.1em] font-normal italic text-lime">tek platformda</span>
+          </h2>
+          <p className="mt-3 max-w-sm text-sm text-forest-foreground/75">
             Diyetisyenler ve danışanlar aynı veriyle, aynı yerde buluşur.
           </p>
           <ul className="mt-6 space-y-3 text-sm">
             {BENEFITS.map((benefit) => (
               <li key={benefit} className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-white/90" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-lime" />
                 {benefit}
               </li>
             ))}
           </ul>
         </div>
-        <p className="text-xs text-primary-foreground/70">© {new Date().getFullYear()} Fit Sihirbaz</p>
+        <p className="text-xs text-forest-foreground/60">© {new Date().getFullYear()} Fit Sihirbaz</p>
       </aside>
 
       <div className="flex flex-col justify-center p-6 sm:p-10">

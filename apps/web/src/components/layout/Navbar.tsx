@@ -62,10 +62,10 @@ export function Navbar() {
     <header className="sticky top-0 z-20 border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4">
         <Link href={authenticated ? (PANEL_HREFS[user.role] ?? "/") : "/"} className="flex shrink-0 items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-md shadow-primary/25">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-forest text-lime shadow-md shadow-forest/25">
             <Leaf className="h-5 w-5" />
           </span>
-          <span className="whitespace-nowrap text-lg font-bold tracking-tight text-foreground">Fit Sihirbaz</span>
+          <span className="whitespace-nowrap font-display text-lg font-extrabold tracking-tight text-foreground">Fit Sihirbaz</span>
         </Link>
 
         <div className="flex items-center gap-1 text-sm">
@@ -78,11 +78,11 @@ export function Navbar() {
                 aria-label={link.label}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "items-center gap-1.5 rounded-lg px-2.5 py-2 font-medium transition-colors",
+                  "items-center gap-1.5 rounded-full px-3 py-2 font-medium transition-colors",
                   // Telefonda yalnızca "Diyetisyenler" kalır; diğerleri altbilgide
                   link.href === "/diyetisyenler" ? "flex" : "hidden sm:flex",
                   active
-                    ? "bg-accent text-accent-foreground"
+                    ? "bg-sage text-accent-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >

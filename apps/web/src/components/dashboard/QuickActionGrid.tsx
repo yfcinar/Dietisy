@@ -13,15 +13,15 @@ export interface QuickAction {
 export function QuickActionGrid({ title = "Hızlı erişim", actions }: { title?: string; actions: QuickAction[] }) {
   return (
     <section>
-      <h2 className="mb-3 text-lg font-semibold text-foreground">{title}</h2>
+      <h2 className="mb-3 font-display text-2xl font-extrabold text-foreground">{title}</h2>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {actions.map((action) => (
           <Link
             key={action.href}
             href={action.href}
-            className="group flex items-center gap-4 rounded-2xl border bg-card p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md hover:shadow-primary/10"
+            className="group flex items-center gap-4 rounded-3xl border border-forest/10 bg-card p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md hover:shadow-primary/10"
           >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sage text-primary transition-colors group-hover:bg-forest group-hover:text-lime">
               <action.icon className="h-5 w-5" />
             </span>
             <span className="min-w-0 flex-1">

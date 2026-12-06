@@ -10,28 +10,35 @@ interface PageHeaderProps {
   className?: string;
 }
 
-// Tüm iç sayfaların ortak başlık bandı: ikon karosu, başlık, açıklama ve eylemler.
+// Tüm iç sayfaların ortak başlık bandı: pastel panel, koyu ikon karosu, dev başlık, açıklama ve eylemler.
 export function PageHeader({ title, description, icon: Icon, actions, className }: PageHeaderProps) {
   return (
     <header
       className={cn(
-        "relative mb-8 flex flex-wrap items-center justify-between gap-4 overflow-hidden rounded-2xl border bg-gradient-to-br from-accent/80 via-accent/30 to-background p-5 sm:p-6",
+        "relative mb-8 flex flex-wrap items-center justify-between gap-5 overflow-hidden rounded-3xl bg-sage p-6 sm:p-8",
         className,
       )}
     >
-      <div
+      <svg
         aria-hidden
-        className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/10 blur-2xl"
-      />
-      <div className="relative flex items-center gap-4">
+        viewBox="0 0 600 200"
+        className="pointer-events-none absolute -bottom-10 -right-10 h-44 w-[28rem] text-primary/10"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="26"
+        strokeLinecap="round"
+      >
+        <path d="M10 150 C 90 20, 160 20, 150 110 S 230 190, 300 100 S 420 40, 590 120" />
+      </svg>
+      <div className="relative flex items-center gap-4 sm:gap-5">
         {Icon && (
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-md shadow-primary/20">
-            <Icon className="h-6 w-6" />
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-forest text-lime shadow-lg shadow-forest/20">
+            <Icon className="h-7 w-7" />
           </span>
         )}
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">{title}</h1>
-          {description && <p className="mt-0.5 max-w-2xl text-sm text-muted-foreground">{description}</p>}
+          <h1 className="font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">{title}</h1>
+          {description && <p className="mt-1 max-w-2xl text-sm text-foreground/70 sm:text-base">{description}</p>}
         </div>
       </div>
       {actions && <div className="relative flex flex-wrap items-center gap-2">{actions}</div>}

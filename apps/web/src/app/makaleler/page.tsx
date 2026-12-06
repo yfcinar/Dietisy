@@ -40,12 +40,12 @@ export default function MakalelerPage() {
         {articlesQuery.data?.items.map((article) => (
           <Link key={article.id} href={`/makaleler/${article.slug}`} className="group">
             <Card className="flex h-full flex-col overflow-hidden transition-all group-hover:-translate-y-0.5 group-hover:shadow-lg group-hover:shadow-primary/10">
-              <div className="relative flex h-28 items-center justify-center bg-gradient-to-br from-primary/90 to-primary/60">
+              <div className="relative flex h-28 items-center justify-center bg-forest">
                 <div
                   aria-hidden
-                  className="absolute inset-0 bg-[radial-gradient(60%_80%_at_80%_0%,hsl(0_0%_100%/0.22),transparent)]"
+                  className="absolute inset-0 bg-[radial-gradient(60%_80%_at_80%_0%,hsl(var(--lime)/0.3),transparent)]"
                 />
-                <BookOpen className="relative h-10 w-10 text-primary-foreground/90" />
+                <BookOpen className="relative h-10 w-10 text-lime" />
               </div>
               <div className="flex flex-1 flex-col gap-3 p-5">
                 <p className="text-lg font-semibold leading-snug text-foreground group-hover:text-primary">

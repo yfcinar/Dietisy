@@ -21,11 +21,11 @@ const LEGAL_LINKS = [
 function LinkColumn({ title, links }: { title: string; links: Array<{ href: string; label: string }> }) {
   return (
     <div>
-      <p className="text-sm font-semibold text-foreground">{title}</p>
-      <ul className="mt-3 space-y-2">
+      <p className="text-sm font-semibold uppercase tracking-wider text-lime">{title}</p>
+      <ul className="mt-4 space-y-2.5">
         {links.map((link) => (
           <li key={link.href}>
-            <Link href={link.href} className="text-sm text-muted-foreground transition-colors hover:text-primary">
+            <Link href={link.href} className="text-sm text-forest-foreground/70 transition-colors hover:text-lime">
               {link.label}
             </Link>
           </li>
@@ -39,21 +39,21 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-16 border-t bg-gradient-to-b from-muted/30 to-muted/60">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+    <footer className="mt-20 bg-forest text-forest-foreground">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-md shadow-primary/25">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-lime text-forest">
               <Leaf className="h-5 w-5" />
             </span>
-            <span className="text-lg font-bold tracking-tight text-foreground">Fit Sihirbaz</span>
+            <span className="font-display text-xl font-extrabold tracking-tight">Fit Sihirbaz</span>
           </Link>
-          <p className="mt-3 max-w-xs text-sm text-muted-foreground">
+          <p className="mt-4 max-w-xs text-sm text-forest-foreground/70">
             Diyetisyenlerin danışanlarını yönettiği, danışanların diyet planlarını ve ilerlemesini takip ettiği beslenme
             platformu.
           </p>
-          <p className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
-            <ShieldCheck className="h-4 w-4 text-primary" />
+          <p className="mt-5 flex items-center gap-2 text-xs text-forest-foreground/60">
+            <ShieldCheck className="h-4 w-4 text-lime" />
             Sağlık verin açık rızanla işlenir; indirebilir veya silebilirsin.
           </p>
         </div>
@@ -61,8 +61,8 @@ export function Footer() {
         <LinkColumn title="Hesap" links={ACCOUNT_LINKS} />
         <LinkColumn title="Yasal" links={LEGAL_LINKS} />
       </div>
-      <div className="border-t">
-        <p className="mx-auto max-w-6xl px-4 py-4 text-center text-xs text-muted-foreground">
+      <div className="border-t border-white/10">
+        <p className="mx-auto max-w-6xl px-4 py-5 text-center text-xs text-forest-foreground/50">
           © {year} Fit Sihirbaz. Tüm hakları saklıdır.
         </p>
       </div>
