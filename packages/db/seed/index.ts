@@ -289,10 +289,10 @@ async function main() {
 
   const adminPasswordHash = await bcrypt.hash("ChangeMe123!", 10);
   await prisma.user.upsert({
-    where: { email: "admin@fitsihirbaz.com" },
+    where: { email: "admin@dietisy.com" },
     update: {},
     create: {
-      email: "admin@fitsihirbaz.com",
+      email: "admin@dietisy.com",
       passwordHash: adminPasswordHash,
       role: "ADMIN",
       firstName: "Admin",
@@ -321,7 +321,7 @@ async function main() {
   }
 
   const ayseUser = await upsertUser({
-    email: "ayse.yilmaz@fitsihirbaz.com",
+    email: "ayse.yilmaz@dietisy.com",
     role: "DIETITIAN",
     firstName: "Ayşe",
     lastName: "Yılmaz",
@@ -340,7 +340,7 @@ async function main() {
   });
 
   const mehmetUser = await upsertUser({
-    email: "mehmet.demir@fitsihirbaz.com",
+    email: "mehmet.demir@dietisy.com",
     role: "DIETITIAN",
     firstName: "Mehmet",
     lastName: "Demir",
@@ -359,7 +359,7 @@ async function main() {
   });
 
   const zeynepUser = await upsertUser({
-    email: "zeynep.kaya@fitsihirbaz.com",
+    email: "zeynep.kaya@dietisy.com",
     role: "DIETITIAN",
     firstName: "Zeynep",
     lastName: "Kaya",
@@ -556,9 +556,9 @@ async function main() {
 
   // Demo profil detayları: diyetisyen sıralama (eşleştirme) algoritmasını gerçekçi veriyle denemek için.
   const demoCities: Record<string, string> = {
-    "ayse.yilmaz@fitsihirbaz.com": "İzmir",
-    "mehmet.demir@fitsihirbaz.com": "İstanbul",
-    "zeynep.kaya@fitsihirbaz.com": "Ankara",
+    "ayse.yilmaz@dietisy.com": "İzmir",
+    "mehmet.demir@dietisy.com": "İstanbul",
+    "zeynep.kaya@dietisy.com": "Ankara",
   };
   for (const [email, city] of Object.entries(demoCities)) {
     await prisma.dietitianProfile.updateMany({ where: { user: { email } }, data: { city } });

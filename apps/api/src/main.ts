@@ -100,7 +100,7 @@ async function bootstrap() {
   const port = Number(process.env.PORT) || config.get("API_PORT", { infer: true });
   await app.listen(port);
   // eslint-disable-next-line no-console
-  console.log(`Fit Sihirbaz API http://localhost:${port}/trpc`);
+  console.log(`Dietisy API http://localhost:${port}/trpc`);
 }
 
 bootstrap();

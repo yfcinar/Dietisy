@@ -1,8 +1,8 @@
 import { Platform } from "react-native";
 import * as SecureStore from "expo-secure-store";
 
-const REFRESH_TOKEN_KEY = "fitsihirbaz_refresh_token";
-const ONBOARDING_SEEN_KEY = "fitsihirbaz_onboarding_seen";
+const REFRESH_TOKEN_KEY = "dietisy_refresh_token";
+const ONBOARDING_SEEN_KEY = "dietisy_onboarding_seen";
 
 // expo-secure-store'un web karşılığı SDK 57'de boş bir stub (native Keychain/Keystore
 // web'de yok); bu yüzden web'de localStorage'a düşüyoruz — sadece geliştirme/test

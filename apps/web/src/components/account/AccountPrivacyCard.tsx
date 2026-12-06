@@ -24,7 +24,7 @@ export function AccountPrivacyCard() {
   const preflightQuery = trpc.account.deletionPreflight.useQuery(undefined, { enabled: open && isDietitian });
   const exportMutation = trpc.account.exportData.useMutation({
     onSuccess: (result) => {
-      downloadJson(`fit-sihirbaz-verilerim-${result.generatedAt.slice(0, 10)}.json`, result);
+      downloadJson(`dietisy-verilerim-${result.generatedAt.slice(0, 10)}.json`, result);
     },
   });
   const requestMutation = trpc.account.requestDeletion.useMutation({

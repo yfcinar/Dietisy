@@ -1,13 +1,13 @@
-# Fit Sihirbaz — Proje Ana Dokümanı
+# Dietisy — Proje Ana Dokümanı
 
 > Bu dosya projenin çatı dokümanıdır. Detay dosyaları (DATABASE.md, BACKEND.md, WEB.md, MOBIL.md) **kök dizindedir** ve bu dosyayı tamamlar. Bir görevle başlamadan önce bu dosyayı, **GUNCEL_DURUM.md**'yi (daha günceldir, çelişkide o geçerlidir) ve ilgili detay dosyasını oku.
 
 ## 1. Proje Nedir
 
-**Fit Sihirbaz**, Türkiye'de diyetisyenlerin kullandığı BeBiS (Beslenme Bilgi Sistemi) masaüstü yazılımının modern, web+mobil bir alternatifidir. BeBiS'ten farkı:
+**Dietisy**, Türkiye'de diyetisyenlerin kullandığı BeBiS (Beslenme Bilgi Sistemi) masaüstü yazılımının modern, web+mobil bir alternatifidir. BeBiS'ten farkı:
 
 - BeBiS: tek kullanıcılı masaüstü program, sadece besin analizi/diyet planı yapar, internet/mobil/pazaryeri yok.
-- Fit Sihirbaz: çok kullanıcılı SaaS platform. Kapsamlı besin veritabanı + literatür referansları, diyetisyen-danışan ilişki yönetimi, **pazaryeri** (danışanlar diyetisyenlerden online paket satın alabilir), web + iOS + Android, hepsi ortak backend ve veritabanı üzerinden çalışır.
+- Dietisy: çok kullanıcılı SaaS platform. Kapsamlı besin veritabanı + literatür referansları, diyetisyen-danışan ilişki yönetimi, **pazaryeri** (danışanlar diyetisyenlerden online paket satın alabilir), web + iOS + Android, hepsi ortak backend ve veritabanı üzerinden çalışır.
 
 ## 2. Kullanıcı Rolleri
 

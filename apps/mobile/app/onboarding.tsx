@@ -28,7 +28,7 @@ export default function OnboardingScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.content}>
-        <Text style={styles.appName}>Fit Sihirbaz</Text>
+        <Text style={styles.appName}>Dietisy</Text>
         <Text style={styles.tagline}>Diyetisyeninizle aranızdaki dijital köprü</Text>
 
         <View style={styles.highlights}>

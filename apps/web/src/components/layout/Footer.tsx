@@ -47,7 +47,7 @@ export function Footer() {
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-lime text-forest">
               <Leaf className="h-5 w-5" />
             </span>
-            <span className="font-display text-xl font-extrabold tracking-tight">Fit Sihirbaz</span>
+            <span className="font-display text-xl font-extrabold tracking-tight">Dietisy</span>
           </Link>
           <p className="mt-4 max-w-xs text-sm text-forest-foreground/70">
             Diyetisyenlerin danışanlarını yönettiği, danışanların diyet planlarını ve ilerlemesini takip ettiği beslenme
@@ -64,7 +64,7 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <p className="mx-auto max-w-6xl px-4 py-5 text-center text-xs text-forest-foreground/50">
-          © {year} Fit Sihirbaz. Tüm hakları saklıdır.
+          © {year} Dietisy. Tüm hakları saklıdır.
         </p>
       </div>
     </footer>

@@ -1,6 +1,6 @@
 import { CONSENT_VERSION } from "@fit-sihirbaz/shared";
 
-export const metadata = { title: "KVKK Aydınlatma Metni — Fit Sihirbaz" };
+export const metadata = { title: "KVKK Aydınlatma Metni — Dietisy" };
 
 // UYARI: Bu metin bir TASLAKTIR. Yayına almadan önce bir hukukçu tarafından gözden geçirilmeli,
 // köşeli parantezli yer tutucular gerçek bilgilerle doldurulmalıdır (VERBİS kaydı dahil).
@@ -18,7 +18,7 @@ export default function KvkkAydinlatmaPage() {
         <h2 className="text-foreground">1. Veri sorumlusu</h2>
         <p>
           6698 sayılı Kişisel Verilerin Korunması Kanunu (&quot;KVKK&quot;) kapsamında veri sorumlusu, [ŞİRKET ÜNVANI]
-          ([ADRES], [VERBİS SİCİL NO]) &quot;Fit Sihirbaz&quot; platformudur.
+          ([ADRES], [VERBİS SİCİL NO]) &quot;Dietisy&quot; platformudur.
         </p>
       </section>
 

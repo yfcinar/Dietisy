@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const name = `${dietitian.firstName} ${dietitian.lastName}`;
   const description =
-    dietitian.bio?.slice(0, 160) ?? `${name}${dietitian.title ? ` — ${dietitian.title}` : ""} | Fit Sihirbaz`;
+    dietitian.bio?.slice(0, 160) ?? `${name}${dietitian.title ? ` — ${dietitian.title}` : ""} | Dietisy`;
 
   return {
     title: name,

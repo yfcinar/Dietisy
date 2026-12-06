@@ -25,7 +25,7 @@ async function main() {
       passwordHash,
       role: "ADMIN",
       firstName: process.env.ADMIN_FIRST_NAME?.trim() || "Yönetici",
-      lastName: process.env.ADMIN_LAST_NAME?.trim() || "Fit Sihirbaz",
+      lastName: process.env.ADMIN_LAST_NAME?.trim() || "Dietisy",
       isEmailVerified: true,
     },
   });

@@ -66,7 +66,7 @@ export function Navbar() {
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-forest text-lime shadow-md shadow-forest/25">
             <Leaf className="h-5 w-5" />
           </span>
-          <span className="whitespace-nowrap font-display text-lg font-extrabold tracking-tight text-foreground">Fit Sihirbaz</span>
+          <span className="whitespace-nowrap font-display text-lg font-extrabold tracking-tight text-foreground">Dietisy</span>
         </Link>
 
         <div className="flex items-center gap-1 text-sm">

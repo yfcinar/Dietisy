@@ -1,6 +1,6 @@
 import { CONSENT_VERSION } from "@fit-sihirbaz/shared";
 
-export const metadata = { title: "Kullanım Koşulları — Fit Sihirbaz" };
+export const metadata = { title: "Kullanım Koşulları — Dietisy" };
 
 // UYARI: Bu metin bir TASLAKTIR; yayına almadan önce hukuki incelemeden geçmelidir.
 export default function KullanimKosullariPage() {
@@ -16,7 +16,7 @@ export default function KullanimKosullariPage() {
       <section className="mt-2">
         <h2 className="text-foreground">1. Hizmetin kapsamı</h2>
         <p>
-          Fit Sihirbaz, danışanlar ile bağımsız diyetisyenleri buluşturan bir platformdur. Platform tıbbi tavsiye vermez;
+          Dietisy, danışanlar ile bağımsız diyetisyenleri buluşturan bir platformdur. Platform tıbbi tavsiye vermez;
           diyet planları ilgili diyetisyenin sorumluluğundadır. Acil sağlık durumlarında lütfen sağlık kuruluşuna
           başvurunuz.
         </p>

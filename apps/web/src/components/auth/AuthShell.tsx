@@ -32,7 +32,7 @@ export function AuthShell({ title, description, children, footer }: AuthShellPro
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-lime text-forest">
             <Leaf className="h-5 w-5" />
           </span>
-          <span className="font-display text-xl font-extrabold tracking-tight">Fit Sihirbaz</span>
+          <span className="font-display text-xl font-extrabold tracking-tight">Dietisy</span>
         </Link>
         <div>
           <h2 className="font-display text-4xl font-extrabold leading-[1.02] tracking-tight">
@@ -50,7 +50,7 @@ export function AuthShell({ title, description, children, footer }: AuthShellPro
             ))}
           </ul>
         </div>
-        <p className="text-xs text-forest-foreground/60">© {new Date().getFullYear()} Fit Sihirbaz</p>
+        <p className="text-xs text-forest-foreground/60">© {new Date().getFullYear()} Dietisy</p>
       </aside>
 
       <div className="flex flex-col justify-center p-6 sm:p-10">

@@ -1,4 +1,4 @@
-# Fit Sihirbaz — Web Dokümanı (WEB.md)
+# Dietisy — Web Dokümanı (WEB.md)
 
 > `apps/web` için kaynak doküman. Kod yazarken önce `../CLAUDE.md`'yi oku. API sözleşmesi için `../backend/BACKEND.md`'ye bak.
 

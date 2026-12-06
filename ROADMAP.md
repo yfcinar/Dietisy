@@ -1,4 +1,4 @@
-# Fit Sihirbaz — Yol Haritası
+# Dietisy — Yol Haritası
 
 > CLAUDE.md'deki Faz 0-4 tamamlandı (çalışan MVP + shadcn/ui arayüz yenilemesi, PR #23).
 > Bu doküman bundan sonrasını tanımlar. Kuzey yıldızı: **"Türk diyetisyeninin her gün açtığı

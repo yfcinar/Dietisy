@@ -1,4 +1,4 @@
-# Fit Sihirbaz — Backend Dokümanı (BACKEND.md)
+# Dietisy — Backend Dokümanı (BACKEND.md)
 
 > `apps/api` için kaynak doküman. Kod yazarken önce `../CLAUDE.md`'yi, veri modeli için `../db/DATABASE.md`'yi oku.
 

@@ -37,7 +37,7 @@ function describePushNotification(type: string, payload: Record<string, unknown>
     case "SHOWCASE_REQUEST":
       return { title: "Vitrin izni isteği", body: `${payload.dietitianName ?? "Diyetisyeniniz"} değişiminizi vitrininde göstermek için izninizi istiyor.` };
     default:
-      return { title: "Fit Sihirbaz", body: "Yeni bir bildiriminiz var." };
+      return { title: "Dietisy", body: "Yeni bir bildiriminiz var." };
   }
 }
 

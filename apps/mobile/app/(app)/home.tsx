@@ -67,7 +67,7 @@ export default function HomeScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>Fit Sihirbaz</Text>
+      <Text style={styles.title}>Dietisy</Text>
       {user && (
         <Text testID="home-greeting" style={styles.greeting}>
           Hoş geldin, {user.firstName} ({ROLE_LABELS[user.role] ?? user.role})

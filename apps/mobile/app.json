@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Fit Sihirbaz",
-    "slug": "fit-sihirbaz",
-    "scheme": "fitsihirbaz",
+    "name": "Dietisy",
+    "slug": "dietisy",
+    "scheme": "dietisy",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",

@@ -1,4 +1,4 @@
-# Fit Sihirbaz — Veritabanı Dokümanı (DATABASE.md)
+# Dietisy — Veritabanı Dokümanı (DATABASE.md)
 
 > Bu doküman `packages/db` içindeki Prisma şemasının kaynağıdır. Kod yazarken önce `../CLAUDE.md`'yi oku.
 

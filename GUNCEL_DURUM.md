@@ -1,7 +1,15 @@
-# Fit Sihirbaz — Güncel Durum (Kasım 2026)
+# Dietisy — Güncel Durum (Kasım 2026)
 
 > Bu belge, diğer `.md` dosyalarından (CLAUDE, BACKEND, WEB, MOBIL, DATABASE, ROADMAP) **daha günceldir**.
 > Çelişki varsa bu belge geçerlidir. Eski belgeler tasarım niyetini anlatır; burada gerçekte ne olduğu yazılıdır.
+
+## Marka: Dietisy (dietisy.com)
+
+Ürün adı "Fit Sihirbaz"dan **Dietisy**'ye döndü; alan adı `dietisy.com` (global açılım düşünülüyor). Görünen tüm metinler,
+e-posta konuları, belgeler ve demo hesaplar (`*@dietisy.com`) güncellendi. **Bilerek değiştirilmeyenler** (görünmez ya da veri/dağıtım
+riski taşır): `@fit-sihirbaz/*` workspace paket adları, klasör adı, Docker volume (`fitsihirbaz_postgres_data`) ve yerel DB adı
+(`fit_sihirbaz`), `render.yaml` servis adları (canlı dağıtım yeniden oluşur). Canlıya alırken: alan adını sunucuya bağla, `WEB_APP_URL`,
+`WEB_ORIGIN`, `NEXT_PUBLIC_API_URL` ve `MAIL_FROM` değerlerini `dietisy.com` ile güncelle, e-posta için alan adı doğrulaması (SPF/DKIM) yap.
 
 ## Karar: web öncelikli
 
@@ -96,5 +104,5 @@ pnpm typecheck && pnpm test
 Windows notu: `pnpm` yerine `corepack pnpm` kullanılabilir (yönetici yetkisi gerekmez). Giriş hız sınırı
 (15 dk'da 10 deneme) yerelde test ederken takılırsa: `docker compose exec redis redis-cli DEL "ratelimit:auth.login:::1"`.
 
-Demo hesaplar (şifre `Demo1234`): `ayse.yilmaz@fitsihirbaz.com` (diyetisyen), `elif.sahin@example.com` (danışan,
-aktif planı ve takip verisi var), `can.ozturk@example.com`, `deniz.aydin@example.com`, `mehmet.demir@fitsihirbaz.com`.
+Demo hesaplar (şifre `Demo1234`): `ayse.yilmaz@dietisy.com` (diyetisyen), `elif.sahin@example.com` (danışan,
+aktif planı ve takip verisi var), `can.ozturk@example.com`, `deniz.aydin@example.com`, `mehmet.demir@dietisy.com`.

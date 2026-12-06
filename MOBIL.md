@@ -1,4 +1,4 @@
-# Fit Sihirbaz — Mobil Dokümanı (MOBIL.md)
+# Dietisy — Mobil Dokümanı (MOBIL.md)
 
 > `apps/mobile` için kaynak doküman. Kod yazarken önce `../CLAUDE.md`'yi oku. API sözleşmesi için `../backend/BACKEND.md`'ye bak.
 

@@ -1,9 +1,9 @@
-# Fit Sihirbaz 🥑
+# Dietisy 🥑
 
 **Türkiye'nin diyetisyenleri için BeBiS'in yerini alacak, çok kullanıcılı bir SaaS
 platform inşa ediyoruz** — ve bu akşam çalışır halde göreceksin.
 
-BeBiS 20 yıllık, tek kullanıcılı, internetsiz bir masaüstü programı. Fit Sihirbaz ise
+BeBiS 20 yıllık, tek kullanıcılı, internetsiz bir masaüstü programı. Dietisy ise
 web + iOS + Android'de aynı anda çalışan, diyetisyenlerin danışanlarını yönettiği,
 danışanların da pazaryerinden diyetisyen bulup paket satın alabildiği tam bir platform.
 Ve bu repo o platformun **çalışan, uçtan uca test edilmiş** bir hâli — mock değil,
@@ -79,13 +79,13 @@ aynı: **`Demo1234`**
 
 | Rol | E-posta | Ne göreceksin |
 |---|---|---|
-| Diyetisyen | `ayse.yilmaz@fitsihirbaz.com` | Onaylı profil, 2 paket, ödenmiş bir sipariş, 5 yıldızlı bir yorum |
-| Diyetisyen | `mehmet.demir@fitsihirbaz.com` | Onaylı profil, sporcu paketi, ödenmiş sipariş, 4 yıldızlı yorum |
-| Diyetisyen | `zeynep.kaya@fitsihirbaz.com` | **Onay bekliyor** — admin panelindeki onay akışını görmek için |
+| Diyetisyen | `ayse.yilmaz@dietisy.com` | Onaylı profil, 2 paket, ödenmiş bir sipariş, 5 yıldızlı bir yorum |
+| Diyetisyen | `mehmet.demir@dietisy.com` | Onaylı profil, sporcu paketi, ödenmiş sipariş, 4 yıldızlı yorum |
+| Diyetisyen | `zeynep.kaya@dietisy.com` | **Onay bekliyor** — admin panelindeki onay akışını görmek için |
 | Danışan | `elif.sahin@example.com` | Ayşe'den satın almış, yorum bırakmış, yaklaşan bir randevusu var |
 | Danışan | `can.ozturk@example.com` | Mehmet'ten satın almış |
 | Danışan | `deniz.aydin@example.com` | Hiçbir şeye bağlı değil — sıfırdan keşif/satın alma akışını denemek için |
-| Admin | `admin@fitsihirbaz.com` | Şifre: `ChangeMe123!` — `/admin/kullanicilar`, diyetisyen onayı |
+| Admin | `admin@dietisy.com` | Şifre: `ChangeMe123!` — `/admin/kullanicilar`, diyetisyen onayı |
 
 **En hızlı "vay be" anı:** `deniz.aydin@example.com` ile giriş yap → `/diyetisyenler`
 → Ayşe'yi bul → bir paket satın al → mock ödeme sayfasında "Ödemeyi Onayla"'ya bas →

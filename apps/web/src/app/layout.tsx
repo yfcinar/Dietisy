@@ -23,7 +23,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: { default: "Fit Sihirbaz", template: "%s | Fit Sihirbaz" },
+  title: { default: "Dietisy", template: "%s | Dietisy" },
   description: "Diyetisyen-danışan ilişkisini ve beslenme takibini dijitalleştiren platform.",
 };
 
