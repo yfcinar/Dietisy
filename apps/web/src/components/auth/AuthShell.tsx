@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { CheckCircle2, Leaf } from "lucide-react";
+import { Logo } from "@/components/brand/Logo";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const BENEFITS = [
@@ -29,10 +30,7 @@ export function AuthShell({ title, description, children, footer }: AuthShellPro
         />
         <Leaf aria-hidden className="pointer-events-none absolute -bottom-10 -right-6 -z-10 h-72 w-72 rotate-12 text-white/10" />
         <Link href="/" className="flex items-center gap-2">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-lime text-forest">
-            <Leaf className="h-5 w-5" />
-          </span>
-          <span className="font-display text-xl font-extrabold tracking-tight">Dietisy</span>
+          <Logo tone="light" className="text-3xl" />
         </Link>
         <div>
           <h2 className="font-display text-4xl font-extrabold leading-[1.02] tracking-tight">

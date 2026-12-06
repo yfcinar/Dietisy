@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BookOpen, Calculator, Leaf, LogIn, LogOut, Mail, Rss, UserPlus, Users, type LucideIcon } from "lucide-react";
+import { BookOpen, Calculator, LogIn, LogOut, Mail, Rss, UserPlus, Users, type LucideIcon } from "lucide-react";
+import { Logo } from "@/components/brand/Logo";
 import { trpc } from "@/lib/trpc";
 import { useAuthStore } from "@/lib/auth-store";
 import { resolveAvatarUrl } from "@/components/profile/AvatarUploader";
@@ -63,10 +64,7 @@ export function Navbar() {
     <header className="sticky top-0 z-20 border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4">
         <Link href={authenticated ? (PANEL_HREFS[user.role] ?? "/") : "/"} className="flex shrink-0 items-center gap-2">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-forest text-lime shadow-md shadow-forest/25">
-            <Leaf className="h-5 w-5" />
-          </span>
-          <span className="whitespace-nowrap font-display text-lg font-extrabold tracking-tight text-foreground">Dietisy</span>
+          <Logo className="text-[1.65rem]" />
         </Link>
 
         <div className="flex items-center gap-1 text-sm">

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Leaf, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
+import { Logo } from "@/components/brand/Logo";
 
 const PRODUCT_LINKS = [
   { href: "/diyetisyenler", label: "Diyetisyenler" },
@@ -44,10 +45,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" className="flex items-center gap-2">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-lime text-forest">
-              <Leaf className="h-5 w-5" />
-            </span>
-            <span className="font-display text-xl font-extrabold tracking-tight">Dietisy</span>
+            <Logo tone="light" className="text-3xl" />
           </Link>
           <p className="mt-4 max-w-xs text-sm text-forest-foreground/70">
             Diyetisyenlerin danışanlarını yönettiği, danışanların diyet planlarını ve ilerlemesini takip ettiği beslenme
