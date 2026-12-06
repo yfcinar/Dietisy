@@ -7,6 +7,7 @@ import {
   Droplets,
   FilePenLine,
   Flame,
+  Mail,
   MessageCircle,
   Users,
 } from "lucide-react";
@@ -174,6 +175,28 @@ export default function LandingPage() {
             </div>
           ))}
         </div>
+      </section>
+
+      {/* İletişim */}
+      <section className="grid items-center gap-6 rounded-[2rem] border border-forest/10 bg-card p-6 shadow-sm sm:grid-cols-[1fr_auto] sm:p-10">
+        <div className="flex items-start gap-4">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-forest text-lime">
+            <Mail className="h-7 w-7" />
+          </span>
+          <div>
+            <h2 className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+              Aklında soru mu var? <span className="font-serif text-[1.1em] font-normal italic text-primary">Bize yaz.</span>
+            </h2>
+            <p className="mt-2 max-w-xl text-foreground/70">
+              Platform, diyetisyen başvurusu veya verinle ilgili her konuda iletişim formundan bize ulaşabilirsin.
+            </p>
+          </div>
+        </div>
+        <Button asChild size="lg" variant="outline" className="h-12 rounded-full border-forest/25 px-7">
+          <Link href="/iletisim">
+            İletişime geç <ArrowUpRight className="ml-2 h-4 w-4" />
+          </Link>
+        </Button>
       </section>
 
       {/* Kapanış */}

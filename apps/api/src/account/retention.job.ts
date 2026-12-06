@@ -4,6 +4,7 @@ import { Queue, Worker } from "bullmq";
 import IORedis from "ioredis";
 import type { Env } from "../config/env.validation";
 import { AccessLogService } from "../access-log/access-log.service";
+import { ContactService } from "../contact/contact.service";
 import { AccountService } from "./account.service";
 
 export const RETENTION_QUEUE_NAME = "account-retention";
@@ -20,6 +21,8 @@ export class RetentionJob implements OnModuleInit, OnModuleDestroy {
     private readonly config: ConfigService<Env, true>,
     private readonly account: AccountService,
     private readonly accessLog: AccessLogService,
+    // opsiyonel: birim testlerde verilmeden de kurulabilir
+    private readonly contact?: ContactService,
   ) {}
 
   onModuleInit(): void {
@@ -35,11 +38,14 @@ export class RetentionJob implements OnModuleInit, OnModuleDestroy {
   }
 
   // Elle de çağrılabilir (bkz. purge-cli.ts) ve birim testlenir.
-  async run(now: Date = new Date()): Promise<{ anonymized: number; accessLogsDeleted: number }> {
+  async run(now: Date = new Date()): Promise<{ anonymized: number; accessLogsDeleted: number; contactMessagesDeleted: number }> {
     const anonymized = await this.account.purgeDue(now);
     const accessLogsDeleted = await this.accessLog.purgeExpired(now);
-    this.logger.log(`Saklama temizliği: ${anonymized} hesap anonimleştirildi, ${accessLogsDeleted} eski erişim kaydı silindi`);
-    return { anonymized, accessLogsDeleted };
+    const contactMessagesDeleted = (await this.contact?.purgeOld(now)) ?? 0;
+    this.logger.log(
+      `Saklama temizliği: ${anonymized} hesap anonimleştirildi, ${accessLogsDeleted} eski erişim kaydı, ${contactMessagesDeleted} eski iletişim mesajı silindi`,
+    );
+    return { anonymized, accessLogsDeleted, contactMessagesDeleted };
   }
 
   async onModuleDestroy(): Promise<void> {

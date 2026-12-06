@@ -14,6 +14,6 @@ describe("RetentionJob.run", () => {
 
     expect(account.purgeDue).toHaveBeenCalledWith(now);
     expect(accessLog.purgeExpired).toHaveBeenCalledWith(now);
-    expect(result).toEqual({ anonymized: 2, accessLogsDeleted: 7 });
+    expect(result).toEqual({ anonymized: 2, accessLogsDeleted: 7, contactMessagesDeleted: 0 });
   });
 });

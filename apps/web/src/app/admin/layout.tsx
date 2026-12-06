@@ -1,6 +1,6 @@
 "use client";
 
-import { Apple, BadgeCheck, Calculator, Library, Newspaper, UserRound, Users } from "lucide-react";
+import { Apple, BadgeCheck, Calculator, Library, Mail, Newspaper, UserRound, Users } from "lucide-react";
 import { RequireRole } from "@/components/auth/RequireRole";
 import { DashboardNav } from "@/components/layout/DashboardNav";
 
@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { href: "/admin/kullanicilar", label: "Kullanıcılar", icon: Users },
   { href: "/admin/icerik", label: "Makale Yönetimi", icon: Newspaper },
   { href: "/admin/referans-degerleri", label: "Referans Değerleri", icon: Calculator },
+  { href: "/admin/iletisim", label: "İletişim", icon: Mail },
   { href: "/admin/profil", label: "Profilim", icon: UserRound },
 ] as const;
 

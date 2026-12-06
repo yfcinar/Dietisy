@@ -938,3 +938,29 @@ model DataAccessLog {
   @@index([subjectClientId, createdAt])
   @@index([actorUserId, subjectClientId, resource, createdAt])
 }
+
+// ─────────────────────────────────────────────────────────────
+// İletişim formu mesajları (herkese açık /iletisim sayfası)
+// ─────────────────────────────────────────────────────────────
+
+enum ContactTopic {
+  GENERAL
+  DIETITIAN_APPLICATION
+  TECHNICAL
+  PRIVACY
+  OTHER
+}
+
+// Ziyaretçinin yazdığı mesaj: ad, e-posta ve içerik kişisel veridir. Yalnızca yönetici görür; çözümlenmiş
+// mesajlar saklama süresi dolunca silinir (bkz. ContactService.purgeOld).
+model ContactMessage {
+  id          String       @id @default(uuid())
+  name        String
+  email       String
+  topic       ContactTopic
+  message     String
+  handledAt   DateTime?
+  createdAt   DateTime     @default(now())
+
+  @@index([handledAt, createdAt])
+}

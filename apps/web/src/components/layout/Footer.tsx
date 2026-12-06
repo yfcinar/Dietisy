@@ -5,6 +5,7 @@ const PRODUCT_LINKS = [
   { href: "/diyetisyenler", label: "Diyetisyenler" },
   { href: "/makaleler", label: "Makaleler" },
   { href: "/referans-degerleri", label: "Referans Değerleri" },
+  { href: "/iletisim", label: "İletişim" },
 ];
 
 const ACCOUNT_LINKS = [

@@ -20,7 +20,7 @@ async function main() {
     }
     const result = await app.get(RetentionJob).run();
     // eslint-disable-next-line no-console
-    console.log(`Tamam: ${result.anonymized} hesap anonimleştirildi, ${result.accessLogsDeleted} eski erişim kaydı silindi.`);
+    console.log(`Tamam: ${result.anonymized} hesap anonimleştirildi, ${result.accessLogsDeleted} eski erişim kaydı, ${result.contactMessagesDeleted} eski iletişim mesajı silindi.`);
   } finally {
     await app.close();
   }

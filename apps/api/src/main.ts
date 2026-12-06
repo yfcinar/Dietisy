@@ -33,6 +33,7 @@ import { ReferenceIntakesService } from "./reference-intakes/reference-intakes.s
 import { PostsService } from "./posts/posts.service";
 import { AccountService } from "./account/account.service";
 import { AccessLogService } from "./access-log/access-log.service";
+import { ContactService } from "./contact/contact.service";
 import { createAppRouter } from "./trpc/app.router";
 import { createContextFactory } from "./trpc/context";
 import type { Env } from "./config/env.validation";
@@ -81,6 +82,7 @@ async function bootstrap() {
     postsService: app.get(PostsService),
     accountService: app.get(AccountService),
     accessLogService: app.get(AccessLogService),
+    contactService: app.get(ContactService),
     allowMockPayments: config.get("ALLOW_MOCK_PAYMENTS", { infer: true }),
   });
   app.use(

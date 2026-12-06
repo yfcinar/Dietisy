@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BookOpen, Calculator, Leaf, LogIn, LogOut, Rss, UserPlus, Users, type LucideIcon } from "lucide-react";
+import { BookOpen, Calculator, Leaf, LogIn, LogOut, Mail, Rss, UserPlus, Users, type LucideIcon } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAuthStore } from "@/lib/auth-store";
 import { resolveAvatarUrl } from "@/components/profile/AvatarUploader";
@@ -41,6 +41,7 @@ const LINKS: NavLink[] = [
   { href: "/diyetisyenler", label: "Diyetisyenler", icon: Users },
   { href: "/makaleler", label: "Makaleler", icon: BookOpen },
   { href: "/referans-degerleri", label: "Referans Değerleri", icon: Calculator },
+  { href: "/iletisim", label: "İletişim", icon: Mail },
 ];
 
 export function Navbar() {
@@ -76,9 +77,10 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 aria-label={link.label}
+                title={link.label}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "items-center gap-1.5 rounded-full px-3 py-2 font-medium transition-colors",
+                  "items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 font-medium transition-colors",
                   // Telefonda yalnızca "Diyetisyenler" kalır; diğerleri altbilgide
                   link.href === "/diyetisyenler" ? "flex" : "hidden sm:flex",
                   active
@@ -88,7 +90,7 @@ export function Navbar() {
               >
                 <link.icon className="h-4 w-4" />
                 {/* Dar ekranda yalnızca ikon: menü taşmasın */}
-                <span className="hidden lg:inline">{link.label}</span>
+                <span className={cn("hidden xl:inline", active && "lg:inline")}>{link.label}</span>
               </Link>
             );
           })}

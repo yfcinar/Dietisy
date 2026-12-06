@@ -26,3 +26,5 @@ export * from "./showcase";
 export * from "./account";
 
 export * from "./personal-estimate";
+
+export * from "./contact";
