@@ -18,6 +18,7 @@
     "db:migrate": "pnpm --filter @fit-sihirbaz/db migrate",
     "db:seed": "pnpm --filter @fit-sihirbaz/db seed",
     "db:create-admin": "pnpm --filter @fit-sihirbaz/db create-admin",
+    "db:create-dietitian": "pnpm --filter @fit-sihirbaz/db create-dietitian",
     "db:import-usda": "pnpm --filter @fit-sihirbaz/db import-usda",
     "db:purge-deleted": "pnpm --filter @fit-sihirbaz/api purge-deleted"
   },
