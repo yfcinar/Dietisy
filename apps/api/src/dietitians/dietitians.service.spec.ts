@@ -167,6 +167,17 @@ describe("DietitiansService", () => {
       expect(result.total).toBe(1);
       expect(result.items[0].averageRating).toBe(4.5);
     });
+
+    it("yalnızca onaylı diyetisyenleri sorgular", async () => {
+      prisma.dietitianProfile.findMany.mockResolvedValue([]);
+      prisma.dietitianProfile.count.mockResolvedValue(0);
+
+      await service.search({ limit: 20, offset: 0 });
+
+      expect(prisma.dietitianProfile.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({ where: expect.objectContaining({ verificationStatus: "VERIFIED" }) }),
+      );
+    });
   });
 
   describe("getPublicProfile", () => {

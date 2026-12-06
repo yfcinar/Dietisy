@@ -51,7 +51,9 @@ export class DietitiansService {
 
   async search(input: DietitianSearchInput): Promise<DietitianSearchResult> {
     const where: Prisma.DietitianProfileWhereInput = {
-      // Silme bekleyen veya anonimleştirilmiş hesaplar pazaryerinde görünmez.
+      // Yalnızca admin onaylı diyetisyenler listelenir; silme bekleyen veya anonimleştirilmiş
+      // hesaplar pazaryerinde görünmez.
+      verificationStatus: "VERIFIED",
       user: { isActive: true, deletionScheduledFor: null },
       ...(input.specialty ? { specialties: { has: input.specialty } } : {}),
       ...(input.minRating !== undefined ? { averageRating: { gte: input.minRating } } : {}),
