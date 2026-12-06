@@ -3,7 +3,7 @@ import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from "react-na
 import { Link } from "expo-router";
 import { trpc } from "@/lib/trpc";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
-import type { ClientSummary } from "@fit-sihirbaz/shared";
+import type { ClientSummary } from "@dietisy/shared";
 
 export default function ClientsScreen() {
   const [query, setQuery] = useState("");

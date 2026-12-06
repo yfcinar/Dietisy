@@ -5,7 +5,7 @@ import {
   type ListContactMessagesInput,
   type SendContactMessageInput,
   type SetContactHandledInput,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { ContactMessageNotFoundError } from "./contact.errors";
 

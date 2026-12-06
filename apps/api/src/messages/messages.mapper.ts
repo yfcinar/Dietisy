@@ -4,8 +4,8 @@ import type {
   DietitianProfile,
   Message as MessageRow,
   User,
-} from "@fit-sihirbaz/db";
-import type { Conversation, Message, Role } from "@fit-sihirbaz/shared";
+} from "@dietisy/db";
+import type { Conversation, Message, Role } from "@dietisy/shared";
 
 export function toMessage(row: MessageRow): Message {
   return {

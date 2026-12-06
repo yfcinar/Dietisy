@@ -4,8 +4,8 @@ import type {
   Order as OrderRow,
   Package as PackageRow,
   User,
-} from "@fit-sihirbaz/db";
-import type { Order, Role } from "@fit-sihirbaz/shared";
+} from "@dietisy/db";
+import type { Order, Role } from "@dietisy/shared";
 
 type OrderWithRelations = OrderRow & {
   package: PackageRow;

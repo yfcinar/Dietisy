@@ -12,7 +12,7 @@ import {
   RecommendedDietitiansResultSchema,
   RemoveCertificationInputSchema,
   UpdateDietitianProfileInputSchema,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { z } from "zod";
 import { adminProcedure, clientProcedure, dietitianProcedure, publicProcedure, router } from "../trpc/trpc";
 import type { DietitiansService } from "./dietitians.service";

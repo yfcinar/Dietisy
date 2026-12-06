@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
-import type { MeasurementUnit, RecipeIngredientInput } from "@fit-sihirbaz/shared";
+import type { MeasurementUnit, RecipeIngredientInput } from "@dietisy/shared";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";

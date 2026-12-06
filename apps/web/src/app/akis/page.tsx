@@ -4,7 +4,7 @@ import { Rss } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { useState } from "react";
 import { Heart, ImagePlus, MessageCircle, Trash2 } from "lucide-react";
-import type { Post } from "@fit-sihirbaz/shared";
+import type { Post } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { RequireAuth } from "@/components/auth/RequireAuth";
 import { resolveMediaUrl } from "@/lib/media";

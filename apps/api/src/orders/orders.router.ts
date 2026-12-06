@@ -1,6 +1,6 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { CreateOrderInputSchema, OrderSchema } from "@fit-sihirbaz/shared";
+import { CreateOrderInputSchema, OrderSchema } from "@dietisy/shared";
 import { clientProcedure, dietitianProcedure, router } from "../trpc/trpc";
 import type { OrdersService } from "./orders.service";
 import { ClientProfileNotFoundError, DietitianProfileNotFoundError, PackageNotFoundError } from "./orders.errors";

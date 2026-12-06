@@ -8,7 +8,7 @@ import {
   PublicUserSchema,
   RegisterPushTokenInputSchema,
   UpdateProfileInputSchema,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { adminProcedure, protectedProcedure, router } from "../trpc/trpc";
 import type { UsersService } from "./users.service";
 import { CannotDeactivateSelfError, UserNotFoundError } from "./users.errors";

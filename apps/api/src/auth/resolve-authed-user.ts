@@ -1,5 +1,5 @@
 import type { Request } from "express";
-import type { Role } from "@fit-sihirbaz/shared";
+import type { Role } from "@dietisy/shared";
 import type { TokenService } from "./token.service";
 
 export interface AuthedUser {

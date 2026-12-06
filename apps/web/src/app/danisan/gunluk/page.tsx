@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, Droplets, Trash2 } from "lucide-react";
-import { MEAL_TYPE_LABELS, type MealLogStatus, type MealType, type MeasurementUnit } from "@fit-sihirbaz/shared";
+import { MEAL_TYPE_LABELS, type MealLogStatus, type MealType, type MeasurementUnit } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { EmptyState } from "@/components/EmptyState";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";

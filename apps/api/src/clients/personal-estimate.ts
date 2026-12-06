@@ -9,7 +9,7 @@ import type {
   PersonalEstimate,
   PersonalEstimateField,
   WeightSource,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 
 // Danışana özel tahmini günlük değerler. Veritabanından bağımsız saf bir fonksiyondur (test edilebilir).
 // Her hesap adımının kanıt düzeyi `steps` içinde açıkça belirtilir (kanıtlanmış / kılavuz / pratik kural).

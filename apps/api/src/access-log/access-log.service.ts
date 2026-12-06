@@ -4,7 +4,7 @@ import {
   type AccessLogEntry,
   type DataAccessResource,
   type Role,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 
 // Aynı kişinin aynı danışanın aynı verisine kısa sürede tekrar bakması tek kayıt sayılır

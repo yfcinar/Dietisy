@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { UpdateProfileInputSchema, type UpdateProfileInput } from "@fit-sihirbaz/shared";
+import { UpdateProfileInputSchema, type UpdateProfileInput } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { useAuthStore } from "@/lib/auth-store";
 import { AccountPrivacyCard } from "@/components/account/AccountPrivacyCard";

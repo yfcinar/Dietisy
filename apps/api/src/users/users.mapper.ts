@@ -1,5 +1,5 @@
-import type { User } from "@fit-sihirbaz/db";
-import type { AdminUserSummary } from "@fit-sihirbaz/shared";
+import type { User } from "@dietisy/db";
+import type { AdminUserSummary } from "@dietisy/shared";
 
 export function toAdminUserSummary(user: User): AdminUserSummary {
   return {

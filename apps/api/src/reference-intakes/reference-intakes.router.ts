@@ -5,7 +5,7 @@ import {
   ListReferenceIntakesInputSchema,
   ReferenceIntakeSchema,
   UpsertReferenceIntakeInputSchema,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { z } from "zod";
 import { adminProcedure, publicProcedure, router } from "../trpc/trpc";
 import type { ReferenceIntakesService } from "./reference-intakes.service";

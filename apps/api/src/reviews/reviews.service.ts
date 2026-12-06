@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import type { CreateReviewInput, Review } from "@fit-sihirbaz/shared";
+import type { CreateReviewInput, Review } from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { NotificationsService } from "../notifications/notifications.service";
 import { ClientProfileNotFoundError, NoPaidOrderError } from "./reviews.errors";

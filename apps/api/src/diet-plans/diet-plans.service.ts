@@ -1,5 +1,5 @@
 import { Injectable, Logger } from "@nestjs/common";
-import { DietPlanTemplateContentSchema } from "@fit-sihirbaz/shared";
+import { DietPlanTemplateContentSchema } from "@dietisy/shared";
 import type {
   AddDietPlanDayInput,
   ApplyDietPlanTemplateInput,
@@ -22,7 +22,7 @@ import type {
   DuplicateForNewCalorieTargetInput,
   Role,
   UpdateDietPlanMealItemInput,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { NotificationsService } from "../notifications/notifications.service";
 import { AccessLogService } from "../access-log/access-log.service";

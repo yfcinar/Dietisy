@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { z } from "zod";
-import { RecipeCreateInputSchema, type RecipeIngredientInput } from "@fit-sihirbaz/shared";
+import { RecipeCreateInputSchema, type RecipeIngredientInput } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { IngredientPicker } from "@/components/recipes/IngredientPicker";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";

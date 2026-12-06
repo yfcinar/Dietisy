@@ -7,7 +7,7 @@ import {
   ListArticlesInputSchema,
   ListArticlesResultSchema,
   PublishArticleInputSchema,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { adminProcedure, dietitianOrAdminProcedure, publicProcedure, router } from "../trpc/trpc";
 import type { ArticlesService } from "./articles.service";
 import { ArticleAccessDeniedError, ArticleNotFoundError, SlugAlreadyExistsError } from "./articles.errors";

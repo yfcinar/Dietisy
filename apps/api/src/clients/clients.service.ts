@@ -4,7 +4,7 @@ import type {
   DietitianPublicSummary,
   PersonalEstimate,
   UpdateClientProfileInput,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { toDietitianPublicSummary } from "../dietitians/dietitians.mapper";
 import {

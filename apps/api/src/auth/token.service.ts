@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { Injectable } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import jwt from "jsonwebtoken";
-import type { AuthTokens, Role } from "@fit-sihirbaz/shared";
+import type { AuthTokens, Role } from "@dietisy/shared";
 import type { Env } from "../config/env.validation";
 
 export interface AccessTokenPayload {

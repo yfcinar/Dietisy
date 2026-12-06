@@ -1,6 +1,6 @@
 "use client";
 
-import type { ProgressLog } from "@fit-sihirbaz/shared";
+import type { ProgressLog } from "@dietisy/shared";
 
 const CHART_HEIGHT = 160;
 const CHART_WIDTH = 600;

@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { X } from "lucide-react";
-import { AddProgressLogInputSchema, type AddProgressLogInput } from "@fit-sihirbaz/shared";
+import { AddProgressLogInputSchema, type AddProgressLogInput } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { WeightChart } from "@/components/WeightChart";
 import { resolveMediaUrl } from "@/lib/media";

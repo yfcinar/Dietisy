@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { LoginInputSchema, type LoginInput } from "@fit-sihirbaz/shared";
+import { LoginInputSchema, type LoginInput } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { useAuthStore } from "@/lib/auth-store";
 import { Button } from "@/components/ui/button";

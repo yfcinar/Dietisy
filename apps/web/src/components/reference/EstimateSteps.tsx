@@ -1,6 +1,6 @@
 "use client";
 
-import { EVIDENCE_LEVEL_LABELS, type EvidenceLevel, type PersonalEstimate } from "@fit-sihirbaz/shared";
+import { EVIDENCE_LEVEL_LABELS, type EvidenceLevel, type PersonalEstimate } from "@dietisy/shared";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { DATA_ACCESS_RESOURCE_LABELS } from "@fit-sihirbaz/shared";
+import { DATA_ACCESS_RESOURCE_LABELS } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { formatDateTime } from "@/components/account/account-ui";
 import { EmptyState } from "@/components/EmptyState";

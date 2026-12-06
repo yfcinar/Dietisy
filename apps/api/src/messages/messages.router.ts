@@ -6,7 +6,7 @@ import {
   ListMessagesInputSchema,
   MessageSchema,
   SendMessageInputSchema,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { protectedProcedure, router } from "../trpc/trpc";
 import type { MessagesService } from "./messages.service";
 import {

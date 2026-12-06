@@ -2,7 +2,7 @@ import { useState } from "react";
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { trpc } from "@/lib/trpc";
 import { useAuthStore } from "@/lib/auth-store";
-import type { Conversation, Message } from "@fit-sihirbaz/shared";
+import type { Conversation, Message } from "@dietisy/shared";
 
 const POLL_INTERVAL_MS = 5000;
 

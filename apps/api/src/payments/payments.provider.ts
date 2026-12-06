@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
-import type { Order, Package, Payment } from "@fit-sihirbaz/db";
+import type { Order, Package, Payment } from "@dietisy/db";
 import type { Env } from "../config/env.validation";
 
 export interface InitiateCheckoutResult {

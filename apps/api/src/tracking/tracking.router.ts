@@ -14,7 +14,7 @@ import {
   TrackingDaySummarySchema,
   TrackingRangeInputSchema,
   WaterEntrySchema,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { clientProcedure, dietitianProcedure, protectedProcedure, router } from "../trpc/trpc";
 import type { TrackingService } from "./tracking.service";
 import {

@@ -1,14 +1,14 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { randomBytes } from "node:crypto";
 import bcrypt from "bcryptjs";
-import { Prisma } from "@fit-sihirbaz/db";
+import { Prisma } from "@dietisy/db";
 import {
   ACCOUNT_DELETION_GRACE_DAYS,
   type AccountDeletionStatus,
   type AccountExport,
   type DeletionBlocker,
   type DeletionPreflight,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { AccessLogService } from "../access-log/access-log.service";
 import { computeBalance } from "../appointments/session-balance";

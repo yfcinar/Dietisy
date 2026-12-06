@@ -1,5 +1,5 @@
-import type { Notification as NotificationRow } from "@fit-sihirbaz/db";
-import type { Notification } from "@fit-sihirbaz/shared";
+import type { Notification as NotificationRow } from "@dietisy/db";
+import type { Notification } from "@dietisy/shared";
 
 export function toNotification(row: NotificationRow): Notification {
   return {

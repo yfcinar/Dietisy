@@ -1,5 +1,5 @@
-import type { Post as PostRow, PostComment as PostCommentRow, User } from "@fit-sihirbaz/db";
-import type { Post, PostComment } from "@fit-sihirbaz/shared";
+import type { Post as PostRow, PostComment as PostCommentRow, User } from "@dietisy/db";
+import type { Post, PostComment } from "@dietisy/shared";
 
 type PostWithRelations = PostRow & {
   author: User;

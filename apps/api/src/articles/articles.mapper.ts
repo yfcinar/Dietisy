@@ -1,5 +1,5 @@
-import type { Article as ArticleRow, User } from "@fit-sihirbaz/db";
-import type { ArticleDetail, ArticleSummary } from "@fit-sihirbaz/shared";
+import type { Article as ArticleRow, User } from "@dietisy/db";
+import type { ArticleDetail, ArticleSummary } from "@dietisy/shared";
 
 type ArticleWithAuthor = ArticleRow & { author: User };
 

@@ -1,4 +1,4 @@
-import type { ActivityLevel, Gender, Goal } from "@fit-sihirbaz/shared";
+import type { ActivityLevel, Gender, Goal } from "@dietisy/shared";
 import { computePersonalEstimate, type EstimateInput } from "./personal-estimate";
 
 const NOW = new Date("2026-12-03T12:00:00Z");

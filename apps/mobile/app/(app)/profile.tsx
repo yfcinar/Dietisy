@@ -15,7 +15,7 @@ import {
   type UpdateClientProfileInput,
   type UpdateDietitianProfileInput,
   type UpdateProfileInput,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { useAuthStore } from "@/lib/auth-store";
 import { AvatarUploader } from "@/components/AvatarUploader";

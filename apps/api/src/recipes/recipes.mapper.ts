@@ -1,5 +1,5 @@
-import type { FoodItem, MeasurementUnit, NutrientData, Recipe, RecipeIngredient } from "@fit-sihirbaz/db";
-import type { NutrientTotals, RecipeDetail, RecipeIngredientView, RecipeSummary } from "@fit-sihirbaz/shared";
+import type { FoodItem, MeasurementUnit, NutrientData, Recipe, RecipeIngredient } from "@dietisy/db";
+import type { NutrientTotals, RecipeDetail, RecipeIngredientView, RecipeSummary } from "@dietisy/shared";
 import { addTotals, calculateItemNutrients, zeroTotals } from "../diet-plans/diet-plans.calculator";
 
 type IngredientWithFoodItem = RecipeIngredient & { foodItem: FoodItem & { nutrientData: NutrientData | null } };

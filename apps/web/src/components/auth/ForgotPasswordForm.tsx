@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { RequestPasswordResetInputSchema, type RequestPasswordResetInput } from "@fit-sihirbaz/shared";
+import { RequestPasswordResetInputSchema, type RequestPasswordResetInput } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

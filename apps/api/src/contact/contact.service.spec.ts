@@ -1,5 +1,5 @@
 import type { PrismaService } from "../prisma/prisma.service";
-import { SendContactMessageInputSchema } from "@fit-sihirbaz/shared";
+import { SendContactMessageInputSchema } from "@dietisy/shared";
 import { ContactService } from "./contact.service";
 import { ContactMessageNotFoundError } from "./contact.errors";
 

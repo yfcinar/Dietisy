@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-
 import { Link, useRouter } from "expo-router";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { RegisterInputSchema, type RegisterInput } from "@fit-sihirbaz/shared";
+import { RegisterInputSchema, type RegisterInput } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { useAuthStore } from "@/lib/auth-store";
 import { setStoredRefreshToken } from "@/lib/secure-store";

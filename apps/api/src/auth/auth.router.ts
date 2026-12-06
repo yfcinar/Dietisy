@@ -10,7 +10,7 @@ import {
   RequestPasswordResetInputSchema,
   ResetPasswordInputSchema,
   VerifyEmailInputSchema,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import type { Context } from "../trpc/context";
 import { protectedProcedure, publicProcedure, router } from "../trpc/trpc";
 import {
@@ -38,7 +38,7 @@ function setRefreshCookie(res: Context["res"], refreshToken: string): void {
   res.cookie(REFRESH_COOKIE_NAME, refreshToken, {
     httpOnly: true,
     secure: IS_PRODUCTION,
-    // Prod'da web ve API ayrı domain'lerde (fitsihirbaz-web/-api.onrender.com) çalışıyor —
+    // Prod'da web ve API ayrı domain'lerde (dietisy-web/-api.onrender.com) çalışıyor —
     // tarayıcı bunu cross-site sayar, "lax" cross-site fetch/XHR isteklerinde cookie
     // göndermeyi engeller (sadece top-level navigation'da gönderir). "none" (secure
     // gerektirir, prod'da zaten açık) cross-site fetch'lerde de cookie gönderilmesini sağlar.

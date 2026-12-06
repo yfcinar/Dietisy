@@ -1,6 +1,6 @@
 import { Injectable, Logger } from "@nestjs/common";
-import type { Prisma } from "@fit-sihirbaz/db";
-import type { Notification } from "@fit-sihirbaz/shared";
+import type { Prisma } from "@dietisy/db";
+import type { Notification } from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { NotificationAccessDeniedError, NotificationNotFoundError } from "./notifications.errors";
 import { toNotification } from "./notifications.mapper";

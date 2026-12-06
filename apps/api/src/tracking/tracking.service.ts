@@ -12,7 +12,7 @@ import type {
   TrackingDaySummary,
   TrackingRangeInput,
   WaterEntry,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { NotificationsService } from "../notifications/notifications.service";
 import { AccessLogService } from "../access-log/access-log.service";

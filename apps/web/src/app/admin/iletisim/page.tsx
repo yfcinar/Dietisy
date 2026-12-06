@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { CheckCircle2, Mail, RotateCcw } from "lucide-react";
-import { CONTACT_TOPIC_LABELS } from "@fit-sihirbaz/shared";
+import { CONTACT_TOPIC_LABELS } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";

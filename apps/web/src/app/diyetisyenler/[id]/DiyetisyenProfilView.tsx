@@ -6,7 +6,7 @@ import { useParams } from "next/navigation";
 import { BadgeCheck, Briefcase, MapPin, Package, Star } from "lucide-react";
 import { resolveAvatarUrl } from "@/components/profile/AvatarUploader";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { SESSION_MODE_LABELS } from "@fit-sihirbaz/shared";
+import { SESSION_MODE_LABELS } from "@dietisy/shared";
 import { TransformationsSection } from "@/components/showcase/TransformationsSection";
 import { trpc } from "@/lib/trpc";
 import { useAuthStore } from "@/lib/auth-store";

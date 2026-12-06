@@ -3,7 +3,7 @@ import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from "react-na
 import { trpc } from "@/lib/trpc";
 import { useAuthStore } from "@/lib/auth-store";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
-import type { Appointment, AppointmentStatus } from "@fit-sihirbaz/shared";
+import type { Appointment, AppointmentStatus } from "@dietisy/shared";
 
 const STATUS_LABELS: Record<string, string> = {
   SCHEDULED: "Planlandı",

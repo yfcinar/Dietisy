@@ -5,7 +5,7 @@ import { trpc } from "@/lib/trpc";
 import { useAuthStore } from "@/lib/auth-store";
 import { resolveMediaUrl, uploadImageAsset } from "@/lib/uploads";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
-import type { Post } from "@fit-sihirbaz/shared";
+import type { Post } from "@dietisy/shared";
 
 const PAGE_SIZE = 10;
 

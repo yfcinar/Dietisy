@@ -1,5 +1,5 @@
 import { TRPCError } from "@trpc/server";
-import { FoodSourceSchema, UpsertFoodSourceInputSchema, DeleteFoodSourceInputSchema } from "@fit-sihirbaz/shared";
+import { FoodSourceSchema, UpsertFoodSourceInputSchema, DeleteFoodSourceInputSchema } from "@dietisy/shared";
 import { z } from "zod";
 import { adminProcedure, router } from "../trpc/trpc";
 import type { FoodSourcesService } from "./food-sources.service";

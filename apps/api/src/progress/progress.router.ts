@@ -1,6 +1,6 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { AddProgressLogInputSchema, ListProgressLogsInputSchema, ProgressLogSchema } from "@fit-sihirbaz/shared";
+import { AddProgressLogInputSchema, ListProgressLogsInputSchema, ProgressLogSchema } from "@dietisy/shared";
 import { clientProcedure, protectedProcedure, router } from "../trpc/trpc";
 import type { ProgressService } from "./progress.service";
 import {

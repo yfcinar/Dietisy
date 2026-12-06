@@ -7,7 +7,7 @@ import {
   SessionBalanceInputSchema,
   SessionBalanceSchema,
   UpdateAppointmentStatusInputSchema,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { clientProcedure, dietitianProcedure, protectedProcedure, router } from "../trpc/trpc";
 import type { AppointmentsService } from "./appointments.service";
 import {

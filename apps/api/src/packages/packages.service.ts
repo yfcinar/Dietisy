@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import type { Prisma } from "@fit-sihirbaz/db";
+import type { Prisma } from "@dietisy/db";
 import type {
   BrowsePackagesInput,
   BrowsePackagesResult,
@@ -7,7 +7,7 @@ import type {
   Package,
   PackageWithDietitian,
   UpdatePackageInput,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { DietitianProfileNotFoundError, PackageAccessDeniedError, PackageNotFoundError } from "./packages.errors";
 import { toPackage, toPackageWithDietitian } from "./packages.mapper";

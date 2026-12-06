@@ -5,11 +5,10 @@
 
 ## Marka: Dietisy (dietisy.com)
 
-Ürün adı "Fit Sihirbaz"dan **Dietisy**'ye döndü; alan adı `dietisy.com` (global açılım düşünülüyor). Görünen tüm metinler,
-e-posta konuları, belgeler ve demo hesaplar (`*@dietisy.com`) güncellendi. **Bilerek değiştirilmeyenler** (görünmez ya da veri/dağıtım
-riski taşır): `@fit-sihirbaz/*` workspace paket adları, klasör adı, Docker volume (`fitsihirbaz_postgres_data`) ve yerel DB adı
-(`fit_sihirbaz`), `render.yaml` servis adları (canlı dağıtım yeniden oluşur). Canlıya alırken: alan adını sunucuya bağla, `WEB_APP_URL`,
-`WEB_ORIGIN`, `NEXT_PUBLIC_API_URL` ve `MAIL_FROM` değerlerini `dietisy.com` ile güncelle, e-posta için alan adı doğrulaması (SPF/DKIM) yap.
+Ürün adı **Dietisy**; alan adı `dietisy.com` (global açılım düşünülüyor). Kodda, paket kapsamında
+(`@dietisy/*`), belgelerde, Docker/DB adında (`dietisy`) ve demo hesaplarda (`*@dietisy.com`) eski ad kalmadı. Yalnızca yerel klasör adı
+eski kalabilir. Canlıya alırken: alan adını sunucuya bağla, `WEB_APP_URL`, `WEB_ORIGIN`, `NEXT_PUBLIC_API_URL` ve `MAIL_FROM`
+değerlerini `dietisy.com` ile güncelle, e-posta için alan adı doğrulaması (SPF/DKIM) yap.
 
 ## Karar: web öncelikli
 

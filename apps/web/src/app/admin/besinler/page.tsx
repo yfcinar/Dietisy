@@ -6,7 +6,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { FoodCreateInputSchema, type FoodCreateInput, type FoodSummary } from "@fit-sihirbaz/shared";
+import { FoodCreateInputSchema, type FoodCreateInput, type FoodSummary } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { uploadImage } from "@/lib/uploads";
 import { resolveMediaUrl } from "@/lib/media";

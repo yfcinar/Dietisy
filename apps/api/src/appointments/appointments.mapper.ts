@@ -1,5 +1,5 @@
-import type { Appointment as AppointmentRow, ClientProfile, DietitianProfile, User } from "@fit-sihirbaz/db";
-import type { Appointment, Role } from "@fit-sihirbaz/shared";
+import type { Appointment as AppointmentRow, ClientProfile, DietitianProfile, User } from "@dietisy/db";
+import type { Appointment, Role } from "@dietisy/shared";
 
 type AppointmentWithParties = AppointmentRow & {
   client: ClientProfile & { user: User };

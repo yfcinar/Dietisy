@@ -7,7 +7,7 @@ import type {
   Post,
   PostComment,
   TogglePostLikeResult,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { PostAccessDeniedError, PostNotFoundError } from "./posts.errors";
 import { toPost, toPostComment } from "./posts.mapper";

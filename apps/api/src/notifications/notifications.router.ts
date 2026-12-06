@@ -1,6 +1,6 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { MarkNotificationReadInputSchema, NotificationSchema } from "@fit-sihirbaz/shared";
+import { MarkNotificationReadInputSchema, NotificationSchema } from "@dietisy/shared";
 import { protectedProcedure, router } from "../trpc/trpc";
 import type { NotificationsService } from "./notifications.service";
 import { NotificationAccessDeniedError, NotificationNotFoundError } from "./notifications.errors";

@@ -28,7 +28,7 @@ import {
   AssignDietPlanToClientInputSchema,
   UpdateDietPlanInputSchema,
   UpdateDietPlanMealItemInputSchema,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { dietitianProcedure, protectedProcedure, router } from "../trpc/trpc";
 import type { DietPlansService } from "./diet-plans.service";
 import {

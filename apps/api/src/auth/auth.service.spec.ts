@@ -1,4 +1,4 @@
-import { CONSENT_VERSION } from "@fit-sihirbaz/shared";
+import { CONSENT_VERSION } from "@dietisy/shared";
 import { AuthService } from "./auth.service";
 import { PrismaService } from "../prisma/prisma.service";
 import { TokenService } from "./token.service";

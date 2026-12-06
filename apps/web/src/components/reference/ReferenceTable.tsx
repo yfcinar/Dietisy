@@ -4,7 +4,7 @@ import {
   REFERENCE_LIFE_STAGE_LABELS,
   REFERENCE_NUTRIENT_LABELS,
   REFERENCE_SEX_LABELS,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { Scale } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { trpc } from "@/lib/trpc";

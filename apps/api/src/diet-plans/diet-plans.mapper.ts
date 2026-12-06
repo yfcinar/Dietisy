@@ -5,7 +5,7 @@ import type {
   DietPlanMealItem,
   FoodItem,
   NutrientData,
-} from "@fit-sihirbaz/db";
+} from "@dietisy/db";
 import type {
   DietPlanDayView,
   DietPlanDetail,
@@ -14,7 +14,7 @@ import type {
   DietPlanSummary,
   DietPlanTemplateContent,
   DietPlanTemplateSummary,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { calculateRecipeTotalsPerServing, type RecipeWithIngredients } from "../recipes/recipes.mapper";
 import { addTotals, calculateItemNutrients, zeroTotals } from "./diet-plans.calculator";
 import { DietPlanFoodItemNotFoundError } from "./diet-plans.errors";

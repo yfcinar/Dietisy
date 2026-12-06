@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
-import type { Prisma } from "@fit-sihirbaz/db";
-import type { RecipeCreateInput, RecipeDetail, RecipeSummary, RecipeUpdateInput, Role } from "@fit-sihirbaz/shared";
+import type { Prisma } from "@dietisy/db";
+import type { RecipeCreateInput, RecipeDetail, RecipeSummary, RecipeUpdateInput, Role } from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import {
   RecipeAccessDeniedError,

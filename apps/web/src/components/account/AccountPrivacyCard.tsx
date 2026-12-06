@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ACCOUNT_DELETION_GRACE_DAYS } from "@fit-sihirbaz/shared";
+import { ACCOUNT_DELETION_GRACE_DAYS } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { useAuthStore } from "@/lib/auth-store";
 import { Card } from "@/components/ui/card";

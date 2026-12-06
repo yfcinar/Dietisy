@@ -8,7 +8,7 @@ import {
   type Gender,
   type PersonalEstimate,
   type PersonalEstimateField,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

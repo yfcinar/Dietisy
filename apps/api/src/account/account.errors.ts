@@ -1,4 +1,4 @@
-import type { DeletionBlocker } from "@fit-sihirbaz/shared";
+import type { DeletionBlocker } from "@dietisy/shared";
 
 export class AccountNotFoundError extends Error {}
 export class InvalidPasswordError extends Error {}

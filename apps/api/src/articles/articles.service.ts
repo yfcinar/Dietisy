@@ -1,12 +1,12 @@
 import { Injectable } from "@nestjs/common";
-import type { Prisma } from "@fit-sihirbaz/db";
+import type { Prisma } from "@dietisy/db";
 import type {
   ArticleDetail,
   ArticleSummary,
   CreateArticleInput,
   ListArticlesInput,
   ListArticlesResult,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { ArticleAccessDeniedError, ArticleNotFoundError, SlugAlreadyExistsError } from "./articles.errors";
 import { toArticleDetail, toArticleSummary } from "./articles.mapper";

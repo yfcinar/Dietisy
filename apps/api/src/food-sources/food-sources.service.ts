@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import type { FoodSource, UpsertFoodSourceInput } from "@fit-sihirbaz/shared";
+import type { FoodSource, UpsertFoodSourceInput } from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { FoodSourceInUseError, FoodSourceNotFoundError } from "./food-sources.errors";
 import { toFoodSource } from "./food-sources.mapper";

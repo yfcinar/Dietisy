@@ -6,7 +6,7 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CreateDietPlanInputSchema, type CreateDietPlanInput } from "@fit-sihirbaz/shared";
+import { CreateDietPlanInputSchema, type CreateDietPlanInput } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { DietPlanBuilder } from "@/components/diet-plans/DietPlanBuilder";
 import { TemplatePicker } from "@/components/diet-plans/TemplatePicker";

@@ -1,3 +1,4 @@
+name: dietisy
 services:
   postgres:
     image: postgres:16
@@ -5,11 +6,11 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: fit_sihirbaz
+      POSTGRES_DB: dietisy
     ports:
       - "5432:5432"
     volumes:
-      - fitsihirbaz_postgres_data:/var/lib/postgresql/data
+      - dietisy_postgres_data:/var/lib/postgresql/data
 
   redis:
     image: redis:7
@@ -18,4 +19,4 @@ services:
       - "6379:6379"
 
 volumes:
-  fitsihirbaz_postgres_data:
+  dietisy_postgres_data:

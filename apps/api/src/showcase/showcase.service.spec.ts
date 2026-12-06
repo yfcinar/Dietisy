@@ -1,4 +1,4 @@
-import { CONSENT_VERSION } from "@fit-sihirbaz/shared";
+import { CONSENT_VERSION } from "@dietisy/shared";
 import type { NotificationsService } from "../notifications/notifications.service";
 import type { PrismaService } from "../prisma/prisma.service";
 import {

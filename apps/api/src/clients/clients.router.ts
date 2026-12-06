@@ -6,7 +6,7 @@ import {
   LinkToDietitianInputSchema,
   PersonalEstimateSchema,
   UpdateClientProfileInputSchema,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { clientProcedure, dietitianProcedure, router } from "../trpc/trpc";
 import type { ClientsService } from "./clients.service";
 import {

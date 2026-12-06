@@ -1,5 +1,5 @@
-import type { ReferenceIntake as ReferenceIntakeRow } from "@fit-sihirbaz/db";
-import type { ReferenceIntake } from "@fit-sihirbaz/shared";
+import type { ReferenceIntake as ReferenceIntakeRow } from "@dietisy/db";
+import type { ReferenceIntake } from "@dietisy/shared";
 
 export function toReferenceIntake(row: ReferenceIntakeRow): ReferenceIntake {
   return {

@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import type { Conversation, Message, Role } from "@fit-sihirbaz/shared";
+import type { Conversation, Message, Role } from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { NotificationsService } from "../notifications/notifications.service";
 import {

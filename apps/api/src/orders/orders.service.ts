@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import type { CreateOrderInput, Order } from "@fit-sihirbaz/shared";
+import type { CreateOrderInput, Order } from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { ClientProfileNotFoundError, DietitianProfileNotFoundError, PackageNotFoundError } from "./orders.errors";
 import { toOrder } from "./orders.mapper";

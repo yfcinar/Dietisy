@@ -1,5 +1,5 @@
 {
-  "name": "@fit-sihirbaz/db",
+  "name": "@dietisy/db",
   "version": "0.0.1",
   "private": true,
   "main": "src/index.ts",

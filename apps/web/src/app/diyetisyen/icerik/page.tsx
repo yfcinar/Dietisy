@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CreateArticleInputSchema, type CreateArticleInput } from "@fit-sihirbaz/shared";
+import { CreateArticleInputSchema, type CreateArticleInput } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
 import { Input } from "@/components/ui/input";

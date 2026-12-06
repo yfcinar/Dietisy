@@ -6,7 +6,7 @@ import {
   AccountExportSchema,
   DeletionPreflightSchema,
   RequestAccountDeletionInputSchema,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { clientProcedure, protectedProcedure, router } from "../trpc/trpc";
 import { createIpRateLimitMiddleware } from "../trpc/rate-limit.middleware";
 import type { RateLimiterService } from "../rate-limit/rate-limiter.service";

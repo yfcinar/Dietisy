@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { ArticleDetail } from "@fit-sihirbaz/shared";
+import type { ArticleDetail } from "@dietisy/shared";
 import { fetchTrpcQuery } from "@/lib/trpc-server";
 import { MakaleDetayView } from "./MakaleDetayView";
 

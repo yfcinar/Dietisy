@@ -1,5 +1,5 @@
-import type { ClientProfile, Review as ReviewRow, User } from "@fit-sihirbaz/db";
-import type { Review } from "@fit-sihirbaz/shared";
+import type { ClientProfile, Review as ReviewRow, User } from "@dietisy/db";
+import type { Review } from "@dietisy/shared";
 
 type ReviewWithClient = ReviewRow & { client: ClientProfile & { user: User } };
 

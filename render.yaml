@@ -1,11 +1,11 @@
 services:
   - type: web
-    name: fitsihirbaz-api
+    name: dietisy-api
     runtime: node
     plan: free
     region: frankfurt
-    buildCommand: pnpm install --frozen-lockfile && pnpm --filter @fit-sihirbaz/db generate && pnpm --filter @fit-sihirbaz/db migrate:deploy
-    startCommand: pnpm --filter @fit-sihirbaz/api start:prod
+    buildCommand: pnpm install --frozen-lockfile && pnpm --filter @dietisy/db generate && pnpm --filter @dietisy/db migrate:deploy
+    startCommand: pnpm --filter @dietisy/api start:prod
     healthCheckPath: /health
     envVars:
       - key: NODE_ENV
@@ -14,12 +14,12 @@ services:
         value: "20"
       - key: DATABASE_URL
         fromDatabase:
-          name: fitsihirbaz-db
+          name: dietisy-db
           property: connectionString
       - key: REDIS_URL
         fromService:
           type: redis
-          name: fitsihirbaz-redis
+          name: dietisy-redis
           property: connectionString
       - key: JWT_ACCESS_SECRET
         generateValue: true
@@ -28,9 +28,9 @@ services:
       - key: PAYMENT_WEBHOOK_SECRET
         generateValue: true
       - key: WEB_ORIGIN
-        value: https://fitsihirbaz-web.onrender.com
+        value: https://dietisy-web.onrender.com
       - key: WEB_APP_URL
-        value: https://fitsihirbaz-web.onrender.com
+        value: https://dietisy-web.onrender.com
       # resend.com'dan key alındıktan sonra Render dashboard'undan elle girilir.
       # Boşken mail/mail.module.ts otomatik ConsoleMailProvider'a düşer (loglar Render log
       # viewer'da görünür, gerçek e-posta gönderilmez).
@@ -40,36 +40,36 @@ services:
         sync: false
 
   - type: web
-    name: fitsihirbaz-web
+    name: dietisy-web
     runtime: node
     plan: free
     region: frankfurt
-    buildCommand: pnpm install --frozen-lockfile && pnpm --filter @fit-sihirbaz/db generate && pnpm --filter @fit-sihirbaz/web build
-    startCommand: pnpm --filter @fit-sihirbaz/web start
+    buildCommand: pnpm install --frozen-lockfile && pnpm --filter @dietisy/db generate && pnpm --filter @dietisy/web build
+    startCommand: pnpm --filter @dietisy/web start
     envVars:
       - key: NODE_ENV
         value: production
       - key: NODE_VERSION
         value: "20"
       - key: NEXT_PUBLIC_API_URL
-        value: https://fitsihirbaz-api.onrender.com
+        value: https://dietisy-api.onrender.com
       # Web runtime'da veritabanını hiç kullanmıyor — bu sadece build sırasında
-      # `pnpm --filter @fit-sihirbaz/db generate`nin prisma şema validasyonunu
+      # `pnpm --filter @dietisy/db generate`nin prisma şema validasyonunu
       # geçmesi için gerekli (packages/db/src/index.ts, @prisma/client tiplerini
       # re-export ediyor; apps/web, apps/api'nin tRPC AppRouter tipini type-only
       # import ettiği için build'de bu tipler transitive olarak gerekiyor).
       - key: DATABASE_URL
         fromDatabase:
-          name: fitsihirbaz-db
+          name: dietisy-db
           property: connectionString
 
   - type: redis
-    name: fitsihirbaz-redis
+    name: dietisy-redis
     plan: free
     region: frankfurt
     ipAllowList: []
 
 databases:
-  - name: fitsihirbaz-db
+  - name: dietisy-db
     plan: free
     region: frankfurt

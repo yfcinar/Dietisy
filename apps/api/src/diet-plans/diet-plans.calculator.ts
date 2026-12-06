@@ -1,4 +1,4 @@
-import type { MeasurementUnit, NutrientTotals } from "@fit-sihirbaz/shared";
+import type { MeasurementUnit, NutrientTotals } from "@dietisy/shared";
 
 export function zeroTotals(): NutrientTotals {
   return { calories: 0, protein: 0, carbs: 0, fat: 0 };

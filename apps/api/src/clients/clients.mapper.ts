@@ -1,5 +1,5 @@
-import type { ClientProfile as ClientProfileRow, User } from "@fit-sihirbaz/db";
-import type { ClientProfile } from "@fit-sihirbaz/shared";
+import type { ClientProfile as ClientProfileRow, User } from "@dietisy/db";
+import type { ClientProfile } from "@dietisy/shared";
 
 type ClientProfileWithUser = ClientProfileRow & { user: User };
 

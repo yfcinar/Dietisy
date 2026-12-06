@@ -1,4 +1,4 @@
-import { MEAL_TYPE_LABELS, type NutrientTotals } from "@fit-sihirbaz/shared";
+import { MEAL_TYPE_LABELS, type NutrientTotals } from "@dietisy/shared";
 
 export { MEAL_TYPE_LABELS };
 

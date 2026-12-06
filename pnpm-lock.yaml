@@ -16,10 +16,10 @@ importers:
 
   apps/api:
     dependencies:
-      '@fit-sihirbaz/db':
+      '@dietisy/db':
         specifier: workspace:*
         version: link:../../packages/db
-      '@fit-sihirbaz/shared':
+      '@dietisy/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       '@nestjs/common':
@@ -125,7 +125,7 @@ importers:
       '@expo/metro-runtime':
         specifier: ~57.0.2
         version: 57.0.2(@expo/log-box@57.0.0)(expo@57.0.1)(react-dom@19.2.3(react@19.2.3))(react-native@0.86.0(@babel/core@7.29.7)(@react-native/metro-config@0.86.0(@babel/core@7.29.7))(@types/react@19.2.17)(react@19.2.3))(react@19.2.3)
-      '@fit-sihirbaz/shared':
+      '@dietisy/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       '@hookform/resolvers':
@@ -198,7 +198,7 @@ importers:
         specifier: ^4.5.4
         version: 4.5.7(@types/react@19.2.17)(react@19.2.3)
     devDependencies:
-      '@fit-sihirbaz/api':
+      '@dietisy/api':
         specifier: workspace:*
         version: link:../api
       '@types/react':
@@ -210,7 +210,7 @@ importers:
 
   apps/web:
     dependencies:
-      '@fit-sihirbaz/shared':
+      '@dietisy/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       '@hookform/resolvers':
@@ -283,7 +283,7 @@ importers:
         specifier: ^4.5.4
         version: 4.5.7(@types/react@18.3.31)(react@18.3.1)
     devDependencies:
-      '@fit-sihirbaz/api':
+      '@dietisy/api':
         specifier: workspace:*
         version: link:../api
       '@types/node':

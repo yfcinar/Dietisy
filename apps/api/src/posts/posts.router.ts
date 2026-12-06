@@ -10,7 +10,7 @@ import {
   PostSchema,
   TogglePostLikeInputSchema,
   TogglePostLikeResultSchema,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { z } from "zod";
 import { protectedProcedure, router } from "../trpc/trpc";
 import type { PostsService } from "./posts.service";

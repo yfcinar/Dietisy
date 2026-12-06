@@ -1,5 +1,5 @@
-import type { DietitianProfile, Package as PackageRow, User } from "@fit-sihirbaz/db";
-import type { Package, PackageWithDietitian } from "@fit-sihirbaz/shared";
+import type { DietitianProfile, Package as PackageRow, User } from "@dietisy/db";
+import type { Package, PackageWithDietitian } from "@dietisy/shared";
 
 export function toPackage(row: PackageRow): Package {
   return {

@@ -1,5 +1,5 @@
 import { TRPCError } from "@trpc/server";
-import { CreateReviewInputSchema, ListReviewsInputSchema, ReviewSchema } from "@fit-sihirbaz/shared";
+import { CreateReviewInputSchema, ListReviewsInputSchema, ReviewSchema } from "@dietisy/shared";
 import { z } from "zod";
 import { clientProcedure, publicProcedure, router } from "../trpc/trpc";
 import type { ReviewsService } from "./reviews.service";

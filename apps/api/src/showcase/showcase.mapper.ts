@@ -1,4 +1,4 @@
-import type { Goal, ShowcaseTransformation } from "@fit-sihirbaz/shared";
+import type { Goal, ShowcaseTransformation } from "@dietisy/shared";
 
 export interface ShowcaseLog {
   logDate: Date;

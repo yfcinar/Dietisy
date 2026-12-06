@@ -1,5 +1,5 @@
-import type { ProgressLog as ProgressLogRow } from "@fit-sihirbaz/db";
-import type { ProgressLog } from "@fit-sihirbaz/shared";
+import type { ProgressLog as ProgressLogRow } from "@dietisy/db";
+import type { ProgressLog } from "@dietisy/shared";
 
 function toNullableNumber(value: unknown): number | null {
   return value === null || value === undefined ? null : Number(value);

@@ -1,4 +1,4 @@
-import type { Goal, SessionMode } from "@fit-sihirbaz/shared";
+import type { Goal, SessionMode } from "@dietisy/shared";
 
 // Danışana diyetisyen önerisi için şeffaf, açıklanabilir puanlama.
 //

@@ -1,10 +1,10 @@
 import { Injectable, Logger } from "@nestjs/common";
-import { CONSENT_VERSION } from "@fit-sihirbaz/shared";
+import { CONSENT_VERSION } from "@dietisy/shared";
 import type {
   MyShowcaseConsent,
   SetShowcaseConsentInput,
   ShowcaseTransformation,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { NotificationsService } from "../notifications/notifications.service";
 import {

@@ -1,5 +1,5 @@
-import type { DietitianProfile as DietitianProfileRow, User } from "@fit-sihirbaz/db";
-import type { ClientSummary, DietitianProfile, DietitianPublicSummary } from "@fit-sihirbaz/shared";
+import type { DietitianProfile as DietitianProfileRow, User } from "@dietisy/db";
+import type { ClientSummary, DietitianProfile, DietitianPublicSummary } from "@dietisy/shared";
 
 type DietitianProfileWithUser = DietitianProfileRow & { user: User };
 

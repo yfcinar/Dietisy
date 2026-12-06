@@ -22,7 +22,7 @@
 Monorepo, **tek backend, tek veritabanı** — web, mobil ve backend aynı Prisma şemasından ve aynı ortak tip/validasyon katmanından beslenir.
 
 ```
-fit-sihirbaz/
+dietisy/
 ├── apps/
 │   ├── web/       → Next.js 14 (App Router) — danışan + diyetisyen + admin web arayüzü
 │   ├── mobile/    → Expo / React Native — iOS + Android tek kod tabanı

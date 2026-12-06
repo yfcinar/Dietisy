@@ -1,11 +1,11 @@
 import { Injectable } from "@nestjs/common";
-import { Prisma } from "@fit-sihirbaz/db";
+import { Prisma } from "@dietisy/db";
 import type {
   FoodCreateInput,
   FoodDetail,
   FoodSearchInput,
   FoodSearchResult,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { FoodNotFoundError } from "./foods.errors";
 import { toFoodDetail, toFoodSummary } from "./foods.mapper";

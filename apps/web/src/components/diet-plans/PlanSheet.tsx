@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Copy, Plus, Trash2 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
-import type { DietPlanDetail, MealType } from "@fit-sihirbaz/shared";
+import type { DietPlanDetail, MealType } from "@dietisy/shared";
 import { MEAL_TYPE_LABELS, formatAmount } from "./diet-plan-ui";
 import { MacroCells, SheetAddRow, SheetItemRow, SheetMealHeader } from "./SheetParts";
 

@@ -1,5 +1,5 @@
 import { TRPCError, initTRPC } from "@trpc/server";
-import type { Role } from "@fit-sihirbaz/shared";
+import type { Role } from "@dietisy/shared";
 import type { Context } from "./context";
 
 const t = initTRPC.context<Context>().create();

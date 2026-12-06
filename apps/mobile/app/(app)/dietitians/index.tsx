@@ -3,7 +3,7 @@ import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from "react-na
 import { Link } from "expo-router";
 import { trpc } from "@/lib/trpc";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
-import type { DietitianPublicSummary } from "@fit-sihirbaz/shared";
+import type { DietitianPublicSummary } from "@dietisy/shared";
 
 export default function DietitiansScreen() {
   const [query, setQuery] = useState("");

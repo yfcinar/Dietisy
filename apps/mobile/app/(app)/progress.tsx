@@ -3,7 +3,7 @@ import { FlatList, Image, Pressable, StyleSheet, Text, TextInput, View } from "r
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as ImagePicker from "expo-image-picker";
-import { AddProgressLogInputSchema, type AddProgressLogInput, type ProgressLog } from "@fit-sihirbaz/shared";
+import { AddProgressLogInputSchema, type AddProgressLogInput, type ProgressLog } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { useAuthStore } from "@/lib/auth-store";
 import { resolveMediaUrl, uploadImageAsset } from "@/lib/uploads";

@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { PublicUser } from "@fit-sihirbaz/shared";
+import type { PublicUser } from "@dietisy/shared";
 
 export type AuthStatus = "idle" | "loading" | "authenticated" | "unauthenticated";
 

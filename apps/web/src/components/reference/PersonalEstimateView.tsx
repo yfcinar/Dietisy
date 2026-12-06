@@ -6,7 +6,7 @@ import {
   type ActivityLevel,
   type Goal,
   type PersonalEstimate,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { Calculator } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { trpc } from "@/lib/trpc";

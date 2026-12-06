@@ -1,5 +1,5 @@
-import type { FoodItem, FoodSource, NutrientData } from "@fit-sihirbaz/db";
-import type { FoodDetail, FoodSummary } from "@fit-sihirbaz/shared";
+import type { FoodItem, FoodSource, NutrientData } from "@dietisy/db";
+import type { FoodDetail, FoodSummary } from "@dietisy/shared";
 
 type FoodItemWithNutrients = FoodItem & { nutrientData: NutrientData };
 type FoodItemWithNutrientsAndSource = FoodItemWithNutrients & { source: FoodSource };

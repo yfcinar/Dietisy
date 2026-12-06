@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { DietitianPublicSummary } from "@fit-sihirbaz/shared";
+import type { DietitianPublicSummary } from "@dietisy/shared";
 import { fetchTrpcQuery } from "@/lib/trpc-server";
 import { DiyetisyenProfilView } from "./DiyetisyenProfilView";
 

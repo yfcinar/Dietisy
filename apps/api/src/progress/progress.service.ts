@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import type { AddProgressLogInput, ProgressLog, Role } from "@fit-sihirbaz/shared";
+import type { AddProgressLogInput, ProgressLog, Role } from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { AccessLogService } from "../access-log/access-log.service";
 import {

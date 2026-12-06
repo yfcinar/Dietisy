@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MEAL_TYPE_LABELS, type TrackingDay } from "@fit-sihirbaz/shared";
+import { MEAL_TYPE_LABELS, type TrackingDay } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { EmptyState } from "@/components/EmptyState";
 import { Button } from "@/components/ui/button";

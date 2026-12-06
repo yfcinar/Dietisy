@@ -1,11 +1,11 @@
 {
-  "name": "@fit-sihirbaz/mobile",
+  "name": "@dietisy/mobile",
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
     "@expo/log-box": "^57.0.0",
     "@expo/metro-runtime": "~57.0.2",
-    "@fit-sihirbaz/shared": "workspace:*",
+    "@dietisy/shared": "workspace:*",
     "@hookform/resolvers": "^3.9.0",
     "@tanstack/react-query": "^4.36.1",
     "@trpc/client": "^10.45.2",
@@ -31,7 +31,7 @@
     "zustand": "^4.5.4"
   },
   "devDependencies": {
-    "@fit-sihirbaz/api": "workspace:*",
+    "@dietisy/api": "workspace:*",
     "@types/react": "~19.2.2",
     "typescript": "~6.0.3"
   },

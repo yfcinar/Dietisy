@@ -4,7 +4,7 @@ import { CalendarDays } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import Link from "next/link";
 import { useState } from "react";
-import { APPOINTMENT_TYPE_LABELS, SESSION_MODE_LABELS, type AppointmentType } from "@fit-sihirbaz/shared";
+import { APPOINTMENT_TYPE_LABELS, SESSION_MODE_LABELS, type AppointmentType } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
 import { EmptyState } from "@/components/EmptyState";

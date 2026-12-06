@@ -4,7 +4,7 @@ import type {
   ListReferenceIntakesInput,
   ReferenceIntake,
   UpsertReferenceIntakeInput,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { ReferenceIntakeNotFoundError } from "./reference-intakes.errors";
 import { toReferenceIntake } from "./reference-intakes.mapper";

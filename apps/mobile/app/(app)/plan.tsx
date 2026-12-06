@@ -1,5 +1,5 @@
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from "react-native";
-import { MEAL_TYPE_LABELS, type NutrientTotals } from "@fit-sihirbaz/shared";
+import { MEAL_TYPE_LABELS, type NutrientTotals } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
 

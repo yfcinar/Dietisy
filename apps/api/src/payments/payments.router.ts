@@ -6,7 +6,7 @@ import {
   MockCheckoutDetailsSchema,
   PaymentSchema,
   SimulatePaymentOutcomeInputSchema,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { clientProcedure, router } from "../trpc/trpc";
 import type { PaymentsService } from "./payments.service";
 import {

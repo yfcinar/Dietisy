@@ -1,4 +1,4 @@
-import type { AppointmentType, SessionBalance, SessionMode } from "@fit-sihirbaz/shared";
+import type { AppointmentType, SessionBalance, SessionMode } from "@dietisy/shared";
 
 const DAY_MS = 86_400_000;
 

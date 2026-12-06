@@ -7,7 +7,7 @@ import { trpc } from "@/lib/trpc";
 import { useAuthStore } from "@/lib/auth-store";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import type { Notification, Role } from "@fit-sihirbaz/shared";
+import type { Notification, Role } from "@dietisy/shared";
 
 const POLL_INTERVAL_MS = 10000;
 

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import type { Role } from "@fit-sihirbaz/shared";
+import type { Role } from "@dietisy/shared";
 import { useAuthStore } from "@/lib/auth-store";
 
 export function RequireRole({ role, children }: { role: Role; children: React.ReactNode }) {

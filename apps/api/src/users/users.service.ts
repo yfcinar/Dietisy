@@ -1,11 +1,11 @@
 import { Injectable } from "@nestjs/common";
-import type { Prisma } from "@fit-sihirbaz/db";
+import type { Prisma } from "@dietisy/db";
 import type {
   AdminListUsersInput,
   AdminListUsersResult,
   PublicUser,
   UpdateProfileInput,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { toPublicUser } from "../auth/auth.mapper";
 import { CannotDeactivateSelfError, UserNotFoundError } from "./users.errors";

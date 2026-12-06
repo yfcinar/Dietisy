@@ -4,8 +4,8 @@ import type {
   Package as PackageRow,
   Payment as PaymentRow,
   User,
-} from "@fit-sihirbaz/db";
-import type { MockCheckoutDetails, Payment } from "@fit-sihirbaz/shared";
+} from "@dietisy/db";
+import type { MockCheckoutDetails, Payment } from "@dietisy/shared";
 
 export function toPayment(row: PaymentRow): Payment {
   return {

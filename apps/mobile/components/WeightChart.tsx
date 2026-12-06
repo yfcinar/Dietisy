@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 import Svg, { Circle, Path } from "react-native-svg";
-import type { ProgressLog } from "@fit-sihirbaz/shared";
+import type { ProgressLog } from "@dietisy/shared";
 
 const CHART_HEIGHT = 160;
 const CHART_WIDTH = 320;

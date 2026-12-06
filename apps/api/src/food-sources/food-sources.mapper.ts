@@ -1,5 +1,5 @@
-import type { FoodSource as FoodSourceRow } from "@fit-sihirbaz/db";
-import type { FoodSource } from "@fit-sihirbaz/shared";
+import type { FoodSource as FoodSourceRow } from "@dietisy/db";
+import type { FoodSource } from "@dietisy/shared";
 
 export function toFoodSource(row: FoodSourceRow & { _count: { foodItems: number } }): FoodSource {
   return {

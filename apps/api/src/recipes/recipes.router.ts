@@ -6,7 +6,7 @@ import {
   RecipeListInputSchema,
   RecipeSummarySchema,
   RecipeUpdateInputSchema,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { dietitianOrAdminProcedure, protectedProcedure, router } from "../trpc/trpc";
 import type { RecipesService } from "./recipes.service";
 import {

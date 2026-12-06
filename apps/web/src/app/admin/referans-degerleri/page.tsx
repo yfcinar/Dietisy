@@ -10,7 +10,7 @@ import {
   UpsertReferenceIntakeInputSchema,
   type ReferenceIntake,
   type UpsertReferenceIntakeInput,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
 import { EmptyState } from "@/components/EmptyState";

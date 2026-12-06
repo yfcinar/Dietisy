@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import type { Prisma } from "@fit-sihirbaz/db";
+import type { Prisma } from "@dietisy/db";
 import type {
   AdminListDietitiansInput,
   ClientSummary,
@@ -9,7 +9,7 @@ import type {
   DietitianSearchResult,
   RecommendedDietitiansResult,
   UpdateDietitianProfileInput,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 
 const MAX_CERTIFICATION_COUNT = 10;
 import { PrismaService } from "../prisma/prisma.service";

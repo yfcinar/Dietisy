@@ -4,7 +4,7 @@ import { Users } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
-import type { Role } from "@fit-sihirbaz/shared";
+import type { Role } from "@dietisy/shared";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
 import { EmptyState } from "@/components/EmptyState";
 import { Input } from "@/components/ui/input";

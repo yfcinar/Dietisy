@@ -7,7 +7,7 @@ import {
   RequestShowcaseConsentInputSchema,
   SetShowcaseConsentInputSchema,
   ShowcaseTransformationSchema,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { clientProcedure, dietitianProcedure, publicProcedure, router } from "../trpc/trpc";
 import type { ShowcaseService } from "./showcase.service";
 import {

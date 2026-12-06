@@ -6,7 +6,7 @@ import type {
   MealItemLog,
   User,
   WaterLog as WaterLogRow,
-} from "@fit-sihirbaz/db";
+} from "@dietisy/db";
 import type {
   DayAdherence,
   DayComment,
@@ -16,7 +16,7 @@ import type {
   TrackingDay,
   TrackingDaySummary,
   WaterEntry,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { buildMealItemView, type DietPlanWithHierarchy } from "../diet-plans/diet-plans.mapper";
 
 type PlanDayRow = DietPlanWithHierarchy["days"][number];

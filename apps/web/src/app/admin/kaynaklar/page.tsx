@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { UpsertFoodSourceInputSchema, type FoodSource, type UpsertFoodSourceInput } from "@fit-sihirbaz/shared";
+import { UpsertFoodSourceInputSchema, type FoodSource, type UpsertFoodSourceInput } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
 import { EmptyState } from "@/components/EmptyState";

@@ -1,5 +1,5 @@
-import type { User } from "@fit-sihirbaz/db";
-import type { PublicUser } from "@fit-sihirbaz/shared";
+import type { User } from "@dietisy/db";
+import type { PublicUser } from "@dietisy/shared";
 
 export function toPublicUser(user: User): PublicUser {
   return {

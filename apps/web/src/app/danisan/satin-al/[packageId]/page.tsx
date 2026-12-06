@@ -4,7 +4,7 @@ import { ShoppingBag } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { SESSION_MODE_LABELS } from "@fit-sihirbaz/shared";
+import { SESSION_MODE_LABELS } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
 import { Card } from "@/components/ui/card";

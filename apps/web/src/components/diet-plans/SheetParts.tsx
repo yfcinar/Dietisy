@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Trash2, X } from "lucide-react";
 import { trpc } from "@/lib/trpc";
-import type { DietPlanMealItemView, DietPlanMealView, MeasurementUnit } from "@fit-sihirbaz/shared";
+import type { DietPlanMealItemView, DietPlanMealView, MeasurementUnit } from "@dietisy/shared";
 import { UNIT_LABELS } from "@/components/tracking/tracking-ui";
 import { MEAL_TYPE_LABELS, formatAmount } from "./diet-plan-ui";
 

@@ -3,7 +3,7 @@
 import { CalendarDays } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { trpc } from "@/lib/trpc";
-import { APPOINTMENT_TYPE_LABELS, type AppointmentStatus } from "@fit-sihirbaz/shared";
+import { APPOINTMENT_TYPE_LABELS, type AppointmentStatus } from "@dietisy/shared";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
 import { EmptyState } from "@/components/EmptyState";
 import { Badge } from "@/components/ui/badge";

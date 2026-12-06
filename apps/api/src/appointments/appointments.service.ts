@@ -4,7 +4,7 @@ import type {
   CreateAppointmentInput,
   SessionBalance,
   UpdateAppointmentStatusInput,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { NotificationsService } from "../notifications/notifications.service";
 import { AppointmentReminderQueue } from "../jobs/appointment-reminder.queue";

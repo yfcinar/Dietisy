@@ -1,4 +1,4 @@
-import type { MealLogStatus, NutrientSummary } from "@fit-sihirbaz/shared";
+import type { MealLogStatus, NutrientSummary } from "@dietisy/shared";
 import { Badge } from "@/components/ui/badge";
 
 export const STATUS_LABELS: Record<MealLogStatus, string> = {

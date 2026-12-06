@@ -1,4 +1,4 @@
-import { CONSENT_VERSION } from "@fit-sihirbaz/shared";
+import { CONSENT_VERSION } from "@dietisy/shared";
 
 export const metadata = { title: "Kullanım Koşulları — Dietisy" };
 

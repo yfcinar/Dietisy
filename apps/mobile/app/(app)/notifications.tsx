@@ -1,6 +1,6 @@
 import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { trpc } from "@/lib/trpc";
-import type { Notification } from "@fit-sihirbaz/shared";
+import type { Notification } from "@dietisy/shared";
 
 const POLL_INTERVAL_MS = 10000;
 

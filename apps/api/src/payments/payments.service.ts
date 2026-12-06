@@ -5,7 +5,7 @@ import type {
   MockCheckoutDetails,
   Payment,
   PaymentOutcome,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { NotificationsService } from "../notifications/notifications.service";
 import { PAYMENT_PROVIDER, type PaymentProvider } from "./payments.provider";

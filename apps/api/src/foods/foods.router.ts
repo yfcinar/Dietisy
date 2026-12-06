@@ -7,7 +7,7 @@ import {
   FoodSearchInputSchema,
   FoodSearchResultSchema,
   FoodUpdateImageInputSchema,
-} from "@fit-sihirbaz/shared";
+} from "@dietisy/shared";
 import { adminProcedure, dietitianOrAdminProcedure, protectedProcedure, router } from "../trpc/trpc";
 import type { FoodsService } from "./foods.service";
 import { FoodNotFoundError } from "./foods.errors";

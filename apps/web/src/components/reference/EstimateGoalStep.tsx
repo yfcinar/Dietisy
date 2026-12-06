@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { ClientProfile, Goal, PersonalEstimate } from "@fit-sihirbaz/shared";
+import type { ClientProfile, Goal, PersonalEstimate } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
