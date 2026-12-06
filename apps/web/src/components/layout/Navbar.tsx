@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BookOpen, Calculator, Leaf, LogIn, Rss, UserPlus, Users, type LucideIcon } from "lucide-react";
+import { BookOpen, Calculator, Leaf, LogIn, LogOut, Rss, UserPlus, Users, type LucideIcon } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAuthStore } from "@/lib/auth-store";
 import { resolveAvatarUrl } from "@/components/profile/AvatarUploader";
@@ -111,8 +111,9 @@ export function Navbar() {
                   <span className="text-xs text-muted-foreground">{ROLE_LABELS[user.role] ?? user.role}</span>
                 </span>
               </Link>
-              <Button variant="outline" size="sm" onClick={handleLogout}>
-                Çıkış Yap
+              <Button variant="outline" size="sm" onClick={handleLogout} aria-label="Çıkış yap">
+                <LogOut className="h-4 w-4 sm:mr-1.5" />
+                <span className="hidden sm:inline">Çıkış Yap</span>
               </Button>
             </div>
           ) : (

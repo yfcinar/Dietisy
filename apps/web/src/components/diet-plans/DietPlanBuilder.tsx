@@ -78,7 +78,7 @@ export function DietPlanBuilder({ planId }: { planId: string }) {
   return (
     <div>
       <Card className="mb-6 p-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-semibold text-foreground">{plan.title}</h2>
             <p className="text-sm text-muted-foreground">

@@ -64,8 +64,8 @@ export function MessagesPage({ counterparts }: { counterparts: Counterpart[] }) 
   const counterpartRoleLabel = currentUser?.role === "DIETITIAN" ? "Danışan" : "Diyetisyen";
 
   return (
-    <div className="grid grid-cols-3 gap-4">
-      <div className="col-span-1 space-y-4">
+    <div className="grid gap-4 md:grid-cols-3">
+      <div className="space-y-4 md:col-span-1">
         {counterparts.length > 0 && (
           <div>
             <p className="mb-2 text-sm font-medium text-foreground">Sohbet Başlat</p>
@@ -109,7 +109,7 @@ export function MessagesPage({ counterparts }: { counterparts: Counterpart[] }) 
         </div>
       </div>
 
-      <div className="col-span-2 flex h-[32rem] flex-col rounded-2xl border bg-card shadow-sm">
+      <div className="flex h-[32rem] md:col-span-2 flex-col rounded-2xl border bg-card shadow-sm">
         {!conversationId ? (
           <div className="m-auto flex flex-col items-center gap-3 px-6 text-center">
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">

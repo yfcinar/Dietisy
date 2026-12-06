@@ -41,7 +41,7 @@ export function WeightChart({ logs }: WeightChartProps) {
   const pathD = points.map((p, i) => `${i === 0 ? "M" : "L"} ${xFor(i)} ${yFor(p.weight)}`).join(" ");
 
   return (
-    <div className="rounded-md border p-4">
+    <div className="min-w-0 overflow-hidden rounded-2xl border bg-white p-3">
       <svg viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`} className="w-full" role="img" aria-label="Kilo değişim grafiği">
         <text x={PADDING} y={PADDING - 8} className="fill-muted-foreground text-[10px]">
           {maxWeight} kg

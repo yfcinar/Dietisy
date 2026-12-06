@@ -156,7 +156,7 @@ export default function DanisanPanelPage() {
       </section>
 
       <section className="grid gap-6 lg:grid-cols-5">
-        <Card className="space-y-3 p-5 lg:col-span-3">
+        <Card className="min-w-0 space-y-3 p-5 lg:col-span-3">
           <div className="flex items-center justify-between">
             <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground">
               <TrendingUp className="h-5 w-5 text-primary" />
@@ -173,7 +173,7 @@ export default function DanisanPanelPage() {
           )}
         </Card>
 
-        <Card className="space-y-3 p-5 lg:col-span-2">
+        <Card className="min-w-0 space-y-3 p-5 lg:col-span-2">
           <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground">
             <Stethoscope className="h-5 w-5 text-primary" />
             Diyetisyenin
