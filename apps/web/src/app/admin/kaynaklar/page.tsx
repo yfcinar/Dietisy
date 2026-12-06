@@ -72,7 +72,7 @@ export default function AdminKaynaklarPage() {
 
   return (
     <div>
-      <h1 className="mb-2 text-2xl font-semibold text-foreground">Besin Kaynakçası</h1>
+      <h1 className="mb-2 text-3xl font-extrabold text-foreground">Besin Kaynakçası</h1>
       <p className="mb-3 max-w-2xl text-sm text-muted-foreground">
         Besin veritabanındaki her kaydın dayandığı bilimsel kaynağı (ör. USDA FoodData Central, TÜBİTAK Besin
         Bileşim Veritabanı) burada yönetin.
@@ -85,7 +85,7 @@ export default function AdminKaynaklarPage() {
 
       <form onSubmit={handleSubmit(onSubmit)} className="mb-8 flex flex-col gap-3 rounded-2xl border bg-card p-5 shadow-sm">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-foreground">
+          <h2 className="text-base font-bold text-foreground">
             {editingId ? "Kaynağı Düzenle" : "Yeni Kaynak Ekle"}
           </h2>
           {editingId && <Badge variant="warning">Düzenleme modu</Badge>}

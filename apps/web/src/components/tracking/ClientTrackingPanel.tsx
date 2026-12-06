@@ -32,7 +32,7 @@ export function ClientTrackingPanel({ clientId }: { clientId: string }) {
 
   return (
     <div className="mb-6">
-      <h2 className="mb-2 text-lg font-medium text-foreground">Günlük Takip</h2>
+      <h2 className="mb-2 text-xl font-bold text-foreground">Günlük Takip</h2>
       {rangeQuery.isLoading && <p className="text-sm text-muted-foreground">Yükleniyor...</p>}
       {rangeQuery.data && !hasAnyData && (
         <EmptyState

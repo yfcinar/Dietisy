@@ -3,7 +3,7 @@ import { MEAL_TYPE_LABELS, type NutrientTotals } from "@fit-sihirbaz/shared";
 export { MEAL_TYPE_LABELS };
 
 // Toplamlar float hesabından geldiği için (ör. 617.6800000000001) gösterimde en fazla 1 ondalığa yuvarlanır.
-function formatAmount(value: number): string {
+export function formatAmount(value: number): string {
   return String(Math.round(value * 10) / 10);
 }
 

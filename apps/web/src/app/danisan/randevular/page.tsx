@@ -149,7 +149,7 @@ export default function DanisanRandevularPage() {
         <QueryErrorNotice message={appointmentsQuery.error.message} onRetry={() => appointmentsQuery.refetch()} />
       )}
 
-      <h2 className="mb-3 text-lg font-semibold text-foreground">Randevuların</h2>
+      <h2 className="mb-3 text-xl font-bold text-foreground">Randevuların</h2>
       <ul className="space-y-3">
         {appointmentsQuery.data?.map((appointment) => {
           const date = new Date(appointment.scheduledAt);

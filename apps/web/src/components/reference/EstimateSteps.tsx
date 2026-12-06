@@ -17,7 +17,7 @@ export function EstimateSteps({ steps }: { steps: PersonalEstimate["steps"] }) {
   return (
     <Card className="space-y-4 p-5">
       <div>
-        <h2 className="text-lg font-semibold text-foreground">Nasıl hesapladık? Ne kadar güvenilir?</h2>
+        <h2 className="text-xl font-bold text-foreground">Nasıl hesapladık? Ne kadar güvenilir?</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Her adım senin sayılarınla yazıldı. Hepsi aynı kesinlikte değil: bazıları ölçümle doğrulanmış denklemlere, bazıları
           resmi kurum önerilerine, bazıları ise yaygın pratik kurallara dayanır. Sonuçlar kişiye özel bir başlangıç tahminidir;

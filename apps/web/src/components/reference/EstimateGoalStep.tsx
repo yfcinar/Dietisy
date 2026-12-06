@@ -50,7 +50,7 @@ export function EstimateGoalStep({ estimate, profile }: Props) {
   if (!estimate.ready || !estimate.goalAdvice) {
     return (
       <Card className="space-y-1 p-5 opacity-70">
-        <h2 className="text-lg font-semibold text-foreground">2 · Hedefin</h2>
+        <h2 className="text-xl font-bold text-foreground">2 · Hedefin</h2>
         <p className="text-sm text-muted-foreground">Önce yukarıdaki bilgileri tamamla; ardından “kilo vermek mi, almak mı?” sorusuna birlikte bakacağız.</p>
       </Card>
     );
@@ -66,7 +66,7 @@ export function EstimateGoalStep({ estimate, profile }: Props) {
   return (
     <Card className="space-y-4 p-5">
       <div>
-        <h2 className="text-lg font-semibold text-foreground">2 · Hedefin: kilo vermek mi, almak mı?</h2>
+        <h2 className="text-xl font-bold text-foreground">2 · Hedefin: kilo vermek mi, almak mı?</h2>
         <p className="text-sm text-muted-foreground">Önce verilerine bakıyoruz, sonra seçimi sen yapıyorsun.</p>
       </div>
 

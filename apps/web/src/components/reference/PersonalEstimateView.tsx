@@ -104,7 +104,7 @@ export function PersonalEstimateView() {
 
       {estimate.ready && (
         <>
-          <h2 className="pt-2 text-lg font-semibold text-foreground">3 · Sonuçların</h2>
+          <h2 className="pt-2 text-xl font-bold text-foreground">3 · Sonuçların</h2>
           <Ready estimate={estimate} />
           <EstimateSteps steps={estimate.steps} />
         </>

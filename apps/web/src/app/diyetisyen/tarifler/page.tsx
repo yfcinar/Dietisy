@@ -65,7 +65,7 @@ export default function TariflerPage() {
       <PageHeader icon={ChefHat} title="Tariflerim" description="Kendi tariflerini ekle; diyet planlarında kullan." />
 
       <form onSubmit={handleSubmit(onSubmit)} className="mb-8 flex flex-col gap-3 rounded-2xl border bg-card p-5 shadow-sm">
-        <h2 className="text-sm font-semibold text-foreground">Yeni Tarif</h2>
+        <h2 className="text-base font-bold text-foreground">Yeni Tarif</h2>
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1.5">
             <Label htmlFor="name">Tarif Adı</Label>
@@ -98,7 +98,7 @@ export default function TariflerPage() {
         />
 
         <div>
-          <h3 className="mb-2 text-sm font-medium text-foreground">Malzemeler</h3>
+          <h3 className="mb-2 text-sm font-bold text-foreground">Malzemeler</h3>
           {ingredients.length > 0 && (
             <ul className="mb-2 divide-y rounded-md border text-sm" data-testid="ingredient-list">
               {ingredients.map((ingredient, index) => (

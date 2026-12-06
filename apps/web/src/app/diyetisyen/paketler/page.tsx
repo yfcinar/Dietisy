@@ -219,7 +219,7 @@ export default function PaketlerPage() {
           onSubmit={handleSubmit(onSubmit)}
           className="flex flex-col gap-3 rounded-2xl border bg-card p-5 shadow-sm lg:sticky lg:top-24 lg:col-span-2 lg:self-start"
         >
-          <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+          <h2 className="flex items-center gap-2 text-xl font-bold text-foreground">
             <Plus className="h-5 w-5 text-primary" />
             Yeni paket
           </h2>

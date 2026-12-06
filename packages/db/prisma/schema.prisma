@@ -379,7 +379,8 @@ model RecipeIngredient {
 
 model DietPlan {
   id                String         @id @default(uuid())
-  clientId          String
+  // null: danışana bağlı olmayan serbest plan (diyetisyenin "Plan kütüphanesi")
+  clientId          String?
   dietitianId       String?
   title             String
   startDate         DateTime       @db.Date
@@ -392,7 +393,7 @@ model DietPlan {
   createdAt         DateTime       @default(now())
   updatedAt         DateTime       @updatedAt
 
-  client     ClientProfile     @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  client     ClientProfile?    @relation(fields: [clientId], references: [id], onDelete: Cascade)
   dietitian  DietitianProfile? @relation(fields: [dietitianId], references: [id])
   days       DietPlanDay[]
 }

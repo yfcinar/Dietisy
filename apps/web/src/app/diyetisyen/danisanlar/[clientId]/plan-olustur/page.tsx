@@ -55,7 +55,7 @@ export default function PlanOlusturPage() {
 
       {existingPlansQuery.data && existingPlansQuery.data.length > 0 && (
         <div className="mb-8">
-          <h2 className="mb-2 text-sm font-medium text-foreground">Bu danışan için mevcut planlar</h2>
+          <h2 className="mb-2 text-base font-bold text-foreground">Bu danışan için mevcut planlar</h2>
           <ul className="divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
             {existingPlansQuery.data.map((plan) => (
               <li key={plan.id} className="flex items-center justify-between px-4 py-2">
@@ -77,7 +77,7 @@ export default function PlanOlusturPage() {
 
       <TemplatePicker clientId={clientId} onApplied={setSelectedPlanId} />
 
-      <h2 className="mb-3 text-sm font-medium text-foreground">Boş plan oluştur</h2>
+      <h2 className="mb-3 text-base font-bold text-foreground">Boş plan oluştur</h2>
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
         <div className="space-y-1.5">
           <Label htmlFor="title">Plan Başlığı</Label>

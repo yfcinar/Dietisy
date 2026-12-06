@@ -49,7 +49,7 @@ export default function IcerikPage() {
       <PageHeader icon={Newspaper} title="Makalelerim" description="Makale yaz, yayınla ve düzenle." />
 
       <form onSubmit={handleSubmit(onSubmit)} className="mb-8 flex flex-col gap-3 rounded-2xl border bg-card p-5 shadow-sm">
-        <h2 className="text-sm font-semibold text-foreground">Yeni Makale</h2>
+        <h2 className="text-base font-bold text-foreground">Yeni Makale</h2>
         <div className="space-y-1.5">
           <Label htmlFor="title">Başlık</Label>
           <Input id="title" {...register("title")} />

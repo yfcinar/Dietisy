@@ -112,14 +112,16 @@ export default function DiyetisyenPanelPage() {
           <div>
             <p className="font-semibold text-foreground">Diyet yazmak için</p>
             <p className="text-sm text-muted-foreground">
-              Bir danışan seç, <span className="font-medium text-foreground">Plan Oluştur</span> de. Günleri, öğünleri ve
-              besinleri ekleyip <span className="font-medium text-foreground">Danışana Gönder</span> ile yayınla; danışan
-              “Diyetlerim” sayfasında görür.
+              Danışanın olmasa da diyet yazabilirsin: tabloda doldur, kütüphanene kaydet, hazır olunca danışana ata ve{" "}
+              <span className="font-medium text-foreground">Danışana Gönder</span> ile yayınla.
             </p>
           </div>
+          <Button asChild className="ml-auto shrink-0 rounded-full">
+            <Link href="/diyetisyen/diyetler">Diyet yaz</Link>
+          </Button>
         </div>
         {clientsQuery.data && clients.length === 0 && (
-          <p className="text-sm text-muted-foreground">Henüz danışanın yok. Paket satın alan danışanlar burada listelenir.</p>
+          <p className="text-sm text-muted-foreground">Henüz danışanın yok; yine de serbest bir diyet yazıp kütüphanene ekleyebilirsin.</p>
         )}
         {clients.length > 0 && (
           <ul className="flex flex-wrap gap-2">
@@ -140,7 +142,7 @@ export default function DiyetisyenPanelPage() {
       <section className="grid gap-6 lg:grid-cols-2">
         <Card className="space-y-3 p-5">
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+            <h2 className="flex items-center gap-2 text-xl font-bold text-foreground">
               <Receipt className="h-5 w-5 text-primary" />
               Son siparişler
             </h2>
@@ -171,7 +173,7 @@ export default function DiyetisyenPanelPage() {
 
         <Card className="space-y-3 p-5">
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+            <h2 className="flex items-center gap-2 text-xl font-bold text-foreground">
               <CalendarDays className="h-5 w-5 text-primary" />
               Yaklaşan randevular
             </h2>
@@ -198,7 +200,8 @@ export default function DiyetisyenPanelPage() {
 
       <QuickActionGrid
         actions={[
-          { href: "/diyetisyen/danisanlar", icon: Users, title: "Danışanlarım", description: "Takip et, diyet yaz" },
+          { href: "/diyetisyen/diyetler", icon: FilePenLine, title: "Diyet Yaz", description: "Tabloda diyet hazırla" },
+          { href: "/diyetisyen/danisanlar", icon: Users, title: "Danışanlarım", description: "Takip et, ilerlemeyi gör" },
           { href: "/diyetisyen/paketler", icon: Package, title: "Paketlerim", description: "Paket ve seans tanımla" },
           { href: "/diyetisyen/randevular", icon: CalendarDays, title: "Randevular", description: "Takvimini yönet" },
           { href: "/diyetisyen/mesajlar", icon: MessageCircle, title: "Mesajlar", description: "Danışanlarınla yaz" },

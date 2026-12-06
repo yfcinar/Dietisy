@@ -25,6 +25,8 @@ import {
   RemoveDietPlanMealItemInputSchema,
   RemovedResultSchema,
   SendDietPlanInputSchema,
+  AssignDietPlanToClientInputSchema,
+  UpdateDietPlanInputSchema,
   UpdateDietPlanMealItemInputSchema,
 } from "@fit-sihirbaz/shared";
 import { dietitianProcedure, protectedProcedure, router } from "../trpc/trpc";
@@ -45,6 +47,7 @@ import {
   DietitianProfileNotFoundError,
   EmptyDietPlanError,
   MissingClientIdError,
+  DietPlanHasNoClientError,
 } from "./diet-plans.errors";
 
 function mapDietPlanError(error: unknown): never {
@@ -74,6 +77,9 @@ function mapDietPlanError(error: unknown): never {
   }
   if (error instanceof EmptyDietPlanError) {
     throw new TRPCError({ code: "BAD_REQUEST", message: "Boş bir plan farklı kaloriye ayarlanamaz" });
+  }
+  if (error instanceof DietPlanHasNoClientError) {
+    throw new TRPCError({ code: "BAD_REQUEST", message: "Bu plan bir danışana bağlı değil; önce danışana atayın" });
   }
   if (error instanceof MissingClientIdError) {
     throw new TRPCError({ code: "BAD_REQUEST", message: "clientId zorunlu" });
@@ -281,6 +287,38 @@ export function createDietPlansRouter(service: DietPlansService) {
       .query(async ({ ctx, input }) => {
         try {
           return await service.getById(ctx.user.id, ctx.user.role, input.id);
+        } catch (error) {
+          mapDietPlanError(error);
+        }
+      }),
+
+    listLibrary: dietitianProcedure
+      .output(z.array(DietPlanSummarySchema))
+      .query(async ({ ctx }) => {
+        try {
+          return await service.listLibrary(ctx.user.id);
+        } catch (error) {
+          mapDietPlanError(error);
+        }
+      }),
+
+    update: dietitianProcedure
+      .input(UpdateDietPlanInputSchema)
+      .output(DietPlanSummarySchema)
+      .mutation(async ({ ctx, input }) => {
+        try {
+          return await service.updatePlan(ctx.user.id, input);
+        } catch (error) {
+          mapDietPlanError(error);
+        }
+      }),
+
+    assignToClient: dietitianProcedure
+      .input(AssignDietPlanToClientInputSchema)
+      .output(DietPlanSummarySchema)
+      .mutation(async ({ ctx, input }) => {
+        try {
+          return await service.assignToClient(ctx.user.id, input);
         } catch (error) {
           mapDietPlanError(error);
         }

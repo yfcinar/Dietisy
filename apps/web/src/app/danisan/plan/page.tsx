@@ -86,7 +86,7 @@ export default function DiyetlerimPage() {
       {plan.days.map((day) => (
         <Card key={day.id} className="mb-5 p-5">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="flex items-center gap-3 text-lg font-semibold text-foreground">
+            <h2 className="flex items-center gap-3 text-xl font-bold text-foreground">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
                 {day.dayNumber}
               </span>

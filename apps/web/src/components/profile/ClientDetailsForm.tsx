@@ -113,7 +113,7 @@ export function ClientDetailsForm({
       onSubmit={form.handleSubmit((values) => mutation.mutate(values))}
       className="flex flex-col gap-3 rounded-2xl border bg-card p-5 shadow-sm"
     >
-      <h2 className="text-sm font-semibold text-foreground">{title}</h2>
+      <h2 className="text-base font-bold text-foreground">{title}</h2>
       <p className="text-xs text-muted-foreground">
         Bu bilgiler size uygun diyetisyenleri sıralamak ve planınızı kişiselleştirmek için kullanılır. Tüm alanlar
         isteğe bağlıdır; dilediğiniz zaman değiştirebilirsiniz.
@@ -219,7 +219,7 @@ export function ClientDetailsForm({
         <Textarea rows={3} {...register("medicalNotes")} />
       </div>
 
-      <h3 className="mt-2 text-sm font-semibold text-foreground">Diyetisyen Tercihleri</h3>
+      <h3 className="mt-2 text-sm font-bold text-foreground">Diyetisyen Tercihleri</h3>
       <div className="grid grid-cols-2 gap-3">
         <div>
           <Label>Şehir</Label>

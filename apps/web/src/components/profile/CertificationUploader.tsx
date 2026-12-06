@@ -49,7 +49,7 @@ export function CertificationUploader({
 
   return (
     <div>
-      <h2 className="text-sm font-semibold text-foreground">Sertifika / Lisans Belgeleri</h2>
+      <h2 className="text-base font-bold text-foreground">Sertifika / Lisans Belgeleri</h2>
       <p className="mt-1 text-xs text-muted-foreground">
         Diploma, uzmanlık belgesi veya lisans fotoğrafı yükleyin — admin doğrulaması sırasında incelenir.
       </p>

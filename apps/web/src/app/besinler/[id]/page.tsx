@@ -14,7 +14,7 @@ function NutrientGroup({ title, values }: { title: string; values: Record<string
   }
   return (
     <Card className="p-4">
-      <h3 className="mb-2 text-sm font-semibold text-foreground">{title}</h3>
+      <h3 className="mb-2 text-sm font-bold text-foreground">{title}</h3>
       <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-3">
         {Object.entries(values).map(([key, value]) => (
           <div key={key} className="flex justify-between gap-2">
@@ -56,7 +56,7 @@ function BesinDetayContent() {
       )}
       <div>
         <div className="flex items-center gap-2">
-          <h1 className="text-2xl font-semibold text-foreground">{food.name}</h1>
+          <h1 className="text-3xl font-extrabold text-foreground">{food.name}</h1>
           {!food.isVerified && <Badge variant="warning">Onay bekliyor</Badge>}
         </div>
         {food.nameEn && <p className="text-sm text-muted-foreground">{food.nameEn}</p>}
@@ -67,7 +67,7 @@ function BesinDetayContent() {
       </div>
 
       <Card className="p-4">
-        <h2 className="mb-2 text-sm font-semibold text-foreground">Temel Besin Değerleri (100g)</h2>
+        <h2 className="mb-2 text-base font-bold text-foreground">Temel Besin Değerleri (100g)</h2>
         <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-4">
           <div>
             <dt className="text-muted-foreground">Kalori</dt>
@@ -112,7 +112,7 @@ function BesinDetayContent() {
       <NutrientGroup title="Yağ Asitleri" values={food.fattyAcids} />
 
       <Card className="bg-muted/30 p-4">
-        <h2 className="mb-1 text-sm font-semibold text-foreground">Kaynak</h2>
+        <h2 className="mb-1 text-base font-bold text-foreground">Kaynak</h2>
         <p className="text-sm text-foreground/90">{food.sourceName}</p>
         <p className="mt-1 text-sm text-muted-foreground">{food.sourceCitation}</p>
         {food.sourceUrl && (

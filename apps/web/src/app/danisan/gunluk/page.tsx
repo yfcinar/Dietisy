@@ -89,7 +89,7 @@ export default function GunlukPage() {
           </Card>
 
           <section>
-            <h2 className="mb-2 font-medium text-foreground">Diyet Planım</h2>
+            <h2 className="mb-2 text-lg font-bold text-foreground">Diyet Planım</h2>
             {day.plannedItems.length === 0 && (
               <EmptyState
                 title="Bu gün için planlanmış öğün yok"
@@ -138,7 +138,7 @@ export default function GunlukPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 font-medium text-foreground">Plan Dışı Yediklerim</h2>
+            <h2 className="mb-2 text-lg font-bold text-foreground">Plan Dışı Yediklerim</h2>
             {day.extraFoods.length > 0 && (
               <Card className="mb-3 divide-y">
                 {day.extraFoods.map((food) => (
@@ -166,7 +166,7 @@ export default function GunlukPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 flex items-center gap-2 font-medium text-foreground">
+            <h2 className="mb-2 flex items-center gap-2 text-lg font-bold text-foreground">
               <Droplets className="h-4 w-4 text-primary" /> Su
             </h2>
             <Card className="p-3">
@@ -207,7 +207,7 @@ export default function GunlukPage() {
 
           {day.comments.length > 0 && (
             <section>
-              <h2 className="mb-2 font-medium text-foreground">Diyetisyeninizin Yorumları</h2>
+              <h2 className="mb-2 text-lg font-bold text-foreground">Diyetisyeninizin Yorumları</h2>
               <ul className="space-y-2">
                 {day.comments.map((comment) => (
                   <li key={comment.id} className="rounded-md border bg-muted/50 px-3 py-2 text-sm">

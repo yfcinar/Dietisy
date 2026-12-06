@@ -47,7 +47,7 @@ export default function OdemeSimulasyonPage() {
 
   return (
     <div className="mx-auto max-w-lg">
-      <h1 className="mb-2 text-2xl font-semibold text-foreground">Ödeme Simülasyonu</h1>
+      <h1 className="mb-2 text-3xl font-extrabold text-foreground">Ödeme Simülasyonu</h1>
       <p className="mb-6 text-sm text-muted-foreground">
         Bu, gerçek bir ödeme sağlayıcısının hosted checkout sayfasının yerini tutan bir test sayfasıdır.
       </p>

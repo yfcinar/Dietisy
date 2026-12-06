@@ -23,7 +23,7 @@ export function TransformationsSection({ dietitianId }: { dietitianId: string })
 
   return (
     <section className="mb-8">
-      <h2 className="mb-1 text-lg font-semibold text-foreground">Danışan Değişimleri</h2>
+      <h2 className="mb-1 text-xl font-bold text-foreground">Danışan Değişimleri</h2>
       <p className="mb-3 text-xs text-muted-foreground">
         Bu bilgiler yalnızca danışanların açık izniyle paylaşılır ve diledikleri zaman geri çekebilirler. Sonuçlar kişiye
         göre değişir; bir vaat değildir.

@@ -21,7 +21,7 @@ export function ShowcaseConsentCard() {
 
   return (
     <Card className="mb-6 p-4">
-      <h2 className="mb-1 text-sm font-semibold text-foreground">Değişiminizi paylaşın (isteğe bağlı)</h2>
+      <h2 className="mb-1 text-base font-bold text-foreground">Değişiminizi paylaşın (isteğe bağlı)</h2>
       <p className="mb-3 text-xs text-muted-foreground">
         Diyetisyeninizin profilinde, başkalarına ilham olması için kilo değişiminizi gösterebilirsiniz. Varsayılan olarak
         adınız ve fotoğraflarınız gizlidir. Bu izin yalnızca ilgili diyetisyen için geçerlidir ve istediğiniz zaman

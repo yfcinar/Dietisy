@@ -3,6 +3,7 @@
 import {
   CalendarDays,
   ChefHat,
+  FilePenLine,
   LayoutDashboard,
   MessageCircle,
   Newspaper,
@@ -18,12 +19,13 @@ import { DashboardNav } from "@/components/layout/DashboardNav";
 
 const NAV_ITEMS = [
   { href: "/diyetisyen/panel", label: "Panelim", icon: LayoutDashboard },
+  { href: "/diyetisyen/diyetler", label: "Diyet Yaz", icon: FilePenLine },
   { href: "/diyetisyen/danisanlar", label: "Danışanlarım", icon: Users },
-  { href: "/diyetisyen/paketler", label: "Paketlerim", icon: Package },
-  { href: "/diyetisyen/siparisler", label: "Siparişlerim", icon: Receipt },
-  { href: "/diyetisyen/tarifler", label: "Tariflerim", icon: ChefHat },
   { href: "/diyetisyen/randevular", label: "Randevularım", icon: CalendarDays },
   { href: "/diyetisyen/mesajlar", label: "Mesajlar", icon: MessageCircle },
+  { href: "/diyetisyen/tarifler", label: "Tariflerim", icon: ChefHat },
+  { href: "/diyetisyen/paketler", label: "Paketlerim", icon: Package },
+  { href: "/diyetisyen/siparisler", label: "Siparişlerim", icon: Receipt },
   { href: "/diyetisyen/icerik", label: "Makalelerim", icon: Newspaper },
   { href: "/diyetisyen/profil", label: "Profilim", icon: UserRound },
 ] as const;

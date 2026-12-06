@@ -76,7 +76,7 @@ export function DiyetisyenProfilView() {
                 </AvatarFallback>
               </Avatar>
               <div className="min-w-0 pb-1">
-                <h1 className="flex items-center gap-2 text-2xl font-bold tracking-tight text-foreground">
+                <h1 className="flex items-center gap-2 text-3xl font-extrabold text-foreground">
                   {dietitian.firstName} {dietitian.lastName}
                   {dietitian.verificationStatus === "VERIFIED" && (
                     <BadgeCheck className="h-6 w-6 text-primary" aria-label="Onaylı diyetisyen" />
@@ -129,7 +129,7 @@ export function DiyetisyenProfilView() {
         <TransformationsSection dietitianId={params.id} />
 
         <section>
-          <h2 className="mb-3 text-lg font-semibold text-foreground">Yorumlar</h2>
+          <h2 className="mb-3 text-xl font-bold text-foreground">Yorumlar</h2>
 
           {canReview && (
             <form
@@ -188,7 +188,7 @@ export function DiyetisyenProfilView() {
 
       {/* Paketler: büyük ekranda sağda sabit */}
       <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-        <h2 className="text-lg font-semibold text-foreground">Paketler</h2>
+        <h2 className="text-xl font-bold text-foreground">Paketler</h2>
         {packagesQuery.data && packagesQuery.data.items.length === 0 && (
           <EmptyState icon={Package} title="Aktif paket yok" description="Bu diyetisyenin şu anda aktif bir paketi yok." />
         )}

@@ -37,7 +37,7 @@ export default function IletisimPage() {
           <path d="M10 150 C 90 20, 160 20, 150 110 S 230 190, 300 100 S 420 40, 590 120" />
         </svg>
         <p className="relative mb-3 eyebrow text-primary">İletişim</p>
-        <h1 className="relative font-display text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-7xl">
+        <h1 className="relative font-display text-display-xl font-extrabold">
           Bize <span className="accent-serif text-primary">ulaş</span>
         </h1>
         <p className="relative mt-4 max-w-xl text-lg text-foreground/75">

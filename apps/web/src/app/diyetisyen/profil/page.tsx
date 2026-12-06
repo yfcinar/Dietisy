@@ -92,7 +92,7 @@ export default function DiyetisyenProfilPage() {
         onSubmit={userForm.handleSubmit((values) => updateUserMutation.mutate(values))}
         className="flex flex-col gap-3 rounded-2xl border bg-card p-5 shadow-sm"
       >
-        <h2 className="text-sm font-semibold text-foreground">Kişisel Bilgiler</h2>
+        <h2 className="text-base font-bold text-foreground">Kişisel Bilgiler</h2>
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1.5">
             <Label>Ad</Label>
@@ -117,7 +117,7 @@ export default function DiyetisyenProfilPage() {
         onSubmit={dietitianForm.handleSubmit(handleDietitianSubmit)}
         className="flex flex-col gap-3 rounded-2xl border bg-card p-5 shadow-sm"
       >
-        <h2 className="text-sm font-semibold text-foreground">Uzmanlık Bilgileri</h2>
+        <h2 className="text-base font-bold text-foreground">Uzmanlık Bilgileri</h2>
         <div className="space-y-1.5">
           <Label>Unvan</Label>
           <Input placeholder="örn. Uzm. Dyt." {...dietitianForm.register("title")} />

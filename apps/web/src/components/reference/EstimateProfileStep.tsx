@@ -127,7 +127,7 @@ export function EstimateProfileStep({ estimate, profile }: Props) {
     <Card className="space-y-4 p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-lg font-semibold text-foreground">1 · Bilgilerin</h2>
+          <h2 className="text-xl font-bold text-foreground">1 · Bilgilerin</h2>
           <p className="text-sm text-muted-foreground">
             Hesaplar bu bilgilerle yapılır.{" "}
             {missingRequired.length > 0

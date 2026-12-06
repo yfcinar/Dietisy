@@ -19,7 +19,8 @@ export const NutrientTotalsSchema = z.object({
 export type NutrientTotals = z.infer<typeof NutrientTotalsSchema>;
 
 export const CreateDietPlanInputSchema = z.object({
-  clientId: z.string().uuid(),
+  // Boşsa plan "Plan kütüphanem"e (danışansız serbest plan) yazılır; sonra danışana atanabilir.
+  clientId: z.string().uuid().optional(),
   title: z.string().min(1, "Başlık zorunlu").max(200),
   startDate: z.string().date("YYYY-MM-DD formatında olmalı"),
   endDate: optionalCoerced(z.string().date("YYYY-MM-DD formatında olmalı")),
@@ -106,7 +107,8 @@ export type DietPlanDayView = z.infer<typeof DietPlanDayViewSchema>;
 
 export const DietPlanSummarySchema = z.object({
   id: z.string().uuid(),
-  clientId: z.string().uuid(),
+  // null: danışana bağlı olmayan serbest plan (diyetisyenin kütüphanesi)
+  clientId: z.string().uuid().nullable(),
   dietitianId: z.string().uuid().nullable(),
   title: z.string(),
   startDate: z.string(),
@@ -167,6 +169,23 @@ export const ListDietPlansInputSchema = z.object({
 });
 export type ListDietPlansInput = z.infer<typeof ListDietPlansInputSchema>;
 
+// Serbest planı bir danışana atar: danışan için yeni bir DRAFT kopya üretir (serbest plan kütüphanede kalır).
+export const AssignDietPlanToClientInputSchema = z.object({
+  dietPlanId: z.string().uuid(),
+  clientId: z.string().uuid(),
+  title: z.string().trim().min(1).max(200).optional(),
+  startDate: z.string().date("YYYY-MM-DD formatında olmalı"),
+});
+export type AssignDietPlanToClientInput = z.infer<typeof AssignDietPlanToClientInputSchema>;
+
+// Plan başlığı ve hedeflerini güncelleme (taslak ve gönderilmiş planda).
+export const UpdateDietPlanInputSchema = z.object({
+  dietPlanId: z.string().uuid(),
+  title: z.string().trim().min(1, "Başlık zorunlu").max(200).optional(),
+  targetCalories: z.coerce.number().int().positive().nullable().optional(),
+});
+export type UpdateDietPlanInput = z.infer<typeof UpdateDietPlanInputSchema>;
+
 // ── Diyet şablonları ──────────────────────────────────────────
 // Şablon içeriği: plan hiyerarşisinin besin kimlikleriyle anlık görüntüsü. Veritabanında JSON saklanır,
 // uygularken bu şemayla doğrulanır (elle bozulmuş/eski içerik güvenle reddedilir).
@@ -214,7 +233,7 @@ export type SaveDietPlanAsTemplateInput = z.infer<typeof SaveDietPlanAsTemplateI
 
 export const ApplyDietPlanTemplateInputSchema = z.object({
   templateId: z.string().uuid(),
-  clientId: z.string().uuid(),
+  clientId: z.string().uuid().optional(),
   title: z.string().trim().min(1, "Başlık zorunlu").max(200),
   startDate: z.string().date("YYYY-MM-DD formatında olmalı"),
   targetCalories: optionalCoerced(z.coerce.number().int().positive()),

@@ -23,7 +23,7 @@ export default function ErisimKayitlariPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-4">
       <div>
-        <h1 className="text-2xl font-semibold text-foreground">Verilerime kim baktı?</h1>
+        <h1 className="text-3xl font-extrabold text-foreground">Verilerime kim baktı?</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Diyetisyeninizin sağlık verilerinize eriştiği anlar burada listelenir (en yeni üstte, son 100 kayıt). Aynı veriye
           10 dakika içindeki tekrar bakışlar tek kayıt sayılır. Kayıtlar 2 yıl saklanır.

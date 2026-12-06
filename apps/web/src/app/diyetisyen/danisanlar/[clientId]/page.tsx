@@ -76,7 +76,7 @@ export default function DanisanDetayPage() {
       )}
 
       <div className="mb-6">
-        <h2 className="mb-2 text-lg font-medium text-foreground">Diyet Planları</h2>
+        <h2 className="mb-2 text-xl font-bold text-foreground">Diyet Planları</h2>
         {plansQuery.data && plansQuery.data.length === 0 && (
           <EmptyState title="Henüz bir plan oluşturulmadı" />
         )}
@@ -99,7 +99,7 @@ export default function DanisanDetayPage() {
       <ClientTrackingPanel clientId={clientId} />
 
       <div>
-        <h2 className="mb-2 text-lg font-medium text-foreground">İlerleme</h2>
+        <h2 className="mb-2 text-xl font-bold text-foreground">İlerleme</h2>
         {firstWeight !== null && latestWeight !== null && (
           <p className="mb-3 text-sm text-foreground/90">
             İlk ölçüm: {firstWeight} kg → Son ölçüm: {latestWeight} kg (

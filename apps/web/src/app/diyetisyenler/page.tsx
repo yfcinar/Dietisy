@@ -88,7 +88,7 @@ export default function DiyetisyenlerPage() {
 
       {role === "CLIENT" && !query && recommendedQuery.data && recommendedQuery.data.items.length > 0 && (
         <section className="mb-12">
-          <h2 className="mb-1 flex items-center gap-2 text-xl font-semibold text-foreground">
+          <h2 className="mb-1 flex items-center gap-2 text-2xl font-bold text-foreground">
             <Sparkles className="h-5 w-5 text-primary" />
             Sizin için önerilenler
           </h2>
@@ -160,7 +160,7 @@ export default function DiyetisyenlerPage() {
       )}
 
       <div className="mb-4 flex items-end justify-between">
-        <h2 className="text-xl font-semibold text-foreground">Tüm diyetisyenler</h2>
+        <h2 className="text-2xl font-bold text-foreground">Tüm diyetisyenler</h2>
         {total !== undefined && <span className="text-sm text-muted-foreground">{total} sonuç</span>}
       </div>
 

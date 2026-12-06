@@ -85,7 +85,7 @@ export default function AdminReferansDegerleriPage() {
 
   return (
     <div>
-      <h1 className="mb-2 text-2xl font-semibold text-foreground">Referans Alım Değerleri Yönetimi</h1>
+      <h1 className="mb-2 text-3xl font-extrabold text-foreground">Referans Alım Değerleri Yönetimi</h1>
       <p className="mb-6 max-w-2xl text-sm text-muted-foreground">
         Yaş/cinsiyet/yaşam evresine göre günlük referans besin öğesi alım değerlerini yönetin. Resmi TÜBER
         kaynağıyla teyit edilmemiş değerlerde &quot;Doğrulanmış kaynak&quot; kutucuğunu işaretlemeyin —
@@ -93,7 +93,7 @@ export default function AdminReferansDegerleriPage() {
       </p>
 
       <form onSubmit={handleSubmit(onSubmit)} className="mb-8 flex flex-col gap-3 rounded-2xl border bg-card p-5 shadow-sm">
-        <h2 className="text-sm font-semibold text-foreground">Referans Değer Ekle / Düzenle</h2>
+        <h2 className="text-base font-bold text-foreground">Referans Değer Ekle / Düzenle</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <div className="space-y-1.5">
             <Label htmlFor="ri-nutrient">Besin Öğesi Kodu</Label>

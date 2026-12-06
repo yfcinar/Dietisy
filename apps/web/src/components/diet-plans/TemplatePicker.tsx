@@ -7,7 +7,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 interface Props {
-  clientId: string;
+  // Verilmezse serbest (danışansız) plan üretilir.
+  clientId?: string;
   onApplied: (planId: string) => void;
 }
 
@@ -46,7 +47,7 @@ export function TemplatePicker({ clientId, onApplied }: Props) {
 
   return (
     <div className="mb-8">
-      <h2 className="mb-2 text-sm font-medium text-foreground">Şablondan başla</h2>
+      <h2 className="mb-2 text-base font-bold text-foreground">{clientId ? "Şablondan başla" : "Şablonlarım"}</h2>
       <ul className="divide-y overflow-hidden rounded-2xl border bg-card shadow-sm">
         {templates.map((template) => (
           <li key={template.id} className="px-4 py-2 text-sm">

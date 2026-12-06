@@ -21,13 +21,13 @@ export function MakaleDetayView() {
   const article = articleQuery.data;
 
   return (
-    <article className="mx-auto max-w-2xl">
-      <h1 className="mb-2 text-2xl font-semibold text-foreground">{article.title}</h1>
+    <article className="mx-auto max-w-[68ch]">
+      <h1 className="mb-3 font-display text-display-lg font-extrabold text-foreground">{article.title}</h1>
       <p className="mb-6 text-sm text-muted-foreground">
         {article.authorFirstName} {article.authorLastName}
         {article.publishedAt && ` · ${new Date(article.publishedAt).toLocaleDateString("tr-TR")}`}
       </p>
-      <div className="whitespace-pre-line text-foreground/90">{article.body}</div>
+      <div className="prose-fs whitespace-pre-line text-foreground/90">{article.body}</div>
 
       {article.sourceCitations.length > 0 && (
         <div className="mt-8 border-t pt-4">

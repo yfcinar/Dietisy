@@ -12,6 +12,8 @@ import type {
   AddDietPlanMealInput,
   AddDietPlanMealItemInput,
   CreateDietPlanInput,
+  AssignDietPlanToClientInput,
+  UpdateDietPlanInput,
   DietPlanDayView,
   DietPlanDetail,
   DietPlanMealItemView,
@@ -30,6 +32,7 @@ import {
   DietPlanDayNotFoundError,
   DietPlanFoodItemNotFoundError,
   DietPlanCompletedError,
+  DietPlanHasNoClientError,
   DietPlanHasNoItemsError,
   DietPlanItemNotFoundError,
   DietPlanMealNotFoundError,
@@ -91,11 +94,14 @@ export class DietPlansService {
 
   async create(dietitianUserId: string, input: CreateDietPlanInput): Promise<DietPlanSummary> {
     const dietitianProfile = await this.getOwnDietitianProfile(dietitianUserId);
-    await this.assertClientLinked(dietitianProfile.id, input.clientId);
+    // clientId yoksa plan danışansız "serbest plan" olarak kütüphaneye yazılır.
+    if (input.clientId) {
+      await this.assertClientLinked(dietitianProfile.id, input.clientId);
+    }
 
     const plan = await this.prisma.dietPlan.create({
       data: {
-        clientId: input.clientId,
+        clientId: input.clientId ?? null,
         dietitianId: dietitianProfile.id,
         title: input.title,
         startDate: new Date(input.startDate),
@@ -467,7 +473,9 @@ export class DietPlansService {
   // o kalem atlanır ve atlanan kalem sayısı döner.
   async applyTemplate(dietitianUserId: string, input: ApplyDietPlanTemplateInput): Promise<ApplyDietPlanTemplateResult> {
     const dietitianProfile = await this.getOwnDietitianProfile(dietitianUserId);
-    await this.assertClientLinked(dietitianProfile.id, input.clientId);
+    if (input.clientId) {
+      await this.assertClientLinked(dietitianProfile.id, input.clientId);
+    }
     const template = await this.prisma.dietPlanTemplate.findUnique({ where: { id: input.templateId } });
     if (!template) {
       throw new DietPlanTemplateNotFoundError();
@@ -498,7 +506,7 @@ export class DietPlansService {
     const plan = await this.prisma.$transaction(async (tx) => {
       const created = await tx.dietPlan.create({
         data: {
-          clientId: input.clientId,
+          clientId: input.clientId ?? null,
           dietitianId: dietitianProfile.id,
           title: input.title,
           startDate: new Date(input.startDate),
@@ -558,7 +566,7 @@ export class DietPlansService {
       throw new DietPlanNotFoundError();
     }
     await this.assertCanViewPlan(userId, role, plan);
-    if (role === "DIETITIAN") {
+    if (role === "DIETITIAN" && plan.clientId) {
       await this.accessLog?.record({ userId, role }, plan.clientId, "DIET_PLAN");
     }
     return toDietPlanDetail(plan);
@@ -595,6 +603,91 @@ export class DietPlansService {
     throw new DietPlanAccessDeniedError();
   }
 
+  // Diyetisyenin danışansız serbest planları ("Plan kütüphanem"), en son güncellenen başta.
+  async listLibrary(dietitianUserId: string): Promise<DietPlanSummary[]> {
+    const profile = await this.getOwnDietitianProfile(dietitianUserId);
+    const plans = await this.prisma.dietPlan.findMany({
+      where: { dietitianId: profile.id, clientId: null },
+      orderBy: { updatedAt: "desc" },
+    });
+    return plans.map(toDietPlanSummary);
+  }
+
+  // Plan başlığı ve kalori hedefini günceller (gönderilmiş planda da: yalnızca üst bilgi, içerik değil).
+  async updatePlan(dietitianUserId: string, input: UpdateDietPlanInput): Promise<DietPlanSummary> {
+    const profile = await this.getOwnDietitianProfile(dietitianUserId);
+    const plan = await this.prisma.dietPlan.findUnique({ where: { id: input.dietPlanId } });
+    if (!plan) {
+      throw new DietPlanNotFoundError();
+    }
+    if (plan.dietitianId !== profile.id) {
+      throw new DietPlanAccessDeniedError();
+    }
+    if (plan.status === "COMPLETED") {
+      throw new DietPlanCompletedError();
+    }
+    const updated = await this.prisma.dietPlan.update({
+      where: { id: plan.id },
+      data: {
+        title: input.title ?? undefined,
+        targetCalories: input.targetCalories === undefined ? undefined : input.targetCalories,
+      },
+    });
+    return toDietPlanSummary(updated);
+  }
+
+  // Planı (genellikle serbest planı) bir danışana atar: danışan için yeni bir DRAFT kopya üretilir,
+  // kaynak plan kütüphanede aynen kalır. Danışana göndermek ayrı adımdır (send).
+  async assignToClient(dietitianUserId: string, input: AssignDietPlanToClientInput): Promise<DietPlanSummary> {
+    const profile = await this.getOwnDietitianProfile(dietitianUserId);
+    await this.assertClientLinked(profile.id, input.clientId);
+    const original = await this.loadPlanHierarchy(input.dietPlanId);
+    if (!original) {
+      throw new DietPlanNotFoundError();
+    }
+    if (original.dietitianId !== profile.id) {
+      throw new DietPlanAccessDeniedError();
+    }
+
+    const created = await this.prisma.$transaction(async (tx) => {
+      const plan = await tx.dietPlan.create({
+        data: {
+          clientId: input.clientId,
+          dietitianId: profile.id,
+          title: input.title ?? original.title,
+          startDate: new Date(input.startDate),
+          targetCalories: original.targetCalories,
+          targetProteinG: original.targetProteinG,
+          targetCarbsG: original.targetCarbsG,
+          targetFatG: original.targetFatG,
+          status: "DRAFT",
+        },
+      });
+      for (const day of original.days) {
+        const newDay = await tx.dietPlanDay.create({ data: { dietPlanId: plan.id, dayNumber: day.dayNumber } });
+        for (const meal of day.meals) {
+          const newMeal = await tx.dietPlanMeal.create({
+            data: { dietPlanDayId: newDay.id, mealType: meal.mealType, plannedTime: meal.plannedTime, note: meal.note },
+          });
+          for (const item of meal.items) {
+            if (!item.recipeId && !item.foodItemId) continue;
+            await tx.dietPlanMealItem.create({
+              data: {
+                dietPlanMealId: newMeal.id,
+                foodItemId: item.recipeId ? undefined : item.foodItemId,
+                recipeId: item.recipeId ?? undefined,
+                quantity: item.quantity,
+                unit: item.unit,
+              },
+            });
+          }
+        }
+      }
+      return plan;
+    });
+    return toDietPlanSummary(created);
+  }
+
   // Taslak (DRAFT) planı danışana gönderir: plan ACTIVE olur, danışanın "Diyetlerim" sayfasında
   // ve günlük takibinde görünür. Aynı diyetisyenin aynı danışana verdiği önceki aktif plan
   // tamamlanmış (COMPLETED) sayılır; böylece takip ekranında iki aktif plan çakışmaz.
@@ -606,6 +699,9 @@ export class DietPlansService {
     }
     if (plan.dietitianId !== dietitianProfile.id) {
       throw new DietPlanAccessDeniedError();
+    }
+    if (!plan.clientId) {
+      throw new DietPlanHasNoClientError();
     }
     await this.assertClientLinked(dietitianProfile.id, plan.clientId);
     if (plan.status !== "DRAFT") {
@@ -739,7 +835,7 @@ export class DietPlansService {
   private async assertCanViewPlan(
     userId: string,
     role: Role,
-    plan: { clientId: string; dietitianId: string | null; status: string },
+    plan: { clientId: string | null; dietitianId: string | null; status: string },
   ) {
     if (role === "DIETITIAN") {
       const profile = await this.prisma.dietitianProfile.findUnique({ where: { userId } });
