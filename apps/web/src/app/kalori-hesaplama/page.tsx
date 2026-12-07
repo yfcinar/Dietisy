@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { CalorieCalculator } from "@/components/calculator/CalorieCalculator";
+import { BmrCalculator } from "@/components/calculator/BmrCalculator";
 
-const TITLE = "Kalori Hesaplama: Günlük Kalori İhtiyacı, BMR ve Makro Hesaplayıcı";
+const TITLE = "BMH Hesaplama: Bazal Metabolizma Hızı, Günlük Kalori İhtiyacı ve İdeal Kilo";
 const DESCRIPTION =
-  "Yaş, boy, kilo ve hedefine göre günlük kalori ihtiyacını, bazal metabolizma hızını (BMR), makro dağılımını ve su ihtiyacını ücretsiz hesapla. Mifflin-St Jeor denklemiyle, adım adım ve kaynaklarıyla.";
+  "Yaş, boy, kilo ve fiziksel aktivite katsayına göre bazal metabolizma hızını (BMH) beş formülle (WHO, WHO-Pratik, Harris-Benedict, Schofield, Mifflin) aynı anda hesapla. BKİ, ideal kilo ve günlük kalori ihtiyacını ücretsiz öğren.";
 
 export const metadata: Metadata = {
-  title: "Kalori Hesaplama ve Günlük Kalori İhtiyacı",
+  title: "BMH Hesaplama ve Günlük Kalori İhtiyacı",
   description: DESCRIPTION,
   alternates: { canonical: "/kalori-hesaplama" },
   openGraph: { title: TITLE, description: DESCRIPTION, url: "/kalori-hesaplama", type: "website", locale: "tr_TR" },
@@ -14,32 +14,28 @@ export const metadata: Metadata = {
 
 const FAQ: Array<{ q: string; a: string }> = [
   {
-    q: "Günlük kalori ihtiyacı nasıl hesaplanır?",
-    a: "Önce vücudun dinlenirken harcadığı enerji olan bazal metabolizma hızı (BMR) hesaplanır, sonra bu değer aktivite düzeyine göre bir katsayıyla (1,2 ile 1,9 arası) çarpılarak günlük toplam enerji harcaması (TDEE) bulunur. Kilo vermek için bu değerden bir miktar eksik, kilo almak ya da kas kazanmak için biraz fazla enerji alınır.",
+    q: "BMH (bazal metabolizma hızı) nedir?",
+    a: "BMH, vücudun tamamen dinlenme hâlinde (nefes alma, dolaşım, hücre yenilenmesi gibi yaşamsal işlevler için) harcadığı enerjidir. Günlük toplam enerji ihtiyacının çoğunu oluşturur. Hareket, egzersiz ve yemeğin sindirilmesi bunun üzerine eklenir.",
   },
   {
-    q: "BMR nedir, TDEE ile farkı nedir?",
-    a: "BMR, vücudun hiç hareket etmeden yalnızca yaşamsal işlevleri (nefes, dolaşım, hücre yenilenmesi) için harcadığı enerjidir. TDEE ise BMR'nin üstüne günlük hareketin, egzersizin ve yemeğin sindirilmesinin eklendiği toplam harcamadır. Kilonu korumak için TDEE kadar enerji almak gerekir.",
+    q: "FA (fiziksel aktivite) katsayısı nedir, hangisini seçmeliyim?",
+    a: "FA katsayısı, BMH'yi günlük toplam enerji harcamasına çeviren çarpandır. 1,0 yalnızca bazal metabolizmadır. Genel olarak 1,2 hareketsiz (masa başı), 1,375 hafif aktif (haftada 1-3 gün egzersiz), 1,55 orta aktif (haftada 3-5 gün), 1,725 aktif (haftada 6-7 gün) ve 1,9 çok aktif (günde iki antrenman ya da ağır fiziksel iş) için kullanılır. Emin değilsen bir alt seviyeyi seç; çoğu insan hareketini fazla tahmin eder.",
   },
   {
-    q: "Hangi formülü kullanıyorsunuz?",
-    a: "Bazal metabolizma için Mifflin-St Jeor denklemini (1990) kullanıyoruz. Amerikan Diyetetik Derneği'nin sistematik derlemesinde (Frankenfield, 2005) incelenen denklemler arasında ölçülen değeri en sık doğru tahmin eden denklem olarak öne çıktı. Aktivite katsayıları ise yaygın pratik kurallardır. Sonuç sayfasında her adımın kendi sayılarınla yazılmış hesabını ve ne kadar güvenilir olduğunu görebilirsin.",
+    q: "Neden beş farklı formül var? Hangisini kullanmalıyım?",
+    a: "Her formül farklı bir veri setinden geliştirildi, bu yüzden sonuçlar birkaç yüz kcal farklı çıkabilir. Mifflin-St Jeor denklemi, sistematik derlemelerde ölçülen değeri en sık doğru tahmin eden denklem olarak öne çıkar. Pratikte beş sonucun ortalaması ve aralığı daha dengeli bir fikir verir. Yine de hepsi tahmindir, bireyde %10-20 sapma olabilir.",
+  },
+  {
+    q: "İdeal ağırlık nasıl hesaplanıyor?",
+    a: "İdeal ağırlığı, Dünya Sağlık Örgütü'nün normal BKİ aralığının (18,5-24,9) orta noktası olan 21,7 BKİ'ye göre hesaplıyoruz. Aralığın tamamı da sonuçta görünür. BKİ kas kütlesini ayırt etmediği için çok kaslı kişilerde yanıltıcı olabilir.",
   },
   {
     q: "Kilo vermek için günde kaç kalori almalıyım?",
-    a: "Genel yaklaşım TDEE'den yaklaşık %15 eksik almaktır (en fazla 750 kcal açık). Hesaplayıcı ayrıca güvenli alt sınırları uygular: kadınlarda 1200, erkeklerde 1500 kcal ve BMR'nin altına inmemek. Haftada 0,25-1 kg arası bir kayıp çoğu insan için makul ve sürdürülebilirdir. Daha hızlı kayıp için diyetisyen gözetimi gerekir.",
-  },
-  {
-    q: "Kas yapmak için kaç kalori ve protein gerekir?",
-    a: "Kas kazanımında TDEE'nin yaklaşık %8'i kadar küçük bir fazlalık (en fazla 400 kcal) ve vücut ağırlığının kilogramı başına yaklaşık 1,8 g protein kullanıyoruz. Direnç antrenmanı yapanlarda 1,6 g/kg civarının üzerinde ek kas kazancı görülmediğini bildiren meta-analizler (Morton ve ark., 2018) vardır.",
+    a: "Önce günlük toplam harcamanı (BMH × FA) öğren. Kilo vermek için bu değerden orta düzeyde (yaklaşık %15-20) bir açık yaygın olarak uygulanır; ama güvenli alt sınırların (kadında 1200, erkekte 1500 kcal ve BMH'nin altına inmemek) altına inilmemeli. Haftada 0,25-1 kg kayıp çoğu kişi için makul ve sürdürülebilirdir. Kişiye özel hedef için ücretsiz kaydolup profilini doldurabilirsin.",
   },
   {
     q: "Sonuçlar kesin mi?",
-    a: "Hayır, bunlar bir başlangıç tahminidir. Metabolizma kişiden kişiye değişir. Hesaplanan kaloriyi 2-3 hafta uygulayıp kilo değişimini izlemek, beklenenden farklıysa hedefi buna göre ayarlamak gerekir. Hastalığı, alerjisi olanlar, hamileler, emzirenler ve 18 yaş altındakiler için sonuçlar yalnızca bilgi amaçlıdır; bir diyetisyene danışmak şarttır.",
-  },
-  {
-    q: "Cinsiyet belirtmesem olur mu?",
-    a: "Hesaplayıcıda kadın ve erkek formülleri ayrıdır. Şu an iki seçenek sunuyoruz. Profilini oluşturduğunda cinsiyet belirtmek istemezsen kadın ve erkek formüllerinin ortalaması kullanılır.",
+    a: "Hayır, bunlar başlangıç tahminleridir. Metabolizma kişiden kişiye değişir. Hesaplanan kaloriyi 2-3 hafta uygulayıp kilo değişimini izlemek ve beklenenden farklıysa hedefi ayarlamak gerekir. Hastalığı olanlar, hamileler, emzirenler ve 18 yaş altındakiler için sonuçlar yalnızca bilgi amaçlıdır; bir diyetisyene danışmak şarttır.",
   },
 ];
 
@@ -47,7 +43,7 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: "Dietisy Kalori Hesaplayıcı",
+    name: "Dietisy BMH Hesaplayıcı",
     url: "https://dietisy.com/kalori-hesaplama",
     applicationCategory: "HealthApplication",
     operatingSystem: "Web",
@@ -68,51 +64,59 @@ const jsonLd = [
 
 export default function KaloriHesaplamaPage() {
   return (
-    <div className="mx-auto max-w-3xl space-y-12 py-4">
+    <div className="mx-auto max-w-5xl space-y-12 py-4">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <header>
+      <header className="max-w-3xl">
         <p className="eyebrow text-primary">Ücretsiz araç</p>
         <h1 className="mt-2 text-display-lg font-display font-extrabold tracking-tight text-foreground">
-          Kalori hesaplama: günlük kalori ihtiyacını öğren
+          BMH hesaplama: bazal metabolizma ve günlük kalori ihtiyacı
         </h1>
         <p className="mt-4 text-lg text-foreground/75">
-          Yaşını, boyunu, kilonu ve hedefini gir; günlük kalori ihtiyacını, bazal metabolizma hızını (BMR), protein-karbonhidrat-yağ
-          dağılımını ve su ihtiyacını hesaplayalım. Kayıt gerekmez, her adımı sayılarınla ve kaynağıyla birlikte göreceksin.
+          Yaşını, boyunu, kilonu ve fiziksel aktivite katsayını gir; bazal metabolizma hızını beş farklı formülle aynı anda gör.
+          BKİ ve ideal kilon da hesaplanır. Kayıt gerekmez.
         </p>
       </header>
 
-      <CalorieCalculator />
+      <BmrCalculator />
 
-      <article className="prose-fs text-foreground/90">
-        <h2 className="text-foreground">Günlük kalori ihtiyacı nasıl belirlenir?</h2>
+      <article className="prose-fs mx-auto text-foreground/90">
+        <h2 className="text-foreground">Bazal metabolizma nasıl hesaplanır?</h2>
         <p>
-          Vücudun enerji ihtiyacı üç parçadan oluşur: yaşamsal işlevler için harcanan bazal metabolizma, günlük hareket ve egzersiz,
-          bir de yediklerinin sindirilmesi için harcanan enerji. Hesaplayıcı önce bazal metabolizma hızını (BMR) Mifflin-St Jeor
-          denklemiyle bulur, ardından aktivite düzeyine göre günlük toplam enerji harcamasına (TDEE) çevirir.
+          Bu hesaplayıcı beş yaygın denklemi yan yana gösterir ve her birini fiziksel aktivite (FA) katsayınla çarpar. Sonuçta
+          hem tek tek değerleri hem de ortalamayı görürsün.
         </p>
-        <h3 className="text-foreground">Mifflin-St Jeor denklemi</h3>
-        <p>
-          Erkekler için BMR = 10 × kilo (kg) + 6,25 × boy (cm) − 5 × yaş + 5. Kadınlar için son sabit −161'dir. Örneğin 30 yaşında,
-          180 cm, 80 kg bir erkek için BMR 1.780 kcal olur. Orta aktifse (haftada 3-5 gün egzersiz) bu değer 1,55 ile çarpılır ve günlük
-          harcama yaklaşık 2.760 kcal çıkar.
-        </p>
-        <h3 className="text-foreground">Hedefe göre kalori ayarı</h3>
         <ul>
-          <li>Kilo vermek: TDEE'den yaklaşık %15 eksik, güvenli alt sınırların altına inmeden.</li>
-          <li>Kilo korumak: TDEE kadar enerji.</li>
-          <li>Kilo almak: TDEE'den yaklaşık %10 fazla.</li>
-          <li>Kas kazanmak: TDEE'den yaklaşık %8 fazla ve yüksek protein.</li>
+          <li>
+            <b>WHO (FAO/WHO/UNU, 1985):</b> yaş ve cinsiyete göre kilo denklemi. Örneğin 18-30 yaş erkekte 15,3 × kilo + 679 kcal.
+          </li>
+          <li>
+            <b>WHO-Pratik:</b> kaba kural; erkekte saatte 1, kadında 0,9 kcal/kg (günde 24 ve 21,6 kcal/kg).
+          </li>
+          <li>
+            <b>Harris-Benedict (1919):</b> kilo, boy ve yaşı kullanan klasik denklem; yeniden değerlendirilmiş katsayılarla.
+          </li>
+          <li>
+            <b>Schofield (1985):</b> yaş-cinsiyet bantlarına göre MJ/gün denklemi, kcal'e çevrilir (1 MJ = 239 kcal).
+          </li>
+          <li>
+            <b>Mifflin-St Jeor (1990):</b> 10 × kilo + 6,25 × boy − 5 × yaş, erkekte + 5, kadında − 161.
+          </li>
         </ul>
-        <h3 className="text-foreground">Makro besinler</h3>
+        <h3 className="text-foreground">BKİ ve ideal kilo</h3>
         <p>
-          Protein hedefe göre vücut ağırlığının kilogramı başına 1,0 ile 1,8 g arasında belirlenir. Yağ enerjinin yaklaşık %28'i,
-          karbonhidrat kalan kısımdır (günde en az 130 g). Lif için 1.000 kcal başına 14 g, su için EFSA'nın yeterli alım önerisi
-          kullanılır.
+          Vücut kitle indeksi kilonun boyun karesine bölümüdür. DSÖ sınıflarına göre 18,5'in altı zayıf, 18,5-24,9 normal, 25-29,9
+          kilolu, 30 ve üzeri obezdir. İdeal ağırlık, normal aralığın orta noktasına (BKİ 21,7) göre hesaplanır.
+        </p>
+        <h3 className="text-foreground">Günlük kalori ihtiyacı</h3>
+        <p>
+          Günlük toplam enerji harcaması, BMH × FA katsayısıdır. Kilonu korumak için yaklaşık bu kadar enerji alman gerekir. Kilo
+          vermek ya da almak için bu değerden bir miktar eksik ya da fazla alınır; kişiye özel hedef için ücretsiz kaydolup
+          profilini doldurabilirsin.
         </p>
       </article>
 
-      <section aria-labelledby="sss">
+      <section aria-labelledby="sss" className="mx-auto max-w-3xl">
         <h2 id="sss" className="text-2xl font-bold text-foreground">
           Sık sorulan sorular
         </h2>

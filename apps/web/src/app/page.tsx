@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { DietitianMock } from "@/components/landing/DietitianMock";
 import { PanelRedirect } from "@/components/auth/PanelRedirect";
-import { CalorieCalculator } from "@/components/calculator/CalorieCalculator";
+import { BmrCalculator } from "@/components/calculator/BmrCalculator";
 import { LandingHero } from "@/components/landing/LandingHero";
 import { Button } from "@/components/ui/button";
 
@@ -74,14 +74,14 @@ export default function LandingPage() {
         <div className="mb-8 max-w-2xl">
           <p className="mb-3 eyebrow text-primary">Ücretsiz araç</p>
           <h2 id="kalori-baslik" className="font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-foreground">
-            Günlük kalori ihtiyacını <span className="accent-serif text-primary">30 saniyede</span> hesapla
+            Bazal metabolizmanı <span className="accent-serif text-primary">beş formülle</span> hesapla
           </h2>
           <p className="mt-4 text-lg text-foreground/70">
-            Yaşın, boyun, kilon ve hedefin yeter. Kalori, protein-karbonhidrat-yağ dağılımı ve su ihtiyacını bilimsel
-            denklemlerle, adım adım hesaplayalım. Kayıt gerekmez.
+            Yaşın, boyun, kilon ve aktivite düzeyin yeter. WHO, Harris-Benedict, Schofield ve Mifflin denklemleriyle günlük
+            kalori ihtiyacını, BKİ'ni ve ideal kilonu aynı anda gör. Kayıt gerekmez.
           </p>
         </div>
-        <CalorieCalculator compact />
+        <BmrCalculator />
       </section>
 
       {/* Danışanlar için: bento */}

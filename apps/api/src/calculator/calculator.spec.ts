@@ -1,69 +1,72 @@
-import { CalorieCalculatorInputSchema } from "@dietisy/shared";
-import { calculateCalories } from "./calculator";
+import { BmrCalculatorInputSchema } from "@dietisy/shared";
+import { bmiCategory, calculateBmr } from "./calculator";
 
-const NOW = new Date("2026-12-07T10:00:00Z");
+const kcalOf = (result: ReturnType<typeof calculateBmr>, key: string) => result.formulas.find((f) => f.key === key)!.kcal;
 
-const base = {
-  age: 30,
-  gender: "MALE" as const,
-  heightCm: 180,
-  weightKg: 80,
-  activityLevel: "MODERATE" as const,
-  goal: "MAINTENANCE" as const,
-};
+describe("calculateBmr", () => {
+  // Referans örnek: 23 yaş, erkek, 167 cm, 70 kg, FA 1,0 (elle doğrulanmış)
+  const reference = calculateBmr({ age: 23, gender: "MALE", heightCm: 167, weightKg: 70, activityFactor: 1 });
 
-describe("calculateCalories (herkese açık hesaplayıcı)", () => {
-  it("Mifflin-St Jeor ile BMR ve TDEE'yi elle doğrulanabilir hesaplar", () => {
-    const result = calculateCalories(base, NOW);
-    // BMR = 10×80 + 6,25×180 − 5×30 + 5 = 1780; TDEE = 1780 × 1,55 = 2759
-    expect(result.ready).toBe(true);
-    expect(result.inputs?.ageYears).toBe(30);
-    expect(result.energy?.bmr).toBe(1780);
-    expect(result.energy?.tdee).toBe(2759);
-    expect(result.energy?.targetCalories).toBe(2760);
+  it("beş formülü elle doğrulanabilir değerlerle hesaplar", () => {
+    expect(kcalOf(reference, "WHO")).toBe(1750); // 15,3×70 + 679
+    expect(kcalOf(reference, "WHO_PRACTICAL")).toBe(1680); // 24×70
+    expect(kcalOf(reference, "HARRIS_BENEDICT")).toBe(1709.1); // 66,47 + 13,75×70 + 5,003×167 − 6,755×23
+    expect(kcalOf(reference, "SCHOFIELD")).toBe(1746.2); // (0,063×70 + 2,896) × 239,006
+    expect(kcalOf(reference, "MIFFLIN")).toBe(1633.8); // 10×70 + 6,25×167 − 5×23 + 5
+    expect(reference.averageKcal).toBe(1703.8);
   });
 
-  it("kadın formülünü ve kilo verme açığını uygular", () => {
-    const result = calculateCalories(
-      { ...base, gender: "FEMALE", heightCm: 165, weightKg: 70, activityLevel: "LIGHT", goal: "WEIGHT_LOSS" },
-      NOW,
-    );
-    // BMR = 700 + 1031,25 − 150 − 161 = 1420 (yuvarlama); açık, TDEE'nin altında
-    expect(result.energy?.bmr).toBe(1420);
-    expect(result.energy!.targetCalories).toBeLessThan(result.energy!.tdee);
-    expect(result.macros!.proteinG).toBeGreaterThan(0);
-    expect(result.water?.ml).toBeGreaterThan(0);
+  it("BKİ, kategori ve sağlıklı kilo aralığını verir", () => {
+    expect(reference.bmi).toBe(25.1);
+    expect(reference.bmiCategory).toBe("OVERWEIGHT");
+    expect(reference.healthyWeightMinKg).toBe(51.6);
+    expect(reference.healthyWeightMaxKg).toBe(69.4);
+    expect(reference.idealWeightKg).toBe(60.52); // 21,7 × 1,67²
   });
 
-  it("makrolar kaloriyi yaklaşık olarak tutar", () => {
-    const result = calculateCalories(base, NOW);
-    const { proteinG, carbsG, fatG } = result.macros!;
-    const kcal = proteinG * 4 + carbsG * 4 + fatG * 9;
-    expect(Math.abs(kcal - result.energy!.targetCalories)).toBeLessThan(40);
+  it("FA katsayısı sonucu çarpar, bazal değeri korur", () => {
+    const active = calculateBmr({ age: 23, gender: "MALE", heightCm: 167, weightKg: 70, activityFactor: 1.5 });
+    expect(kcalOf(active, "MIFFLIN")).toBe(2450.6); // 1633,75 × 1,5
+    expect(active.formulas.find((f) => f.key === "MIFFLIN")!.bmrKcal).toBe(1633.8);
   });
 
-  it("hedef kilo verilirse haftalık değişimi ve süreyi verir", () => {
-    const result = calculateCalories({ ...base, goal: "WEIGHT_LOSS", weightKg: 95, targetWeightKg: 85 }, NOW);
-    expect(result.body?.weeklyChangeKg).toBeLessThan(0);
-    expect(result.body?.weeksToGoal).toBeGreaterThan(0);
+  it("kadın formüllerini kullanır", () => {
+    const f = calculateBmr({ age: 35, gender: "FEMALE", heightCm: 165, weightKg: 60, activityFactor: 1 });
+    expect(kcalOf(f, "WHO")).toBe(1351); // 8,7×60 + 829
+    expect(kcalOf(f, "WHO_PRACTICAL")).toBe(1296); // 21,6×60
+    expect(kcalOf(f, "MIFFLIN")).toBe(1295.3); // 10×60 + 6,25×165 − 5×35 − 161 = 1295,25
   });
 
-  it("doğum günü bugünse yaşı doğru hesaplar (gün sınırı)", () => {
-    const result = calculateCalories({ ...base, age: 25 }, new Date("2026-02-28T23:59:00Z"));
-    expect(result.inputs?.ageYears).toBe(25);
+  it("yaş bandı sınırlarında doğru katsayıyı seçer", () => {
+    const at = (age: number) => kcalOf(calculateBmr({ age, gender: "MALE", heightCm: 175, weightKg: 70, activityFactor: 1 }), "WHO");
+    expect(at(17)).toBe(17.5 * 70 + 651);
+    expect(at(18)).toBe(15.3 * 70 + 679);
+    expect(at(30)).toBe(11.6 * 70 + 879);
+    expect(at(60)).toBe(11.6 * 70 + 879);
+    expect(at(61)).toBe(13.5 * 70 + 487);
   });
 });
 
-describe("CalorieCalculatorInputSchema", () => {
-  it("geçerli girdiyi kabul eder ve metin sayıları sayıya çevirir", () => {
-    const parsed = CalorieCalculatorInputSchema.parse({ ...base, age: "30", heightCm: "180", weightKg: "80.5" });
-    expect(parsed.weightKg).toBe(80.5);
+describe("bmiCategory", () => {
+  it("DSÖ sınıflarını uygular", () => {
+    expect(bmiCategory(18.4)).toBe("UNDERWEIGHT");
+    expect(bmiCategory(18.5)).toBe("NORMAL");
+    expect(bmiCategory(25)).toBe("OVERWEIGHT");
+    expect(bmiCategory(30)).toBe("OBESE_1");
+    expect(bmiCategory(35)).toBe("OBESE_2");
+    expect(bmiCategory(40)).toBe("OBESE_3");
   });
+});
 
-  it("14 yaş altını, uç boy/kiloyu ve tıbbi hedefi reddeder", () => {
-    expect(CalorieCalculatorInputSchema.safeParse({ ...base, age: 13 }).success).toBe(false);
-    expect(CalorieCalculatorInputSchema.safeParse({ ...base, heightCm: 50 }).success).toBe(false);
-    expect(CalorieCalculatorInputSchema.safeParse({ ...base, weightKg: 1000 }).success).toBe(false);
-    expect(CalorieCalculatorInputSchema.safeParse({ ...base, goal: "MEDICAL" }).success).toBe(false);
+describe("BmrCalculatorInputSchema", () => {
+  const base = { age: 23, gender: "MALE", heightCm: 167, weightKg: 70 };
+  it("FA katsayısını varsayılan 1 yapar ve metin sayıları çevirir", () => {
+    expect(BmrCalculatorInputSchema.parse({ ...base, age: "23", weightKg: "70.5" })).toMatchObject({ age: 23, weightKg: 70.5, activityFactor: 1 });
+  });
+  it("sınır dışı değerleri reddeder", () => {
+    expect(BmrCalculatorInputSchema.safeParse({ ...base, age: 9 }).success).toBe(false);
+    expect(BmrCalculatorInputSchema.safeParse({ ...base, activityFactor: 3 }).success).toBe(false);
+    expect(BmrCalculatorInputSchema.safeParse({ ...base, gender: "OTHER" }).success).toBe(false);
+    expect(BmrCalculatorInputSchema.safeParse({ ...base, heightCm: 50 }).success).toBe(false);
   });
 });
