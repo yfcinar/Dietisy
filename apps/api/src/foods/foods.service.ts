@@ -1,13 +1,17 @@
 import { Injectable } from "@nestjs/common";
 import { Prisma } from "@dietisy/db";
 import type {
+  FoodBulkImportInput,
+  FoodBulkImportResult,
+  FoodBulkRowResult,
   FoodCreateInput,
   FoodDetail,
   FoodSearchInput,
   FoodSearchResult,
 } from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
-import { FoodNotFoundError } from "./foods.errors";
+import { FoodNotFoundError, FoodSourceNotFoundError } from "./foods.errors";
+import { parseBulkFoodRow, type ParsedBulkFood } from "./foods.bulk-import";
 import { toFoodDetail, toFoodSummary } from "./foods.mapper";
 
 const USER_SUBMITTED_SOURCE_NAME = "Kullanıcı Girişi";
@@ -108,6 +112,105 @@ export class FoodsService {
       include: { nutrientData: true, source: true },
     });
     return toFoodDetail({ ...foodItem, nutrientData: foodItem.nutrientData! });
+  }
+
+  // Yönetici toplu ekleme. dryRun=true iken hiçbir şey yazılmaz (önizleme raporu). Aynı kaynakta aynı adda
+  // (büyük/küçük harf farksız) besin "duplicateMode"a göre atlanır veya besin değerleri güncellenir.
+  async bulkImport(adminUserId: string, input: FoodBulkImportInput): Promise<FoodBulkImportResult> {
+    const source = await this.prisma.foodSource.findUnique({ where: { id: input.sourceId } });
+    if (!source) {
+      throw new FoodSourceNotFoundError();
+    }
+
+    const existing = await this.prisma.foodItem.findMany({ where: { sourceId: source.id }, select: { id: true, name: true } });
+    const existingByName = new Map(existing.map((item) => [item.name.toLocaleLowerCase("tr-TR"), item.id]));
+
+    const results: FoodBulkRowResult[] = [];
+    const toCreate: ParsedBulkFood[] = [];
+    const toUpdate: Array<{ id: string; food: ParsedBulkFood }> = [];
+    const seenInFile = new Set<string>();
+
+    input.rows.forEach((raw, index) => {
+      const line = index + 2; // başlık satırı 1
+      const parsed = parseBulkFoodRow(raw);
+      const label = (raw.name ?? "").trim();
+      if (!parsed.ok) {
+        results.push({ line, name: label, status: "INVALID", messages: parsed.errors });
+        return;
+      }
+      const key = parsed.value.name.toLocaleLowerCase("tr-TR");
+      if (seenInFile.has(key)) {
+        results.push({ line, name: label, status: "DUPLICATE", messages: ["Dosyada aynı besin daha önce geçti, atlanacak"] });
+        return;
+      }
+      seenInFile.add(key);
+
+      const existingId = existingByName.get(key);
+      if (existingId && input.duplicateMode === "skip") {
+        results.push({ line, name: label, status: "DUPLICATE", messages: ["Bu kaynakta zaten kayıtlı, atlanacak"] });
+      } else if (existingId) {
+        toUpdate.push({ id: existingId, food: parsed.value });
+        results.push({ line, name: label, status: "UPDATE", messages: ["Mevcut besinin değerleri güncellenecek", ...parsed.warnings] });
+      } else {
+        toCreate.push(parsed.value);
+        results.push({ line, name: label, status: "NEW", messages: parsed.warnings });
+      }
+    });
+
+    if (!input.dryRun && (toCreate.length > 0 || toUpdate.length > 0)) {
+      await this.prisma.$transaction([
+        ...toCreate.map((food) =>
+          this.prisma.foodItem.create({
+            data: {
+              name: food.name,
+              nameEn: food.nameEn,
+              category: food.category,
+              servingDescription: food.servingDescription,
+              servingGramWeight: food.servingGramWeight,
+              sourceId: source.id,
+              createdByUserId: adminUserId,
+              isVerified: input.markVerified,
+              nutrientData: {
+                create: { calories: food.calories, protein: food.protein, carbs: food.carbs, fat: food.fat, fiber: food.fiber, sugar: food.sugar },
+              },
+            },
+          }),
+        ),
+        ...toUpdate.map(({ id, food }) =>
+          this.prisma.foodItem.update({
+            where: { id },
+            data: {
+              nameEn: food.nameEn ?? undefined,
+              category: food.category,
+              servingDescription: food.servingDescription ?? undefined,
+              servingGramWeight: food.servingGramWeight ?? undefined,
+              nutrientData: {
+                upsert: {
+                  create: { calories: food.calories, protein: food.protein, carbs: food.carbs, fat: food.fat, fiber: food.fiber, sugar: food.sugar },
+                  update: { calories: food.calories, protein: food.protein, carbs: food.carbs, fat: food.fat, fiber: food.fiber, sugar: food.sugar },
+                },
+              },
+            },
+          }),
+        ),
+      ]);
+      await this.prisma.adminAuditLog.create({
+        data: {
+          adminUserId,
+          action: "FOOD_BULK_IMPORT",
+          dataset: "foods",
+          detail: { sourceId: source.id, duplicateMode: input.duplicateMode, markVerified: input.markVerified },
+          rowCount: toCreate.length + toUpdate.length,
+        },
+      });
+    }
+
+    const count = (status: FoodBulkRowResult["status"]) => results.filter((r) => r.status === status).length;
+    return {
+      dryRun: input.dryRun,
+      summary: { total: results.length, created: count("NEW"), updated: count("UPDATE"), skipped: count("DUPLICATE"), invalid: count("INVALID") },
+      rows: results,
+    };
   }
 
   async verify(id: string, approve: boolean): Promise<FoodDetail> {

@@ -96,7 +96,16 @@ export default function AdminBesinlerPage() {
 
   return (
     <div>
-      <PageHeader icon={Apple} title="Besin Onayı" description="Kullanıcıların eklediği besinleri incele ve onayla." />
+      <PageHeader
+        icon={Apple}
+        title="Besin Onayı"
+        description="Kullanıcıların eklediği besinleri incele ve onayla."
+        actions={
+          <Button asChild variant="outline" className="rounded-full">
+            <Link href="/admin/besinler/toplu-ekle">Toplu besin ekle (CSV)</Link>
+          </Button>
+        }
+      />
 
       <form onSubmit={handleSubmit(onCreateSubmit)} className="mb-8 flex flex-col gap-3 rounded-2xl border bg-card p-5 shadow-sm">
         <h2 className="text-base font-bold text-foreground">Yeni Besin Ekle</h2>

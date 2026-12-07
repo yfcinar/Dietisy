@@ -32,3 +32,5 @@ export * from "./contact";
 export * from "./calculator";
 
 export * from "./admin-data";
+
+export * from "./food-bulk";

@@ -2,6 +2,8 @@ import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import {
   AdminVerifyFoodInputSchema,
+  FoodBulkImportInputSchema,
+  FoodBulkImportResultSchema,
   FoodCreateInputSchema,
   FoodDetailSchema,
   FoodSearchInputSchema,
@@ -10,7 +12,7 @@ import {
 } from "@dietisy/shared";
 import { adminProcedure, dietitianOrAdminProcedure, protectedProcedure, router } from "../trpc/trpc";
 import type { FoodsService } from "./foods.service";
-import { FoodNotFoundError } from "./foods.errors";
+import { FoodNotFoundError, FoodSourceNotFoundError } from "./foods.errors";
 
 function mapFoodNotFound(error: unknown): never {
   if (error instanceof FoodNotFoundError) {
@@ -57,6 +59,21 @@ export function createFoodsRouter(foodsService: FoodsService) {
 
 export function createAdminFoodsRouter(foodsService: FoodsService) {
   return router({
+    // Önizleme (dryRun) ve içe aktarma aynı uç noktadan; yazma yalnızca dryRun=false iken olur.
+    bulkImport: adminProcedure
+      .input(FoodBulkImportInputSchema)
+      .output(FoodBulkImportResultSchema)
+      .mutation(async ({ input, ctx }) => {
+        try {
+          return await foodsService.bulkImport(ctx.user.id, input);
+        } catch (error) {
+          if (error instanceof FoodSourceNotFoundError) {
+            throw new TRPCError({ code: "BAD_REQUEST", message: "Seçilen besin kaynağı bulunamadı" });
+          }
+          throw error;
+        }
+      }),
+
     verify: adminProcedure
       .input(AdminVerifyFoodInputSchema)
       .output(FoodDetailSchema)
