@@ -6,6 +6,7 @@ import { trpc } from "@/lib/trpc";
 import type { DietPlanMealItemView, DietPlanMealView, MeasurementUnit } from "@dietisy/shared";
 import { UNIT_LABELS } from "@/components/tracking/tracking-ui";
 import { MEAL_TYPE_LABELS, formatAmount } from "./diet-plan-ui";
+import { FoodSourceSelect, useFoodSourceFilter } from "@/components/foods/FoodSourceFilter";
 
 // Excel benzeri tablo hücre stilleri: ince çizgiler, sağa yaslı tabular sayılar, odakta yeşil çerçeve.
 const NUM_CELL = "px-2 py-1.5 text-right tabular text-foreground/80 whitespace-nowrap";
@@ -231,8 +232,9 @@ export function SheetAddRow({ mealId, onAdded }: { mealId: string; onAdded: () =
   const [focused, setFocused] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const sourceFilter = useFoodSourceFilter();
   const foodSearch = trpc.foods.search.useQuery(
-    { query, limit: 8 },
+    { query, limit: 8, sourceIds: sourceFilter.sourceIds },
     { enabled: mode === "FOOD" && query.trim().length > 1 },
   );
   const recipes = trpc.recipes.list.useQuery({ mineOnly: false }, { enabled: mode === "RECIPE" && focused });
@@ -290,6 +292,7 @@ export function SheetAddRow({ mealId, onAdded }: { mealId: string; onAdded: () =
             }}
             className={`${CELL_INPUT} min-w-0 flex-1 placeholder:text-muted-foreground/70`}
           />
+          {mode === "FOOD" && <FoodSourceSelect filter={sourceFilter} />}
           <div className="flex shrink-0 overflow-hidden rounded-full border text-xs font-semibold">
             {(["FOOD", "RECIPE"] as const).map((value) => (
               <button
@@ -340,7 +343,14 @@ export function SheetAddRow({ mealId, onAdded }: { mealId: string; onAdded: () =
                       onClick={() => pick(food.id)}
                       className="flex w-full justify-between gap-3 px-3 py-1.5 text-left hover:bg-accent"
                     >
-                      <span>{food.name}</span>
+                      <span>
+                        {food.name}
+                        {sourceFilter.visible && food.sourceName && (
+                          <span className="ml-2 rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
+                            {food.sourceName}
+                          </span>
+                        )}
+                      </span>
                       <span className="tabular text-muted-foreground">{food.calories} kcal/100g</span>
                     </button>
                   </li>

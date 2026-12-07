@@ -26,6 +26,8 @@ export const DietitianProfileSchema = DietitianPublicSummarySchema.extend({
   phone: z.string().nullable(),
   licenseNumber: z.string().nullable(),
   certificationUrls: z.array(z.string()),
+  // Diyetisyenin besin ararken kullanmayı seçtiği veritabanları (FoodSource id); boşsa tümü.
+  preferredFoodSourceIds: z.array(z.string().uuid()).default([]),
 });
 export type DietitianProfile = z.infer<typeof DietitianProfileSchema>;
 
@@ -53,6 +55,11 @@ export const UpdateDietitianProfileInputSchema = z.object({
   city: optionalCoerced(z.string().trim().min(1).max(80)),
 });
 export type UpdateDietitianProfileInput = z.infer<typeof UpdateDietitianProfileInputSchema>;
+
+export const SetFoodSourcePreferencesInputSchema = z.object({
+  sourceIds: z.array(z.string().uuid()).max(20),
+});
+export type SetFoodSourcePreferencesInput = z.infer<typeof SetFoodSourcePreferencesInputSchema>;
 
 // Admin: diyetisyen doğrulama kuyruğu.
 export const AdminListDietitiansInputSchema = z.object({

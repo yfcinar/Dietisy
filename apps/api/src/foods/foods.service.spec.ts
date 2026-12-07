@@ -42,7 +42,7 @@ function buildFoodItemRow(overrides: Partial<Record<string, unknown>> = {}) {
 describe("FoodsService", () => {
   let prisma: {
     foodItem: { findMany: jest.Mock; findUnique: jest.Mock; create: jest.Mock; update: jest.Mock };
-    foodSource: { findFirst: jest.Mock; create: jest.Mock };
+    foodSource: { findFirst: jest.Mock; create: jest.Mock; findMany: jest.Mock };
     $queryRaw: jest.Mock;
   };
   let service: FoodsService;
@@ -58,10 +58,26 @@ describe("FoodsService", () => {
       foodSource: {
         findFirst: jest.fn(),
         create: jest.fn(),
+        findMany: jest.fn(),
       },
       $queryRaw: jest.fn(),
     };
     service = new FoodsService(prisma as unknown as PrismaService);
+  });
+
+  describe("listSources", () => {
+    it("besini olan veritabanlarını sayılarıyla, ada göre döner; boş olanları gizler", async () => {
+      prisma.foodSource.findMany.mockResolvedValue([
+        { id: "s1", name: "İTÜ", citation: "İTÜ BKVT", _count: { foodItems: 1200 } },
+        { id: "s2", name: "Boş kaynak", citation: "-", _count: { foodItems: 0 } },
+        { id: "s3", name: "USDA", citation: "USDA", _count: { foodItems: 2469 } },
+      ]);
+      const result = await service.listSources();
+      expect(result).toEqual([
+        { id: "s1", name: "İTÜ", citation: "İTÜ BKVT", foodCount: 1200 },
+        { id: "s3", name: "USDA", citation: "USDA", foodCount: 2469 },
+      ]);
+    });
   });
 
   describe("search", () => {
@@ -74,6 +90,35 @@ describe("FoodsService", () => {
       expect(result.total).toBe(1);
       expect(result.items).toHaveLength(1);
       expect(result.items[0]).toMatchObject({ name: "Elma", calories: 52, protein: 0.3 });
+    });
+
+    it("sonuçlarda besinin veritabanı adı bulunur", async () => {
+      prisma.$queryRaw.mockResolvedValue([{ id: "food-1", total: BigInt(1) }]);
+      prisma.foodItem.findMany.mockResolvedValue([buildFoodItemRow()]);
+      const result = await service.search({ query: "elma", limit: 20, offset: 0 });
+      expect(result.items[0]).toMatchObject({ sourceId: "source-1", sourceName: "USDA FoodData Central" });
+    });
+
+    it("kaynak filtresi verilirse SQL'e eklenir, verilmezse eklenmez", async () => {
+      prisma.$queryRaw.mockResolvedValue([]);
+      // İç içe Prisma.sql parçaları $queryRaw'a değer olarak gelir; sourceId parçasını bul.
+      const filterPart = () =>
+        (prisma.$queryRaw.mock.calls.at(-1)!.slice(1) as Array<{ sql?: string; values?: unknown[] }>).find(
+          (v) => typeof v === "object" && v !== null && typeof v.sql === "string" && v.sql.includes('"sourceId" IN'),
+        );
+
+      await service.search({ query: "elma", limit: 20, offset: 0 });
+      expect(filterPart()).toBeUndefined();
+
+      await service.search({ query: "elma", limit: 20, offset: 0, sourceIds: ["6f0c2c1e-6f5e-4f3e-9d58-0a1b2c3d4e5f"] });
+      expect(filterPart()?.values).toEqual(["6f0c2c1e-6f5e-4f3e-9d58-0a1b2c3d4e5f"]);
+    });
+
+    it("boş kaynak listesi tüm veritabanlarında arar", async () => {
+      prisma.$queryRaw.mockResolvedValue([]);
+      await service.search({ query: "elma", limit: 20, offset: 0, sourceIds: [] });
+      const parts = prisma.$queryRaw.mock.calls.at(-1)!.slice(1) as Array<{ sql?: string }>;
+      expect(parts.some((v) => typeof v === "object" && v !== null && v.sql?.includes('"sourceId" IN'))).toBe(false);
     });
 
     it("nutrientData'sı olmayan satırları filtreler", async () => {

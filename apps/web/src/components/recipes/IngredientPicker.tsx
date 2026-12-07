@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { trpc } from "@/lib/trpc";
 import type { MeasurementUnit, RecipeIngredientInput } from "@dietisy/shared";
+import { FoodSourceSelect, useFoodSourceFilter } from "@/components/foods/FoodSourceFilter";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -25,7 +26,11 @@ export function IngredientPicker({
   const [quantity, setQuantity] = useState("100");
   const [unit, setUnit] = useState<MeasurementUnit>("GRAM");
 
-  const searchQuery = trpc.foods.search.useQuery({ query, limit: 10 }, { enabled: query.trim().length > 1 });
+  const sourceFilter = useFoodSourceFilter();
+  const searchQuery = trpc.foods.search.useQuery(
+    { query, limit: 10, sourceIds: sourceFilter.sourceIds },
+    { enabled: query.trim().length > 1 },
+  );
 
   function handleAdd() {
     if (!selectedFoodId) return;
@@ -40,12 +45,15 @@ export function IngredientPicker({
     <div className="rounded-md border border-dashed p-3">
       {!selectedFoodId ? (
         <div>
-          <Input
-            type="text"
-            placeholder="Malzeme ara (örn. yulaf)"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
+          <div className="flex items-center gap-2">
+            <Input
+              type="text"
+              placeholder="Malzeme ara (örn. yulaf)"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+            />
+            <FoodSourceSelect filter={sourceFilter} />
+          </div>
           {searchQuery.isFetching && <p className="mt-1 text-xs text-muted-foreground">Aranıyor...</p>}
           {searchQuery.data && searchQuery.data.items.length > 0 && (
             <ul className="mt-2 max-h-40 divide-y overflow-y-auto rounded-md border text-sm">
@@ -60,7 +68,12 @@ export function IngredientPicker({
                     data-testid="ingredient-search-result"
                     className="flex w-full justify-between px-2 py-1.5 text-left hover:bg-muted"
                   >
-                    <span>{food.name}</span>
+                    <span>
+                      {food.name}
+                      {sourceFilter.visible && food.sourceName && (
+                        <span className="ml-2 rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">{food.sourceName}</span>
+                      )}
+                    </span>
                     <span className="text-muted-foreground">{food.calories} kcal/100g</span>
                   </button>
                 </li>

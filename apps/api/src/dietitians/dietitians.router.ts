@@ -11,12 +11,13 @@ import {
   RecommendedDietitiansInputSchema,
   RecommendedDietitiansResultSchema,
   RemoveCertificationInputSchema,
+  SetFoodSourcePreferencesInputSchema,
   UpdateDietitianProfileInputSchema,
 } from "@dietisy/shared";
 import { z } from "zod";
 import { adminProcedure, clientProcedure, dietitianProcedure, publicProcedure, router } from "../trpc/trpc";
 import type { DietitiansService } from "./dietitians.service";
-import { DietitianProfileNotFoundError } from "./dietitians.errors";
+import { DietitianProfileNotFoundError, FoodSourceNotFoundForPreferenceError } from "./dietitians.errors";
 
 function mapProfileNotFound(error: unknown): never {
   if (error instanceof DietitianProfileNotFoundError) {
@@ -42,6 +43,21 @@ export function createDietitiansRouter(service: DietitiansService) {
         try {
           return await service.updateMyProfile(ctx.user.id, input);
         } catch (error) {
+          mapProfileNotFound(error);
+        }
+      }),
+
+    // Diyetisyenin besin ararken kullanacağı veritabanları (boş = tümü).
+    setFoodSourcePreferences: dietitianProcedure
+      .input(SetFoodSourcePreferencesInputSchema)
+      .output(DietitianProfileSchema)
+      .mutation(async ({ ctx, input }) => {
+        try {
+          return await service.setFoodSourcePreferences(ctx.user.id, input.sourceIds);
+        } catch (error) {
+          if (error instanceof FoodSourceNotFoundForPreferenceError) {
+            throw new TRPCError({ code: "BAD_REQUEST", message: "Seçilen besin veritabanlarından biri bulunamadı" });
+          }
           mapProfileNotFound(error);
         }
       }),

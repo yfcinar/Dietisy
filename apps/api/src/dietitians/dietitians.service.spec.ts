@@ -35,6 +35,7 @@ function buildDietitianRow(overrides: Partial<Record<string, unknown>> = {}) {
 describe("DietitiansService", () => {
   let prisma: {
     dietitianProfile: { findUnique: jest.Mock; update: jest.Mock; findMany: jest.Mock; count: jest.Mock };
+    foodSource: { count: jest.Mock };
     clientProfile: { findUnique: jest.Mock };
     clientDietitianLink: { findMany: jest.Mock };
     $transaction: jest.Mock;
@@ -50,12 +51,51 @@ describe("DietitiansService", () => {
         findMany: jest.fn(),
         count: jest.fn(),
       },
+      foodSource: { count: jest.fn() },
       clientProfile: { findUnique: jest.fn() },
       clientDietitianLink: { findMany: jest.fn() },
       $transaction: jest.fn((ops: unknown[]) => Promise.all(ops)),
     };
     notifications = { create: jest.fn() };
     service = new DietitiansService(prisma as unknown as PrismaService, notifications as unknown as NotificationsService);
+  });
+
+  describe("setFoodSourcePreferences", () => {
+    const A = "6f0c2c1e-6f5e-4f3e-9d58-0a1b2c3d4e5f";
+    const B = "7a1d3d2f-7a6f-4a4f-8e69-1b2c3d4e5f60";
+
+    it("tercihleri tekilleştirip kaydeder ve profilde döner", async () => {
+      prisma.dietitianProfile.findUnique.mockResolvedValue(buildDietitianRow());
+      prisma.foodSource.count.mockResolvedValue(2);
+      prisma.dietitianProfile.update.mockResolvedValue(buildDietitianRow({ preferredFoodSourceIds: [A, B] }));
+
+      const result = await service.setFoodSourcePreferences("user-1", [A, B, A]);
+
+      expect(prisma.foodSource.count).toHaveBeenCalledWith({ where: { id: { in: [A, B] } } });
+      expect(prisma.dietitianProfile.update).toHaveBeenCalledWith(
+        expect.objectContaining({ where: { userId: "user-1" }, data: { preferredFoodSourceIds: [A, B] } }),
+      );
+      expect(result.preferredFoodSourceIds).toEqual([A, B]);
+    });
+
+    it("var olmayan veritabanı seçilirse reddeder ve kaydetmez", async () => {
+      prisma.dietitianProfile.findUnique.mockResolvedValue(buildDietitianRow());
+      prisma.foodSource.count.mockResolvedValue(1);
+      await expect(service.setFoodSourcePreferences("user-1", [A, B])).rejects.toThrow();
+      expect(prisma.dietitianProfile.update).not.toHaveBeenCalled();
+    });
+
+    it("boş liste (tümü) kaynak kontrolü yapmadan kaydedilir", async () => {
+      prisma.dietitianProfile.findUnique.mockResolvedValue(buildDietitianRow());
+      prisma.dietitianProfile.update.mockResolvedValue(buildDietitianRow({ preferredFoodSourceIds: [] }));
+      await service.setFoodSourcePreferences("user-1", []);
+      expect(prisma.foodSource.count).not.toHaveBeenCalled();
+    });
+
+    it("profil yoksa DietitianProfileNotFoundError fırlatır", async () => {
+      prisma.dietitianProfile.findUnique.mockResolvedValue(null);
+      await expect(service.setFoodSourcePreferences("user-1", [])).rejects.toBeInstanceOf(DietitianProfileNotFoundError);
+    });
   });
 
   describe("recommended", () => {

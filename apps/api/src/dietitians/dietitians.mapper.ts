@@ -27,6 +27,7 @@ export function toDietitianProfile(row: DietitianProfileWithUser): DietitianProf
     phone: row.user.phone,
     licenseNumber: row.licenseNumber,
     certificationUrls: row.certificationUrls,
+    preferredFoodSourceIds: row.preferredFoodSourceIds ?? [],
   };
 }
 

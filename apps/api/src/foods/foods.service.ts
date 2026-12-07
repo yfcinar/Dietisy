@@ -7,6 +7,7 @@ import type {
   FoodCreateInput,
   FoodDetail,
   FoodSearchInput,
+  FoodSourceOption,
   FoodSearchResult,
 } from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
@@ -33,6 +34,11 @@ export class FoodsService {
       ? Prisma.sql`AND category ILIKE ${input.category}`
       : Prisma.empty;
 
+    const sourceFilter =
+      input.sourceIds && input.sourceIds.length > 0
+        ? Prisma.sql`AND "sourceId" IN (${Prisma.join(input.sourceIds)})`
+        : Prisma.empty;
+
     const rankedRows = await this.prisma.$queryRaw<{ id: string; total: bigint }[]>`
       SELECT id, count(*) OVER() AS total
       FROM "FoodItem"
@@ -43,6 +49,7 @@ export class FoodsService {
         OR word_similarity(${input.query}, coalesce("nameEn", '')) > ${TRIGRAM_SIMILARITY_THRESHOLD}
       )
       ${categoryFilter}
+      ${sourceFilter}
       ORDER BY
         (lower(name) = lower(${input.query}) OR lower(coalesce("nameEn", '')) = lower(${input.query})) DESC,
         (name ILIKE ${input.query + "%"}) DESC,
@@ -62,7 +69,7 @@ export class FoodsService {
     const ids = rankedRows.map((row) => row.id);
     const rows = await this.prisma.foodItem.findMany({
       where: { id: { in: ids } },
-      include: { nutrientData: true },
+      include: { nutrientData: true, source: true },
     });
     const rowById = new Map(rows.map((row) => [row.id, row]));
     const orderedRows = ids.map((id) => rowById.get(id)).filter((row): row is NonNullable<typeof row> => row !== undefined);
@@ -73,6 +80,17 @@ export class FoodsService {
         .map((row) => toFoodSummary({ ...row, nutrientData: row.nutrientData! })),
       total,
     };
+  }
+
+  // Besin veritabanları ve her birindeki besin sayısı (diyetisyen seçimi ve arama filtresi için).
+  async listSources(): Promise<FoodSourceOption[]> {
+    const sources = await this.prisma.foodSource.findMany({
+      orderBy: { name: "asc" },
+      include: { _count: { select: { foodItems: true } } },
+    });
+    return sources
+      .map((s) => ({ id: s.id, name: s.name, citation: s.citation, foodCount: s._count.foodItems }))
+      .filter((s) => s.foodCount > 0);
   }
 
   async getById(id: string): Promise<FoodDetail> {

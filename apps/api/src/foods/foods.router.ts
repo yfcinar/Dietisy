@@ -8,6 +8,7 @@ import {
   FoodDetailSchema,
   FoodSearchInputSchema,
   FoodSearchResultSchema,
+  FoodSourceOptionSchema,
   FoodUpdateImageInputSchema,
 } from "@dietisy/shared";
 import { adminProcedure, dietitianOrAdminProcedure, protectedProcedure, router } from "../trpc/trpc";
@@ -27,6 +28,8 @@ export function createFoodsRouter(foodsService: FoodsService) {
       .input(FoodSearchInputSchema)
       .output(FoodSearchResultSchema)
       .query(({ input }) => foodsService.search(input)),
+
+    sources: protectedProcedure.output(z.array(FoodSourceOptionSchema)).query(() => foodsService.listSources()),
 
     getById: protectedProcedure
       .input(z.object({ id: z.string().uuid() }))

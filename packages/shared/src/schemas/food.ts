@@ -4,6 +4,8 @@ import { optionalCoerced } from "./common";
 export const FoodSearchInputSchema = z.object({
   query: z.string().trim().min(1, "Arama terimi girin").max(100),
   category: z.string().min(1).max(100).optional(),
+  // Yalnızca bu besin veritabanlarında (FoodSource) ara; boşsa tümünde.
+  sourceIds: z.array(z.string().uuid()).max(20).optional(),
   limit: z.coerce.number().int().min(1).max(50).default(20),
   offset: z.coerce.number().int().min(0).default(0),
 });
@@ -18,6 +20,9 @@ export const FoodSummarySchema = z.object({
   servingGramWeight: z.number().nullable(),
   imageUrl: z.string().nullable(),
   isVerified: z.boolean(),
+  // Besinin hangi veritabanından geldiği (arama sonuçlarında rozet olarak gösterilir).
+  sourceId: z.string().uuid().optional(),
+  sourceName: z.string().optional(),
   calories: z.number(),
   protein: z.number(),
   carbs: z.number(),
@@ -62,6 +67,15 @@ export const FoodCreateInputSchema = z.object({
   sugar: optionalCoerced(z.coerce.number().nonnegative()),
 });
 export type FoodCreateInput = z.infer<typeof FoodCreateInputSchema>;
+
+// Besin veritabanları listesi (diyetisyen tercih seçimi ve arama filtresi için).
+export const FoodSourceOptionSchema = z.object({
+  id: z.string().uuid(),
+  name: z.string(),
+  citation: z.string(),
+  foodCount: z.number().int(),
+});
+export type FoodSourceOption = z.infer<typeof FoodSourceOptionSchema>;
 
 export const AdminVerifyFoodInputSchema = z.object({
   id: z.string().uuid(),

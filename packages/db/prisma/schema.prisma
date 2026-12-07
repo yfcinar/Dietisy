@@ -177,6 +177,8 @@ model DietitianProfile {
   yearsOfExperience   Int?
   licenseNumber       String?
   certificationUrls   String[]
+  // Diyetisyenin besin ararken kullanmak istediği veritabanları (FoodSource id'leri); boşsa tümü.
+  preferredFoodSourceIds String[] @default([])
   city                String?
   verificationStatus  VerificationStatus @default(PENDING)
   commissionRate      Decimal            @default(0.15)

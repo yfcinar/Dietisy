@@ -14,7 +14,7 @@ import type {
 const MAX_CERTIFICATION_COUNT = 10;
 import { PrismaService } from "../prisma/prisma.service";
 import { NotificationsService } from "../notifications/notifications.service";
-import { DietitianProfileNotFoundError } from "./dietitians.errors";
+import { DietitianProfileNotFoundError, FoodSourceNotFoundForPreferenceError } from "./dietitians.errors";
 import { rankDietitians, type RankingClient, type RankingDietitian } from "./ranking";
 import { toClientSummary, toDietitianProfile, toDietitianPublicSummary } from "./dietitians.mapper";
 
@@ -44,6 +44,27 @@ export class DietitiansService {
     const row = await this.prisma.dietitianProfile.update({
       where: { userId },
       data: input,
+      include: { user: true },
+    });
+    return toDietitianProfile(row);
+  }
+
+  // Diyetisyenin besin ararken kullanacağı veritabanları. Boş liste "tümü" demektir.
+  async setFoodSourcePreferences(userId: string, sourceIds: string[]): Promise<DietitianProfile> {
+    const unique = Array.from(new Set(sourceIds));
+    const existing = await this.prisma.dietitianProfile.findUnique({ where: { userId } });
+    if (!existing) {
+      throw new DietitianProfileNotFoundError();
+    }
+    if (unique.length > 0) {
+      const found = await this.prisma.foodSource.count({ where: { id: { in: unique } } });
+      if (found !== unique.length) {
+        throw new FoodSourceNotFoundForPreferenceError();
+      }
+    }
+    const row = await this.prisma.dietitianProfile.update({
+      where: { userId },
+      data: { preferredFoodSourceIds: unique },
       include: { user: true },
     });
     return toDietitianProfile(row);
