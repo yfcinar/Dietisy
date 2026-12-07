@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ClipboardList, Clock, Utensils } from "lucide-react";
+import Link from "next/link";
+import { ClipboardList, Clock, Printer, Utensils } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { trpc } from "@/lib/trpc";
 import { MEAL_TYPE_LABELS, TotalsBadge } from "@/components/diet-plans/diet-plan-ui";
@@ -75,6 +76,11 @@ export default function DiyetlerimPage() {
             <Badge variant={plan.status === "ACTIVE" ? "success" : "secondary"}>
               {plan.status === "ACTIVE" ? "Aktif" : "Tamamlandı"}
             </Badge>
+            <Button asChild variant="outline" size="sm" className="rounded-full">
+              <Link href={`/diyet-yazdir/${plan.id}`}>
+                <Printer className="mr-1.5 h-4 w-4" /> Yazdır / PDF
+              </Link>
+            </Button>
             <div className="rounded-xl border bg-background/80 px-3 py-2 text-right">
               <p className="text-xs font-semibold uppercase text-muted-foreground">Plan toplamı</p>
               <TotalsBadge totals={plan.totals} />

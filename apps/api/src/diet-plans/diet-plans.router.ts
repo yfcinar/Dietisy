@@ -18,6 +18,8 @@ import {
   DeleteDietPlanTemplateInputSchema,
   DietPlanTemplateSummarySchema,
   FrequentFoodSchema,
+  PlanNutrientAnalysisInputSchema,
+  PlanNutrientAnalysisSchema,
   SaveDietPlanAsTemplateInputSchema,
   UpdateDietPlanMealInputSchema,
   RemoveDietPlanDayInputSchema,
@@ -287,6 +289,18 @@ export function createDietPlansRouter(service: DietPlansService) {
       .query(async ({ ctx, input }) => {
         try {
           return await service.getById(ctx.user.id, ctx.user.role, input.id);
+        } catch (error) {
+          mapDietPlanError(error);
+        }
+      }),
+
+    // Mikro besin (vitamin/mineral) analizi: günlük toplamlar ve yaş-cinsiyete göre referans alımla karşılaştırma.
+    analysis: protectedProcedure
+      .input(PlanNutrientAnalysisInputSchema)
+      .output(PlanNutrientAnalysisSchema)
+      .query(async ({ ctx, input }) => {
+        try {
+          return await service.analyze(ctx.user.id, ctx.user.role, input);
         } catch (error) {
           mapDietPlanError(error);
         }

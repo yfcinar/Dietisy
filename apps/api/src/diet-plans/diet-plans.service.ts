@@ -7,6 +7,8 @@ import type {
   DietPlanTemplateContent,
   DietPlanTemplateSummary,
   FrequentFood,
+  PlanNutrientAnalysis,
+  PlanNutrientAnalysisInput,
   SaveDietPlanAsTemplateInput,
   UpdateDietPlanMealInput,
   AddDietPlanMealInput,
@@ -25,6 +27,7 @@ import type {
 } from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
 import { MailNotifier } from "../mail/mail.notifier";
+import { buildPlanAnalysis } from "./diet-plans.analysis";
 import { NotificationsService } from "../notifications/notifications.service";
 import { AccessLogService } from "../access-log/access-log.service";
 import {
@@ -573,6 +576,41 @@ export class DietPlansService {
       await this.accessLog?.record({ userId, role }, plan.clientId, "DIET_PLAN");
     }
     return toDietPlanDetail(plan);
+  }
+
+  // Mikro besin analizi (vitamin/mineral): referans yaş ve cinsiyet danışanın profilinden, yoksa girdiden ya da yetişkin varsayılandan.
+  async analyze(userId: string, role: Role, input: PlanNutrientAnalysisInput): Promise<PlanNutrientAnalysis> {
+    const plan = await this.loadPlanHierarchy(input.dietPlanId);
+    if (!plan) {
+      throw new DietPlanNotFoundError();
+    }
+    await this.assertCanViewPlan(userId, role, plan);
+    if (role === "DIETITIAN" && plan.clientId) {
+      await this.accessLog?.record({ userId, role }, plan.clientId, "DIET_PLAN");
+    }
+
+    let clientGender: "MALE" | "FEMALE" | null = null;
+    let clientAge: number | null = null;
+    if (plan.clientId) {
+      const client = await this.prisma.clientProfile.findUnique({ where: { id: plan.clientId } });
+      if (client?.gender === "MALE" || client?.gender === "FEMALE") clientGender = client.gender;
+      if (client?.birthDate) {
+        const now = new Date();
+        let age = now.getFullYear() - client.birthDate.getFullYear();
+        const hadBirthday =
+          now.getMonth() > client.birthDate.getMonth() ||
+          (now.getMonth() === client.birthDate.getMonth() && now.getDate() >= client.birthDate.getDate());
+        if (!hadBirthday) age -= 1;
+        clientAge = age;
+      }
+    }
+    const fromInput = input.gender !== undefined || input.ageYears !== undefined;
+    const reference = {
+      gender: input.gender ?? clientGender ?? ("FEMALE" as const),
+      ageYears: Math.min(100, Math.max(14, input.ageYears ?? clientAge ?? 30)),
+      source: fromInput ? ("INPUT" as const) : clientGender && clientAge !== null ? ("CLIENT" as const) : ("DEFAULT" as const),
+    };
+    return buildPlanAnalysis(plan, reference);
   }
 
   async list(userId: string, role: Role, clientId?: string): Promise<DietPlanSummary[]> {

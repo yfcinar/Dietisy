@@ -9,6 +9,7 @@ import { WeightChart } from "@/components/WeightChart";
 import { resolveMediaUrl } from "@/lib/media";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
 import { ClientTrackingPanel } from "@/components/tracking/ClientTrackingPanel";
+import { BodyAnalysisCard } from "@/components/progress/BodyAnalysisCard";
 import { EmptyState } from "@/components/EmptyState";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -97,6 +98,8 @@ export default function DanisanDetayPage() {
       </div>
 
       <ClientTrackingPanel clientId={clientId} />
+
+      <BodyAnalysisCard clientId={clientId} />
 
       <div>
         <h2 className="mb-2 text-xl font-bold text-foreground">İlerleme</h2>

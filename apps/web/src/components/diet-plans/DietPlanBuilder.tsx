@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Send, UserPlus } from "lucide-react";
+import { ArrowLeft, Printer, Send, UserPlus } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { localDateString } from "@/components/tracking/tracking-ui";
 import { PlanSheet } from "./PlanSheet";
+import { PlanNutrientAnalysisCard } from "./NutrientAnalysis";
 import { formatAmount } from "./diet-plan-ui";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -23,6 +24,7 @@ export function DietPlanBuilder({ planId }: { planId: string }) {
 
   function refetchPlan() {
     utils.dietPlans.getById.invalidate({ id: planId });
+    utils.dietPlans.analysis.invalidate();
     utils.dietPlans.listLibrary.invalidate();
   }
 
@@ -148,6 +150,12 @@ export function DietPlanBuilder({ planId }: { planId: string }) {
             {updateMutation.error && <p className="px-2 text-sm text-destructive">{updateMutation.error.message}</p>}
           </div>
 
+          <Button asChild variant="outline" className="rounded-full">
+            <Link href={`/diyet-yazdir/${plan.id}`}>
+              <Printer className="mr-2 h-4 w-4" /> Yazdır / PDF
+            </Link>
+          </Button>
+
           {isDraft && !isLibrary && (
             <div className="flex flex-wrap items-center gap-2">
               {confirmSend ? (
@@ -213,6 +221,8 @@ export function DietPlanBuilder({ planId }: { planId: string }) {
       </Card>
 
       <PlanSheet plan={plan} isDraft={isDraft} onChanged={refetchPlan} />
+
+      <PlanNutrientAnalysisCard planId={plan.id} />
 
       <Card className="flex flex-wrap items-end gap-x-6 gap-y-3 rounded-3xl bg-muted/30 p-4">
         <div className="space-y-1">

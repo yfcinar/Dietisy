@@ -56,7 +56,7 @@ export function Navbar() {
   const avatarUrl = user ? resolveAvatarUrl(user.avatarUrl) : null;
 
   return (
-    <header className="sticky top-0 z-20 border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+    <header className="sticky top-0 z-20 print:hidden border-b bg-background/90 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4">
         <Link href={authenticated ? (PANEL_HREFS[user.role] ?? "/") : "/"} className="flex shrink-0 items-center gap-2">
           <Logo className="text-[1.65rem]" />

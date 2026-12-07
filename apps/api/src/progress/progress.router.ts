@@ -1,6 +1,6 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { AddProgressLogInputSchema, ListProgressLogsInputSchema, ProgressLogSchema } from "@dietisy/shared";
+import { AddProgressLogInputSchema, BodyAnalysisSchema, ListProgressLogsInputSchema, ProgressLogSchema } from "@dietisy/shared";
 import { clientProcedure, protectedProcedure, router } from "../trpc/trpc";
 import type { ProgressService } from "./progress.service";
 import {
@@ -34,6 +34,18 @@ export function createProgressRouter(service: ProgressService) {
       .mutation(async ({ ctx, input }) => {
         try {
           return await service.addLog(ctx.user.id, input);
+        } catch (error) {
+          mapProgressError(error);
+        }
+      }),
+
+    // Vücut analizi raporu (BKİ, bel/kalça, bel/boy, yağ oranı, değişim).
+    bodyAnalysis: protectedProcedure
+      .input(ListProgressLogsInputSchema)
+      .output(BodyAnalysisSchema)
+      .query(async ({ ctx, input }) => {
+        try {
+          return await service.bodyAnalysis(ctx.user.id, ctx.user.role, input.clientId);
         } catch (error) {
           mapProgressError(error);
         }

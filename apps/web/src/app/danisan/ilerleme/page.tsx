@@ -2,6 +2,7 @@
 
 import { LineChart } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { BodyAnalysisCard } from "@/components/progress/BodyAnalysisCard";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -87,6 +88,8 @@ export default function IlerlemePage() {
           {(latestWeight - firstWeight).toFixed(1)} kg)
         </Card>
       )}
+
+      <BodyAnalysisCard />
 
       <div className="mb-6">
         <WeightChart logs={logs} />

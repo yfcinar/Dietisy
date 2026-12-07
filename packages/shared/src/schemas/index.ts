@@ -34,3 +34,7 @@ export * from "./calculator";
 export * from "./admin-data";
 
 export * from "./food-bulk";
+
+export * from "./nutrient-analysis";
+
+export * from "./body-analysis";
