@@ -30,6 +30,7 @@ import { JobsModule } from "./jobs/jobs.module";
 import { AccessLogModule } from "./access-log/access-log.module";
 import { AccountModule } from "./account/account.module";
 import { ContactModule } from "./contact/contact.module";
+import { AdminDataModule } from "./admin-data/admin-data.module";
 import { validateEnv } from "./config/env.validation";
 
 @Module({
@@ -68,6 +69,7 @@ import { validateEnv } from "./config/env.validation";
     AccessLogModule,
     AccountModule,
     ContactModule,
+    AdminDataModule,
   ],
 })
 export class AppModule {}

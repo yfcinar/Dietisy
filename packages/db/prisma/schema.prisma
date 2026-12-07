@@ -965,3 +965,21 @@ model ContactMessage {
 
   @@index([handledAt, createdAt])
 }
+
+// ─────────────────────────────────────────────────────────────
+// Yönetici denetim kaydı: veri merkezinde kimin hangi veri kümesini dışa aktardığı / görüntülediği.
+// KVKK: yönetici erişimi de izlenebilir olmalı (CLAUDE.md kural 6).
+// ─────────────────────────────────────────────────────────────
+
+model AdminAuditLog {
+  id           String   @id @default(uuid())
+  adminUserId  String
+  action       String   // örn. DATA_VIEW, DATA_EXPORT, FOOD_BULK_IMPORT
+  dataset      String?
+  detail       Json?
+  rowCount     Int?
+  createdAt    DateTime @default(now())
+
+  @@index([adminUserId, createdAt])
+  @@index([action, createdAt])
+}

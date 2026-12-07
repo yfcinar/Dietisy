@@ -46,6 +46,8 @@ import type { AccessLogService } from "../access-log/access-log.service";
 import { createAdminContactRouter, createContactRouter } from "../contact/contact.router";
 import { createCalculatorRouter } from "../calculator/calculator.router";
 import type { ContactService } from "../contact/contact.service";
+import { createAdminDataRouter } from "../admin-data/admin-data.router";
+import type { AdminDataService } from "../admin-data/admin-data.service";
 import type { PostsService } from "../posts/posts.service";
 import { router } from "./trpc";
 
@@ -75,6 +77,7 @@ interface AppRouterDeps {
   accountService: AccountService;
   accessLogService: AccessLogService;
   contactService: ContactService;
+  adminDataService: AdminDataService;
   allowMockPayments: boolean;
 }
 
@@ -110,6 +113,7 @@ export function createAppRouter(deps: AppRouterDeps) {
       referenceIntakes: createAdminReferenceIntakesRouter(deps.referenceIntakesService),
       foodSources: createAdminFoodSourcesRouter(deps.foodSourcesService),
       contact: createAdminContactRouter(deps.contactService),
+      data: createAdminDataRouter(deps.adminDataService, deps.rateLimiter),
     }),
   });
 }
