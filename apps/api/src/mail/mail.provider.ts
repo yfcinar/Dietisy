@@ -7,6 +7,8 @@ export interface MailMessage {
   subject: string;
   html: string;
   text: string;
+  // Cevapla düğmesi bu adrese gider (ör. iletişim formunu dolduran kişi).
+  replyTo?: string;
 }
 
 export interface MailProvider {
@@ -37,6 +39,7 @@ export class ResendMailProvider implements MailProvider {
         subject: message.subject,
         html: message.html,
         text: message.text,
+        ...(message.replyTo ? { reply_to: message.replyTo } : {}),
       }),
     });
 

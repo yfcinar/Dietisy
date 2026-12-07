@@ -13,6 +13,7 @@ const valid = {
 
 describe("ContactService", () => {
   let prisma: any;
+  let mail: { send: jest.Mock };
   let service: ContactService;
 
   beforeEach(() => {
@@ -25,7 +26,9 @@ describe("ContactService", () => {
         deleteMany: jest.fn(),
       },
     };
-    service = new ContactService(prisma as PrismaService);
+    mail = { send: jest.fn().mockResolvedValue(undefined) };
+    const config = { get: jest.fn().mockReturnValue("info@dietisy.com") };
+    service = new ContactService(prisma as PrismaService, mail as any, config as any);
   });
 
   describe("send", () => {
@@ -34,6 +37,27 @@ describe("ContactService", () => {
       expect(prisma.contactMessage.create).toHaveBeenCalledWith({
         data: { name: "Ayşe Demir", email: "ayse@example.com", topic: "GENERAL", message: valid.message },
       });
+    });
+
+    it("ekibe e-posta bildirimi gönderir; cevapla gönderene gider ve kullanıcı metni HTML'de kaçırılır", async () => {
+      await service.send({ ...valid, message: "<script>alert(1)</script> merhaba" });
+      expect(mail.send).toHaveBeenCalledTimes(1);
+      const sent = mail.send.mock.calls[0][0];
+      expect(sent.to).toBe("info@dietisy.com");
+      expect(sent.replyTo).toBe("ayse@example.com");
+      expect(sent.html).not.toContain("<script>");
+      expect(sent.html).toContain("&lt;script&gt;");
+    });
+
+    it("e-posta gönderimi hata verse de mesaj kaydedilir ve form başarılı döner", async () => {
+      mail.send.mockRejectedValue(new Error("Resend kapalı"));
+      await expect(service.send(valid)).resolves.toEqual({ success: true });
+      expect(prisma.contactMessage.create).toHaveBeenCalledTimes(1);
+    });
+
+    it("bal küpü alanı doluysa (bot) bildirim de göndermez", async () => {
+      await service.send({ ...valid, website: "http://spam.example" });
+      expect(mail.send).not.toHaveBeenCalled();
     });
 
     it("bal küpü alanı doluysa (bot) kaydetmez ama başarı döner", async () => {

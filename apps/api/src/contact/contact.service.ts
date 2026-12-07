@@ -1,4 +1,5 @@
-import { Injectable } from "@nestjs/common";
+import { Inject, Injectable, Logger } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
 import {
   CONTACT_MESSAGE_RETENTION_DAYS,
   type ContactMessage,
@@ -7,6 +8,9 @@ import {
   type SetContactHandledInput,
 } from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
+import type { Env } from "../config/env.validation";
+import { MAIL_PROVIDER, type MailProvider } from "../mail/mail.provider";
+import { contactNotificationEmail } from "../mail/mail.templates";
 import { ContactMessageNotFoundError } from "./contact.errors";
 
 const DAY_MS = 86_400_000;
@@ -33,7 +37,13 @@ function toMessage(row: {
 
 @Injectable()
 export class ContactService {
-  constructor(private readonly prisma: PrismaService) {}
+  private readonly logger = new Logger(ContactService.name);
+
+  constructor(
+    private readonly prisma: PrismaService,
+    @Inject(MAIL_PROVIDER) private readonly mail: MailProvider,
+    private readonly config: ConfigService<Env, true>,
+  ) {}
 
   // Herkese açık form. Bal küpü alanı doluysa (bot) mesaj kaydedilmez ama istemciye başarı döner,
   // böylece bot neyin yakalandığını öğrenemez.
@@ -49,7 +59,26 @@ export class ContactService {
         message: input.message,
       },
     });
+    await this.notifyTeam(input);
     return { success: true };
+  }
+
+  // Ekibe e-posta bildirimi: en iyi çaba. Gönderim hata verse de mesaj kaydedilmiştir ve form başarılı döner.
+  private async notifyTeam(input: SendContactMessageInput): Promise<void> {
+    try {
+      const to = this.config.get("CONTACT_NOTIFY_EMAIL", { infer: true });
+      await this.mail.send({
+        to,
+        ...contactNotificationEmail({
+          name: input.name,
+          email: input.email.toLowerCase(),
+          topic: input.topic,
+          message: input.message,
+        }),
+      });
+    } catch (error) {
+      this.logger.error(`İletişim bildirimi gönderilemedi: ${error instanceof Error ? error.message : String(error)}`);
+    }
   }
 
   // Yönetici: en yeni önce; çözülmemişler isteğe bağlı olarak ayrı listelenir.

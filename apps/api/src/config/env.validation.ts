@@ -23,6 +23,8 @@ const EnvSchema = z.object({
   // Resend API anahtarı henüz yoksa (dev ortamı) e-postalar konsola loglanır (bkz. mail/mail.module.ts).
   RESEND_API_KEY: z.string().optional(),
   MAIL_FROM: z.string().default("Dietisy <onboarding@resend.dev>"),
+  // İletişim formundan gelen mesajların bildirileceği adres.
+  CONTACT_NOTIFY_EMAIL: z.string().default("info@dietisy.com"),
   // Mock ödeme sonucunu (payments.simulateOutcome) açar/kapatır. Verilmezse geliştirmede açık,
   // production'da kapalıdır; gerçek bir sağlayıcı gelene kadar canlıda ödeme alınamaz.
   ALLOW_MOCK_PAYMENTS: z.enum(["true", "false"]).optional(),
