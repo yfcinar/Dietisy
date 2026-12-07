@@ -2,12 +2,14 @@ import { Global, Module } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import type { Env } from "../config/env.validation";
 import { ConsoleMailProvider, MAIL_PROVIDER, ResendMailProvider } from "./mail.provider";
+import { MailNotifier } from "./mail.notifier";
 
 @Global()
 @Module({
   providers: [
     ResendMailProvider,
     ConsoleMailProvider,
+    MailNotifier,
     {
       provide: MAIL_PROVIDER,
       useFactory: (config: ConfigService<Env, true>, resend: ResendMailProvider, dev: ConsoleMailProvider) =>
@@ -15,6 +17,6 @@ import { ConsoleMailProvider, MAIL_PROVIDER, ResendMailProvider } from "./mail.p
       inject: [ConfigService, ResendMailProvider, ConsoleMailProvider],
     },
   ],
-  exports: [MAIL_PROVIDER],
+  exports: [MAIL_PROVIDER, MailNotifier],
 })
 export class MailModule {}

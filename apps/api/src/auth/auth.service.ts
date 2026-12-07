@@ -10,6 +10,7 @@ import { TokenService } from "./token.service";
 import { toPublicUser } from "./auth.mapper";
 import { MAIL_PROVIDER, type MailProvider } from "../mail/mail.provider";
 import { passwordResetEmail, verificationEmail } from "../mail/mail.templates";
+import { MailNotifier } from "../mail/mail.notifier";
 import type { Env } from "../config/env.validation";
 import {
   AccountInactiveError,
@@ -38,6 +39,8 @@ export class AuthService {
     private readonly tokens: TokenService,
     private readonly config: ConfigService<Env, true>,
     @Inject(MAIL_PROVIDER) private readonly mail: MailProvider,
+    // Olay e-postaları; opsiyonel (birim testlerde verilmeden de kurulabilir).
+    private readonly mailer?: MailNotifier,
   ) {}
 
   async register(input: RegisterInput): Promise<AuthResponse> {
@@ -237,10 +240,14 @@ export class AuthService {
 
   async verifyEmail(rawToken: string): Promise<void> {
     const token = await this.consumeEmailToken(rawToken, "EMAIL_VERIFICATION");
-    await this.prisma.user.update({
+    const user = await this.prisma.user.update({
       where: { id: token.userId },
       data: { isEmailVerified: true },
     });
+    // Hoş geldin e-postası yalnızca danışan ve diyetisyene gider; best-effort.
+    if (this.mailer && (user?.role === "CLIENT" || user?.role === "DIETITIAN")) {
+      await this.mailer.welcome(user.email, { firstName: user.firstName, role: user.role });
+    }
   }
 
   private async consumeEmailToken(rawToken: string, type: "PASSWORD_RESET" | "EMAIL_VERIFICATION") {

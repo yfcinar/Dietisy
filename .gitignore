@@ -33,3 +33,4 @@ apps/api/uploads/
 # misc
 .DS_Store
 *.tsbuildinfo
+apps/api/mail-preview.html

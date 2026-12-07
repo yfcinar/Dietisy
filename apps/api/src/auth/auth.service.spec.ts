@@ -522,5 +522,26 @@ describe("AuthService", () => {
         data: { isEmailVerified: true },
       });
     });
+
+    it("doğrulamadan sonra danışan ve diyetisyene hoş geldin e-postası gönderir, yöneticiye göndermez", async () => {
+      const mailer = { welcome: jest.fn().mockResolvedValue(undefined) };
+      const withMailer = new AuthService(
+        prisma as unknown as PrismaService,
+        tokens as unknown as TokenService,
+        config as never,
+        mail as unknown as MailProvider,
+        mailer as never,
+      );
+      prisma.emailToken.findUnique.mockResolvedValue(buildEmailTokenRow({ type: "EMAIL_VERIFICATION" }));
+
+      prisma.user.update.mockResolvedValueOnce(buildUserRow({ role: "CLIENT", email: "c@example.com", firstName: "Can" }));
+      await withMailer.verifyEmail("t1");
+      expect(mailer.welcome).toHaveBeenCalledWith("c@example.com", { firstName: "Can", role: "CLIENT" });
+
+      mailer.welcome.mockClear();
+      prisma.user.update.mockResolvedValueOnce(buildUserRow({ role: "ADMIN" }));
+      await withMailer.verifyEmail("t2");
+      expect(mailer.welcome).not.toHaveBeenCalled();
+    });
   });
 });

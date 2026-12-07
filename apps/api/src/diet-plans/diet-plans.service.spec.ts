@@ -356,6 +356,35 @@ describe("DietPlansService", () => {
       });
     });
 
+    it("danışana 'yeni planın hazır' e-postası gönderir; e-posta hata verse de plan gönderilmiş sayılır", async () => {
+      const mailer = { dietPlanReady: jest.fn().mockResolvedValue(undefined) };
+      const withMailer = new DietPlansService(
+        prisma as unknown as PrismaService,
+        notifications as unknown as NotificationsService,
+        undefined,
+        mailer as never,
+      );
+      arrangeSendable();
+      prisma.clientProfile.findUnique.mockResolvedValue({
+        id: "client-1",
+        userId: "client-user-1",
+        user: { email: "danisan@example.com", firstName: "Yusuf" },
+      });
+      (prisma as unknown as { user: { findUnique: jest.Mock } }).user = {
+        findUnique: jest.fn().mockResolvedValue({ firstName: "Ceren", lastName: "Rodoplu" }),
+      };
+
+      await expect(withMailer.send("dyt-user-1", "plan-1")).resolves.toMatchObject({ status: "ACTIVE" });
+      expect(mailer.dietPlanReady).toHaveBeenCalledWith(
+        "danisan@example.com",
+        expect.objectContaining({ clientFirstName: "Yusuf", dietitianName: "Dyt. Ceren Rodoplu", planTitle: "Test Planı" }),
+      );
+
+      mailer.dietPlanReady.mockRejectedValue(new Error("mail down"));
+      arrangeSendable();
+      await expect(withMailer.send("dyt-user-1", "plan-1")).resolves.toMatchObject({ status: "ACTIVE" });
+    });
+
     it("bildirim hata verse de plan gönderilmiş sayılır", async () => {
       arrangeSendable();
       notifications.create.mockRejectedValue(new Error("push down"));

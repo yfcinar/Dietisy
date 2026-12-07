@@ -24,6 +24,7 @@ import type {
   UpdateDietPlanMealItemInput,
 } from "@dietisy/shared";
 import { PrismaService } from "../prisma/prisma.service";
+import { MailNotifier } from "../mail/mail.notifier";
 import { NotificationsService } from "../notifications/notifications.service";
 import { AccessLogService } from "../access-log/access-log.service";
 import {
@@ -90,6 +91,8 @@ export class DietPlansService {
     private readonly notifications: NotificationsService,
     // KVKK erişim kaydı; opsiyonel (birim testlerde verilmeden de kurulabilir).
     private readonly accessLog?: AccessLogService,
+    // Olay e-postaları; opsiyonel (birim testlerde verilmeden de kurulabilir).
+    private readonly mailer?: MailNotifier,
   ) {}
 
   async create(dietitianUserId: string, input: CreateDietPlanInput): Promise<DietPlanSummary> {
@@ -728,8 +731,35 @@ export class DietPlansService {
     } catch (error) {
       this.logger.warn(`Diyet planı bildirimi gönderilemedi (planId=${plan.id}): ${(error as Error).message}`);
     }
+    await this.emailPlanToClient(dietitianUserId, plan);
 
     return toDietPlanSummary(sent);
+  }
+
+  // Danışana "yeni planın hazır" e-postası; en iyi çaba, hata plan gönderimini etkilemez.
+  private async emailPlanToClient(
+    dietitianUserId: string,
+    plan: { id: string; clientId: string | null; title: string; targetCalories: number | null; startDate: Date },
+  ): Promise<void> {
+    if (!this.mailer || !plan.clientId) return;
+    try {
+      const [client, dietitian] = await Promise.all([
+        this.prisma.clientProfile.findUnique({ where: { id: plan.clientId }, include: { user: true } }),
+        this.prisma.user.findUnique({ where: { id: dietitianUserId } }),
+      ]);
+      if (!client?.user || !dietitian) return;
+      await this.mailer.dietPlanReady(client.user.email, {
+        clientFirstName: client.user.firstName,
+        dietitianName: `Dyt. ${dietitian.firstName} ${dietitian.lastName}`,
+        planTitle: plan.title,
+        targetCalories: plan.targetCalories,
+        startDate: new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Istanbul" }).format(
+          plan.startDate,
+        ),
+      });
+    } catch (error) {
+      this.logger.warn(`Plan e-postası hazırlanamadı (planId=${plan.id}): ${(error as Error).message}`);
+    }
   }
 
   async duplicateForNewCalorieTarget(
