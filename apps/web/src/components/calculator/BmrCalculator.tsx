@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { AlertTriangle, ArrowLeft, Copy, Share2, X } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Calculator, Copy, Flame, RotateCcw, Share2, Target, X } from "lucide-react";
 import {
   BMR_ACTIVITY_MAX,
   BMR_ACTIVITY_MIN,
@@ -15,55 +15,53 @@ import {
 } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 const ACTIVITY_PRESETS: Array<{ value: number; label: string }> = [
   { value: 1, label: "Bazal" },
   { value: 1.2, label: "Hareketsiz" },
-  { value: 1.375, label: "Hafif" },
-  { value: 1.55, label: "Orta" },
+  { value: 1.375, label: "Hafif aktif" },
+  { value: 1.55, label: "Orta aktif" },
   { value: 1.725, label: "Aktif" },
   { value: 1.9, label: "Çok aktif" },
 ];
 
 const BMI_TONE: Record<BmrBmiCategory, string> = {
-  UNDERWEIGHT: "bg-sky-600 text-white",
-  NORMAL: "bg-primary text-primary-foreground",
-  OVERWEIGHT: "bg-amber-600 text-white",
-  OBESE_1: "bg-orange-700 text-white",
-  OBESE_2: "bg-red-700 text-white",
-  OBESE_3: "bg-red-900 text-white",
+  UNDERWEIGHT: "text-sky-700 bg-sky-100",
+  NORMAL: "text-emerald-800 bg-emerald-100",
+  OVERWEIGHT: "text-amber-800 bg-amber-100",
+  OBESE_1: "text-orange-800 bg-orange-100",
+  OBESE_2: "text-red-800 bg-red-100",
+  OBESE_3: "text-red-900 bg-red-200",
 };
 
+// BKİ ölçeği: 15-40 arasını DSÖ sınıflarına böler.
+const BMI_SCALE = { min: 15, max: 40 };
+const BMI_SEGMENTS = [
+  { upTo: 18.5, color: "bg-sky-500" },
+  { upTo: 25, color: "bg-emerald-500" },
+  { upTo: 30, color: "bg-amber-500" },
+  { upTo: 35, color: "bg-orange-500" },
+  { upTo: 40, color: "bg-red-500" },
+];
+
 const fmt = (value: number, digits = 1) => value.toLocaleString("tr-TR", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+const kcal = (value: number) => Math.round(value).toLocaleString("tr-TR");
 
-function Pill({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <span className={cn("inline-block rounded-full px-3.5 py-1 text-sm font-bold tabular", className)}>{children}</span>;
+function presetLabel(factor: number): string {
+  const nearest = ACTIVITY_PRESETS.reduce((best, p) => (Math.abs(p.value - factor) < Math.abs(best.value - factor) ? p : best));
+  return Math.abs(nearest.value - factor) < 0.06 ? nearest.label : "Özel";
 }
-
-function FieldRow({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:grid-cols-[1fr_auto]">
-      <span className="text-right text-sm font-semibold text-foreground/80">{label}</span>
-      <div className="w-32">{children}</div>
-    </div>
-  );
-}
-
-const numberInput =
-  "h-10 w-full rounded-lg border border-transparent bg-sage/60 px-3 text-center text-base font-bold tabular text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/20";
 
 function resultText(input: BmrCalculatorInput, result: BmrCalculatorResult): string {
-  const lines = [
+  return [
     `Dietisy BMH hesabı — ${input.gender === "MALE" ? "Erkek" : "Kadın"}, ${input.age} yaş, ${input.heightCm} cm, ${input.weightKg} kg, FA ${fmt(input.activityFactor, 2)}`,
     `BKİ: ${fmt(result.bmi, 2)} kg/m² (${BMR_BMI_CATEGORY_LABELS[result.bmiCategory]})`,
     `İdeal ağırlık: ${fmt(result.idealWeightKg, 2)} kg`,
     ...result.formulas.map((f) => `${f.label}: ${fmt(f.kcal)} kcal`),
     `Ortalama: ${fmt(result.averageKcal)} kcal`,
     "dietisy.com/kalori-hesaplama",
-  ];
-  return lines.join("\n");
+  ].join("\n");
 }
 
 // Sonucu markalı bir görsele çizer (paylaşmak için PNG).
@@ -128,6 +126,70 @@ async function buildShareImage(input: BmrCalculatorInput, result: BmrCalculatorR
   return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), "image/png"));
 }
 
+// Sayı girişi: üstte etiket, ortada büyük değer, sağda birim. Mobilde dokunması kolay (44 px+).
+function NumberField({
+  label,
+  unit,
+  value,
+  onChange,
+  placeholder,
+  inputMode = "decimal",
+}: {
+  label: string;
+  unit: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder: string;
+  inputMode?: "decimal" | "numeric";
+}) {
+  return (
+    <label className="group block min-w-0 rounded-2xl border bg-background/60 px-3.5 pb-2.5 pt-2 transition-colors focus-within:border-primary focus-within:bg-card focus-within:ring-2 focus-within:ring-primary/15">
+      <span className="block text-[11px] font-bold uppercase tracking-wide text-muted-foreground">{label}</span>
+      <span className="mt-0.5 flex items-baseline gap-1.5">
+        <input
+          inputMode={inputMode}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={placeholder}
+          aria-label={label}
+          className="w-full min-w-0 bg-transparent font-display text-2xl font-bold tabular text-foreground outline-none placeholder:text-muted-foreground/40"
+        />
+        <span className="shrink-0 text-xs font-semibold text-muted-foreground">{unit}</span>
+      </span>
+    </label>
+  );
+}
+
+function BmiGauge({ bmi }: { bmi: number }) {
+  const span = BMI_SCALE.max - BMI_SCALE.min;
+  const position = Math.min(100, Math.max(0, ((bmi - BMI_SCALE.min) / span) * 100));
+  let previous = BMI_SCALE.min;
+  return (
+    <div className="mt-3">
+      <div className="relative">
+        <div className="flex h-2.5 overflow-hidden rounded-full">
+          {BMI_SEGMENTS.map((segment) => {
+            const width = ((segment.upTo - previous) / span) * 100;
+            previous = segment.upTo;
+            return <div key={segment.upTo} className={segment.color} style={{ width: `${width}%` }} />;
+          })}
+        </div>
+        <div className="absolute -top-1 -translate-x-1/2" style={{ left: `${position}%` }} aria-hidden>
+          <div className="h-[18px] w-[18px] rounded-full border-[3px] border-white bg-forest shadow" />
+        </div>
+      </div>
+      <div className="mt-1.5 flex justify-between text-[10px] font-semibold text-muted-foreground tabular">
+        <span>15</span>
+        <span>18,5</span>
+        <span>25</span>
+        <span>30</span>
+        <span>35</span>
+        <span>40</span>
+      </div>
+    </div>
+  );
+}
+
 // Herkese açık BMH hesaplayıcı: beş formül yan yana, FA katsayısıyla. Hesap API'de yapılır.
 export function BmrCalculator() {
   const [age, setAge] = useState("");
@@ -139,6 +201,7 @@ export function BmrCalculator() {
   const [submitted, setSubmitted] = useState<BmrCalculatorInput | null>(null);
   const [warningClosed, setWarningClosed] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
 
   const query = trpc.calculator.bmr.useQuery(submitted as BmrCalculatorInput, {
     enabled: submitted !== null,
@@ -146,6 +209,13 @@ export function BmrCalculator() {
     retry: false,
   });
   const result = query.data;
+
+  // Sonuç geldiğinde (özellikle mobilde, sonuç formun altında) görünür alana kaydır.
+  useEffect(() => {
+    if (result && resultRef.current) {
+      resultRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [result]);
 
   function parseForm(overrides: Partial<{ weight: string }> = {}): BmrCalculatorInput | null {
     const parsed = BmrCalculatorInputSchema.safeParse({
@@ -224,199 +294,255 @@ export function BmrCalculator() {
     setNotice("Görsel indirildi.");
   }
 
-  return (
-    <div className="grid gap-5 lg:grid-cols-2 lg:items-start">
-      <Card className="rounded-3xl p-5 sm:p-6">
-        <h2 className="text-lg font-bold text-foreground">BMH hesaplama</h2>
-        <p className="mb-4 text-sm text-muted-foreground">Yaş, boy, kilo ve fiziksel aktivite düzeyi</p>
-        <form onSubmit={onSubmit} className="space-y-4 border-t pt-5" aria-label="BMH hesaplayıcı">
-          <FieldRow label="Yaş (yıl)">
-            <input aria-label="Yaş" inputMode="numeric" value={age} onChange={(e) => setAge(e.target.value)} className={numberInput} placeholder="23" />
-          </FieldRow>
-          <FieldRow label="Boy (cm)">
-            <input aria-label="Boy" inputMode="decimal" value={height} onChange={(e) => setHeight(e.target.value)} className={numberInput} placeholder="167" />
-          </FieldRow>
-          <FieldRow label="Ağırlık (kg)">
-            <input aria-label="Ağırlık" inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} className={numberInput} placeholder="70" />
-          </FieldRow>
-          <FieldRow label="FA katsayısı">
-            <input
-              aria-label="FA katsayısı"
-              inputMode="decimal"
-              value={String(factor).replace(".", ",")}
-              onChange={(e) => {
-                const value = Number(e.target.value.replace(",", "."));
-                if (!Number.isNaN(value)) setFactor(Math.min(BMR_ACTIVITY_MAX, Math.max(BMR_ACTIVITY_MIN, value)));
-              }}
-              className={numberInput}
-            />
-          </FieldRow>
+  const kcals = result?.formulas.map((f) => f.kcal) ?? [];
+  const minKcal = Math.min(...kcals);
+  const maxKcal = Math.max(...kcals);
 
-          <div>
+  return (
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-start">
+      {/* ── Giriş paneli ── */}
+      <section className="min-w-0 rounded-3xl border border-forest/10 bg-card p-5 shadow-sm sm:p-7 lg:sticky lg:top-24">
+        <div className="mb-5 flex items-center gap-3">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-sage text-primary">
+            <Calculator className="h-5 w-5" />
+          </span>
+          <div className="min-w-0">
+            <h2 className="text-lg font-bold leading-tight text-foreground">BMH hesaplama</h2>
+            <p className="text-sm text-muted-foreground">Yaş, boy, kilo ve aktivite düzeyin</p>
+          </div>
+        </div>
+
+        <form onSubmit={onSubmit} className="space-y-5" aria-label="BMH hesaplayıcı">
+          <div className="grid grid-cols-2 gap-1.5 rounded-2xl bg-muted p-1.5" role="group" aria-label="Cinsiyet">
+            {(["MALE", "FEMALE"] as const).map((value) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={gender === value}
+                onClick={() => setGender(value)}
+                className={cn(
+                  "h-11 rounded-xl text-sm font-bold transition-all",
+                  gender === value ? "bg-card text-primary shadow-sm ring-1 ring-forest/10" : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {value === "MALE" ? "Erkek" : "Kadın"}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-3 gap-2.5">
+            <NumberField label="Yaş" unit="yıl" value={age} onChange={setAge} placeholder="23" inputMode="numeric" />
+            <NumberField label="Boy" unit="cm" value={height} onChange={setHeight} placeholder="167" />
+            <NumberField label="Kilo" unit="kg" value={weight} onChange={setWeight} placeholder="70" />
+          </div>
+
+          <div className="rounded-2xl border bg-background/60 p-4">
+            <div className="flex items-end justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Fiziksel aktivite katsayısı</p>
+                <p className="mt-0.5 truncate text-sm font-semibold text-primary">{presetLabel(factor)}</p>
+              </div>
+              <input
+                aria-label="FA katsayısı"
+                inputMode="decimal"
+                value={String(factor).replace(".", ",")}
+                onChange={(e) => {
+                  const value = Number(e.target.value.replace(",", "."));
+                  if (!Number.isNaN(value)) setFactor(Math.min(BMR_ACTIVITY_MAX, Math.max(BMR_ACTIVITY_MIN, value)));
+                }}
+                className="w-20 shrink-0 rounded-xl border bg-card px-2 py-1 text-center font-display text-2xl font-bold tabular text-foreground outline-none focus:border-primary"
+              />
+            </div>
             <input
               type="range"
               aria-label="Fiziksel aktivite katsayısı"
               min={BMR_ACTIVITY_MIN}
               max={BMR_ACTIVITY_MAX}
-              step={0.05}
+              step={0.025}
               value={factor}
               onChange={(e) => setFactor(Number(e.target.value))}
-              className="w-full accent-primary"
+              className="mt-3 h-2 w-full cursor-pointer accent-primary"
             />
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {ACTIVITY_PRESETS.map((preset) => (
-                <button
-                  key={preset.value}
-                  type="button"
-                  onClick={() => setFactor(preset.value)}
-                  aria-pressed={factor === preset.value}
-                  className={cn(
-                    "rounded-full border px-2.5 py-1 text-xs font-semibold",
-                    factor === preset.value ? "border-primary bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:border-primary/50",
-                  )}
-                >
-                  {preset.value.toLocaleString("tr-TR")} · {preset.label}
-                </button>
-              ))}
+            <div className="-mx-4 mt-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+              <div className="flex w-max gap-1.5">
+                {ACTIVITY_PRESETS.map((preset) => (
+                  <button
+                    key={preset.value}
+                    type="button"
+                    onClick={() => setFactor(preset.value)}
+                    aria-pressed={factor === preset.value}
+                    className={cn(
+                      "shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors",
+                      factor === preset.value ? "border-primary bg-primary text-primary-foreground" : "bg-card text-muted-foreground hover:border-primary/50",
+                    )}
+                  >
+                    {preset.value.toLocaleString("tr-TR")} · {preset.label}
+                  </button>
+                ))}
+              </div>
             </div>
-            <p className="mt-1.5 text-xs text-muted-foreground">1,0 = yalnızca bazal metabolizma. Hareket arttıkça katsayı yükselir.</p>
-          </div>
-
-          <div className="flex items-center justify-center gap-3">
-            <span className="text-sm font-semibold text-foreground/80">Cinsiyet</span>
-            <div className="flex overflow-hidden rounded-full border" role="group" aria-label="Cinsiyet">
-              {(["MALE", "FEMALE"] as const).map((value) => (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={gender === value}
-                  onClick={() => setGender(value)}
-                  className={cn("px-5 py-1.5 text-sm font-semibold", gender === value ? "bg-primary text-primary-foreground" : "bg-card text-muted-foreground")}
-                >
-                  {value === "MALE" ? "Erkek" : "Kadın"}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="text-center">
-            <button type="button" onClick={clearAll} className="text-sm font-semibold text-destructive hover:underline">
-              Temizle
-            </button>
+            <p className="mt-2 text-xs text-muted-foreground">1,0 yalnızca bazal metabolizmadır; hareket arttıkça katsayı yükselir.</p>
           </div>
 
           {formError && (
-            <p role="alert" className="text-center text-sm font-medium text-destructive">
+            <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
               {formError}
             </p>
           )}
-          <Button type="submit" size="lg" className="h-12 w-full rounded-xl bg-forest text-base font-extrabold tracking-wide text-forest-foreground hover:bg-forest/90" disabled={query.isFetching}>
-            {query.isFetching ? "HESAPLANIYOR..." : "HESAPLA"}
-          </Button>
+
+          <div className="flex gap-2.5">
+            <Button type="submit" size="lg" className="h-13 min-h-[3.25rem] flex-1 rounded-2xl bg-forest text-base font-extrabold tracking-wide text-forest-foreground shadow-md shadow-forest/20 hover:bg-forest/90" disabled={query.isFetching}>
+              {query.isFetching ? "Hesaplanıyor..." : "Hesapla"}
+            </Button>
+            <Button type="button" variant="outline" size="lg" onClick={clearAll} aria-label="Temizle" className="min-h-[3.25rem] rounded-2xl px-4">
+              <RotateCcw className="h-4 w-4" />
+            </Button>
+          </div>
         </form>
-      </Card>
+      </section>
 
-      <Card className="rounded-3xl p-5 sm:p-6" aria-live="polite">
-        <h2 className="text-lg font-bold text-foreground">Hesaplama çıktısı</h2>
-        <p className="mb-4 text-sm text-muted-foreground">BKİ, ideal kilo ve BMH formül sonuçları</p>
-
+      {/* ── Sonuç paneli ── */}
+      <section ref={resultRef} className="min-w-0 scroll-mt-20" aria-live="polite">
         {query.isError && (
-          <p role="alert" className="border-t pt-5 text-sm font-medium text-destructive">
+          <p role="alert" className="rounded-3xl border border-red-200 bg-red-50 p-5 text-sm font-medium text-red-700">
             Hesaplama şu an yapılamadı, lütfen biraz sonra tekrar dene.
           </p>
         )}
 
         {!result && !query.isError && (
-          <p className="border-t pt-6 text-sm text-muted-foreground">
-            Değerleri girip <b>HESAPLA</b>'ya bas, beş formülün sonucu burada görünecek.
-          </p>
+          <div className="flex min-h-[16rem] flex-col items-center justify-center rounded-3xl border border-dashed border-forest/20 bg-sage/40 p-8 text-center">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-card text-primary shadow-sm">
+              <Flame className="h-7 w-7" />
+            </span>
+            <p className="mt-4 font-display text-lg font-bold text-foreground">Sonuçların burada görünecek</p>
+            <p className="mt-1 max-w-xs text-sm text-muted-foreground">
+              Değerleri girip <b>Hesapla</b>'ya bas: beş formülün sonucu, BKİ'n ve ideal kilon birkaç saniyede hazır.
+            </p>
+          </div>
         )}
 
         {result && submitted && (
-          <div className="space-y-4 border-t pt-5">
-            {!warningClosed && (
-              <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
-                <p className="flex items-center gap-2 font-bold">
-                  <AlertTriangle className="h-4 w-4" /> Önemli uyarı
-                </p>
-                <p className="mt-1.5 leading-relaxed">
-                  Hesap yalnızca <b>"Ağırlık"</b> alanındaki kiloya göre yapılır. İdeal kiloyla hesaplamak için ideal ağırlığın yanındaki <b>Aktar</b> düğmesine bas.
-                </p>
-                <button type="button" onClick={() => setWarningClosed(true)} className="mt-2 rounded-full border border-amber-400 px-3 py-1 text-xs font-semibold hover:bg-amber-100">
-                  Anladım, kapat
-                </button>
-              </div>
-            )}
-
-            <dl className="space-y-3 text-sm">
-              <div className="flex items-center justify-between gap-3">
-                <dt className="font-semibold text-foreground/80">BKİ</dt>
-                <dd className="flex items-center gap-2">
-                  <Pill className={BMI_TONE[result.bmiCategory]}>{fmt(result.bmi, 2)} kg/m²</Pill>
-                  <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-muted-foreground">{BMR_BMI_CATEGORY_LABELS[result.bmiCategory]}</span>
-                </dd>
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <dt className="font-semibold text-foreground/80">İdeal ağırlık</dt>
-                <dd className="flex items-center gap-2">
-                  <Pill className="bg-primary text-primary-foreground">{fmt(result.idealWeightKg, 2)} kg</Pill>
-                  <button
-                    type="button"
-                    onClick={transferIdealWeight}
-                    className="inline-flex items-center gap-1 rounded-full border border-primary/30 bg-sage px-2.5 py-1 text-xs font-semibold text-primary hover:bg-sage/70"
-                  >
-                    <ArrowLeft className="h-3 w-3" /> Aktar
-                  </button>
-                </dd>
-              </div>
-              <p className="text-right text-xs text-muted-foreground">
-                Sağlıklı aralık (BKİ 18,5–24,9): {fmt(result.healthyWeightMinKg)}–{fmt(result.healthyWeightMaxKg)} kg
+          <div className="space-y-4">
+            {/* Ana sonuç */}
+            <div className="relative overflow-hidden rounded-3xl bg-forest p-6 text-forest-foreground sm:p-7">
+              <div aria-hidden className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-lime/20 blur-3xl" />
+              <p className="text-[11px] font-bold uppercase tracking-widest text-lime">
+                {result.activityFactor === 1 ? "Bazal metabolizma (ortalama)" : "Günlük enerji ihtiyacı (ortalama)"}
               </p>
-            </dl>
+              <p className="mt-2 font-display text-6xl font-extrabold leading-none tracking-tight tabular sm:text-7xl">
+                {kcal(result.averageKcal)}
+                <span className="ml-2 text-xl font-bold text-lime sm:text-2xl">kcal</span>
+              </p>
+              <p className="mt-3 text-sm text-forest-foreground/75">
+                Beş formülün ortalaması · aralık {kcal(minKcal)}–{kcal(maxKcal)} kcal · FA {fmt(result.activityFactor, 2)}
+              </p>
+            </div>
 
-            <div className="space-y-2.5 border-t pt-4">
-              {result.formulas.map((formula) => (
-                <div key={formula.key} className="flex items-center justify-between gap-3" title={formula.basis}>
-                  <span className="text-sm font-semibold text-foreground/80">{formula.label}:</span>
-                  <Pill className="bg-primary text-primary-foreground">{fmt(formula.kcal)} kcal</Pill>
+            {/* BKİ ve ideal kilo */}
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="min-w-0 rounded-3xl border bg-card p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Vücut kitle indeksi</p>
+                  <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-bold", BMI_TONE[result.bmiCategory])}>
+                    {BMR_BMI_CATEGORY_LABELS[result.bmiCategory]}
+                  </span>
                 </div>
-              ))}
-            </div>
+                <p className="mt-1 font-display text-4xl font-extrabold tabular text-foreground">
+                  {fmt(result.bmi, 1)} <span className="text-sm font-semibold text-muted-foreground">kg/m²</span>
+                </p>
+                <BmiGauge bmi={result.bmi} />
+              </div>
 
-            <div className="flex items-center justify-between gap-3 border-t pt-4">
-              <span className="text-sm font-extrabold text-foreground">Ortalama:</span>
-              <Pill className="bg-forest text-lime">{fmt(result.averageKcal)} kcal</Pill>
-            </div>
-            <p className="text-xs text-muted-foreground">
-              Değerler BMH × FA katsayısı ({fmt(result.activityFactor, 2)}). Formül adının üzerine gelince dayanağını görürsün.
-            </p>
-
-            <Button asChild size="lg" className="h-12 w-full rounded-xl text-base font-bold">
-              <Link href="/kayit?rol=danisan">Kişiye özel hedef ve menü: ücretsiz kaydol</Link>
-            </Button>
-
-            <div className="grid grid-cols-2 gap-3">
-              <Button variant="outline" className="rounded-xl" onClick={copyResult}>
-                <Copy className="mr-2 h-4 w-4" /> Sonucu kopyala
-              </Button>
-              <Button variant="outline" className="rounded-xl" onClick={shareImage}>
-                <Share2 className="mr-2 h-4 w-4" /> Görsel paylaş
-              </Button>
-            </div>
-            {notice && (
-              <p className="flex items-center justify-between text-xs text-primary">
-                {notice}
-                <button type="button" aria-label="Kapat" onClick={() => setNotice(null)}>
-                  <X className="h-3.5 w-3.5" />
+              <div className="min-w-0 rounded-3xl border bg-card p-5">
+                <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
+                  <Target className="h-3.5 w-3.5" /> İdeal ağırlık
+                </p>
+                <p className="mt-1 font-display text-4xl font-extrabold tabular text-foreground">
+                  {fmt(result.idealWeightKg, 1)} <span className="text-sm font-semibold text-muted-foreground">kg</span>
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Sağlıklı aralık: {fmt(result.healthyWeightMinKg)}–{fmt(result.healthyWeightMaxKg)} kg
+                </p>
+                <button
+                  type="button"
+                  onClick={transferIdealWeight}
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-sage px-3 py-1.5 text-xs font-bold text-primary transition-colors hover:bg-sage/70"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" /> İdeal kiloyla yeniden hesapla
                 </button>
-              </p>
+              </div>
+            </div>
+
+            {/* Formül sonuçları */}
+            <div className="rounded-3xl border bg-card p-5">
+              <p className="text-[11px] font-bold uppercase tracking-wide text-muted-foreground">Formül sonuçları</p>
+              <ul className="mt-3 space-y-3.5">
+                {result.formulas.map((formula) => {
+                  const width = 38 + (maxKcal === minKcal ? 62 : ((formula.kcal - minKcal) / (maxKcal - minKcal)) * 62);
+                  return (
+                    <li key={formula.key} title={formula.basis}>
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span className="text-sm font-semibold text-foreground">{formula.label}</span>
+                        <span className="font-display text-lg font-bold tabular text-foreground">
+                          {kcal(formula.kcal)} <span className="text-xs font-semibold text-muted-foreground">kcal</span>
+                        </span>
+                      </div>
+                      <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-muted">
+                        <div className="h-full rounded-full bg-gradient-to-r from-primary/70 to-primary" style={{ width: `${width}%` }} />
+                      </div>
+                      <p className="mt-1 text-[11px] leading-snug text-muted-foreground">{formula.basis}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            {!warningClosed && (
+              <div className="flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+                <p className="min-w-0 flex-1 leading-relaxed">
+                  Hesap yalnızca girdiğin <b>kiloya</b> göre yapılır. İdeal kiloyla görmek için yukarıdaki{" "}
+                  <b>"İdeal kiloyla yeniden hesapla"</b> düğmesini kullan.
+                </p>
+                <button type="button" aria-label="Uyarıyı kapat" onClick={() => setWarningClosed(true)} className="shrink-0 rounded-full p-1 hover:bg-amber-100">
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
             )}
-            <p className="text-xs text-muted-foreground">
+
+            {/* Eylemler */}
+            <div className="rounded-3xl bg-sage p-5">
+              <p className="font-display text-lg font-bold leading-snug text-foreground">Bu sadece bir başlangıç tahmini</p>
+              <p className="mt-1 text-sm text-foreground/75">
+                Ücretsiz kaydol, değerlerini profilinde sakla ve kişiye özel hedefini onaylı bir diyetisyenle belirle.
+              </p>
+              <Button asChild size="lg" className="mt-4 h-12 w-full rounded-2xl text-base font-bold">
+                <Link href="/kayit?rol=danisan">Ücretsiz kaydol</Link>
+              </Button>
+              <div className="mt-3 grid grid-cols-2 gap-2.5">
+                <Button variant="outline" className="h-11 rounded-2xl bg-card" onClick={copyResult}>
+                  <Copy className="mr-2 h-4 w-4" /> Kopyala
+                </Button>
+                <Button variant="outline" className="h-11 rounded-2xl bg-card" onClick={shareImage}>
+                  <Share2 className="mr-2 h-4 w-4" /> Görsel paylaş
+                </Button>
+              </div>
+              {notice && (
+                <p className="mt-3 flex items-center justify-between gap-2 text-xs font-semibold text-primary">
+                  {notice}
+                  <button type="button" aria-label="Kapat" onClick={() => setNotice(null)}>
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </p>
+              )}
+            </div>
+
+            <p className="px-1 text-xs leading-relaxed text-muted-foreground">
               Bu hesaplayıcı genel bilgi içindir, tıbbi tavsiye değildir. Hamilelik, emzirme, 18 yaş altı veya bir hastalığın varsa bir diyetisyenle doğrula.
             </p>
           </div>
         )}
-      </Card>
+      </section>
     </div>
   );
 }

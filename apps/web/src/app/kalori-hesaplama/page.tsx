@@ -69,7 +69,7 @@ export default function KaloriHesaplamaPage() {
 
       <header className="max-w-3xl">
         <p className="eyebrow text-primary">Ücretsiz araç</p>
-        <h1 className="mt-2 text-display-lg font-display font-extrabold tracking-tight text-foreground">
+        <h1 className="mt-2 text-display-md font-display font-extrabold tracking-tight text-foreground">
           BMH hesaplama: bazal metabolizma ve günlük kalori ihtiyacı
         </h1>
         <p className="mt-4 text-lg text-foreground/75">
