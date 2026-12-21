@@ -95,5 +95,6 @@ jobs:
           echo "WEB_IMAGE=${{ env.IMAGE_PREFIX }}-web:${{ github.sha }}" >> .env
           docker compose pull api web
           docker compose up -d --remove-orphans
-          docker image prune -f
+          # -a: sha etiketli eski sürümler de silinir (yalnız -f etiketsizleri siler, disk dolar)
+          docker image prune -af
           REMOTE
