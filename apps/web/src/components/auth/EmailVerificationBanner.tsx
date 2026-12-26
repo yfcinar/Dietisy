@@ -16,8 +16,12 @@ export function EmailVerificationBanner() {
   }
 
   async function handleResend() {
-    await resendMutation.mutateAsync();
-    setSent(true);
+    try {
+      await resendMutation.mutateAsync();
+      setSent(true);
+    } catch {
+      // Hata (örn. hız sınırı) mutation'ın error alanından gösterilir.
+    }
   }
 
   return (
@@ -26,7 +30,7 @@ export function EmailVerificationBanner() {
         <span>
           {sent
             ? "Doğrulama e-postası tekrar gönderildi, gelen kutunu kontrol et."
-            : "E-posta adresini henüz doğrulamadın."}
+            : (resendMutation.error?.message ?? "E-posta adresini henüz doğrulamadın.")}
         </span>
         {!sent && (
           <Button

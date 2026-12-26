@@ -21,8 +21,12 @@ export function ForgotPasswordForm() {
   } = useForm<RequestPasswordResetInput>({ resolver: zodResolver(RequestPasswordResetInputSchema) });
 
   async function onSubmit(values: RequestPasswordResetInput) {
-    await requestResetMutation.mutateAsync(values);
-    setSubmitted(true);
+    try {
+      await requestResetMutation.mutateAsync(values);
+      setSubmitted(true);
+    } catch {
+      // Hata (örn. hız sınırı) aşağıda mutation'ın error alanından gösterilir.
+    }
   }
 
   if (submitted) {
@@ -43,6 +47,9 @@ export function ForgotPasswordForm() {
         <Input id="email" type="email" autoComplete="email" {...register("email")} />
         {errors.email && <p className="text-sm text-destructive">{errors.email.message}</p>}
       </div>
+      {requestResetMutation.error && (
+        <p className="text-sm text-destructive">{requestResetMutation.error.message}</p>
+      )}
       <Button type="submit" disabled={isSubmitting} className="w-full">
         {isSubmitting ? "Gönderiliyor..." : "Sıfırlama Bağlantısı Gönder"}
       </Button>

@@ -3,6 +3,16 @@
 > Bu belge, diğer `.md` dosyalarından (CLAUDE, BACKEND, WEB, MOBIL, DATABASE, ROADMAP) **daha günceldir**.
 > Çelişki varsa bu belge geçerlidir. Eski belgeler tasarım niyetini anlatır; burada gerçekte ne olduğu yazılıdır.
 
+## Ekspertiz sonrası (26 Aralık 2026)
+
+Yapılanlar: telefonda açılır menü; gerçek ödeme gelene kadar canlıda satın alma kapalı
+(`apps/web/src/lib/features.ts`); güvenlik başlıkları (`deploy/Caddyfile`); konteyner log sınırı; yedek betiği
+`postgres:16` imajını kullanıyor; şifre sıfırlama ve doğrulama uçlarında hız sınırı (`auth.router.ts`).
+
+Açık kalanlar: KVKK/koşullar metinlerindeki boş alanlar ve hukuki inceleme; yüklenen dosyalara erişim denetimi;
+sunucu dışı yedek; site izleme; sunucu paket güncellemeleri ve yeniden başlatma; Next.js 15 ve multer
+güncellemesi; gerçek ödeme sağlayıcısı; telefonda diyet tablosu; sayfa başlıkları ve paylaşım önizlemesi.
+
 ## Marka: Dietisy (dietisy.com)
 
 Ürün adı **Dietisy**; alan adı `dietisy.com` (global açılım düşünülüyor). Kodda, paket kapsamında

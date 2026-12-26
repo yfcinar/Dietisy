@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { TRPCError } from "@trpc/server";
 import {
   AckResponseSchema,
@@ -15,8 +16,13 @@ import type { Context } from "../trpc/context";
 import { protectedProcedure, publicProcedure, router } from "../trpc/trpc";
 import {
   createIpRateLimitMiddleware,
+  EMAIL_TOKEN_RATE_LIMIT,
   LOGIN_RATE_LIMIT,
+  PASSWORD_RESET_EMAIL_RATE_LIMIT,
+  PASSWORD_RESET_RATE_LIMIT,
+  RATE_LIMIT_MESSAGE,
   REGISTER_RATE_LIMIT,
+  RESEND_VERIFICATION_RATE_LIMIT,
 } from "../trpc/rate-limit.middleware";
 import type { RateLimiterService } from "../rate-limit/rate-limiter.service";
 import type { AuthService } from "./auth.service";
@@ -121,14 +127,22 @@ export function createAuthRouter(authService: AuthService, rateLimiter: RateLimi
     }),
 
     requestPasswordReset: publicProcedure
+      .use(createIpRateLimitMiddleware(rateLimiter, { name: "auth.password-reset", ...PASSWORD_RESET_RATE_LIMIT }))
       .input(RequestPasswordResetInputSchema)
       .output(AckResponseSchema)
       .mutation(async ({ input }) => {
-        await authService.requestPasswordReset(input.email);
+        // Aynı adrese art arda istek gelirse sessizce başarılı dönülür (hesap varlığı sızmasın).
+        // Adres Redis anahtarında açık durmasın diye özetlenir.
+        const emailHash = createHash("sha256").update(input.email.trim().toLowerCase()).digest("hex");
+        const { max, windowSec } = PASSWORD_RESET_EMAIL_RATE_LIMIT;
+        if (await rateLimiter.isAllowed(`ratelimit:auth.password-reset-email:${emailHash}`, max, windowSec)) {
+          await authService.requestPasswordReset(input.email);
+        }
         return { success: true };
       }),
 
     resetPassword: publicProcedure
+      .use(createIpRateLimitMiddleware(rateLimiter, { name: "auth.reset-password", ...EMAIL_TOKEN_RATE_LIMIT }))
       .input(ResetPasswordInputSchema)
       .output(AckResponseSchema)
       .mutation(async ({ input }) => {
@@ -144,6 +158,7 @@ export function createAuthRouter(authService: AuthService, rateLimiter: RateLimi
       }),
 
     verifyEmail: publicProcedure
+      .use(createIpRateLimitMiddleware(rateLimiter, { name: "auth.verify-email", ...EMAIL_TOKEN_RATE_LIMIT }))
       .input(VerifyEmailInputSchema)
       .output(AckResponseSchema)
       .mutation(async ({ input }) => {
@@ -159,6 +174,10 @@ export function createAuthRouter(authService: AuthService, rateLimiter: RateLimi
       }),
 
     resendVerificationEmail: protectedProcedure.output(AckResponseSchema).mutation(async ({ ctx }) => {
+      const { max, windowSec } = RESEND_VERIFICATION_RATE_LIMIT;
+      if (!(await rateLimiter.isAllowed(`ratelimit:auth.resend-verification:${ctx.user.id}`, max, windowSec))) {
+        throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: RATE_LIMIT_MESSAGE });
+      }
       try {
         await authService.sendVerificationEmail(ctx.user.id);
         return { success: true };
