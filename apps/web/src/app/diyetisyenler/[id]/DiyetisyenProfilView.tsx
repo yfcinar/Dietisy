@@ -10,6 +10,7 @@ import { SESSION_MODE_LABELS } from "@dietisy/shared";
 import { TransformationsSection } from "@/components/showcase/TransformationsSection";
 import { trpc } from "@/lib/trpc";
 import { useAuthStore } from "@/lib/auth-store";
+import { ONLINE_PAYMENTS_ENABLED } from "@/lib/features";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
 import { EmptyState } from "@/components/EmptyState";
 import { Badge } from "@/components/ui/badge";
@@ -214,7 +215,11 @@ export function DiyetisyenProfilView() {
               </Badge>
             </div>
             {pkg.description && <p className="text-sm text-muted-foreground">{pkg.description}</p>}
-            {isClient ? (
+            {!ONLINE_PAYMENTS_ENABLED ? (
+              <Button type="button" disabled className="w-full">
+                Online ödeme yakında
+              </Button>
+            ) : isClient ? (
               <Button asChild className="w-full">
                 <Link href={`/danisan/satin-al/${pkg.id}`}>Satın Al</Link>
               </Button>

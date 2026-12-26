@@ -1,8 +1,16 @@
 # Dietisy canlı ortam — sunucuda /opt/dietisy altında çalışır.
 name: dietisy
 
+# Konteyner logları diski doldurmasın
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   postgres:
+    logging: *logging
     image: postgres:16
     restart: unless-stopped
     environment:
@@ -22,6 +30,7 @@ services:
       retries: 20
 
   redis:
+    logging: *logging
     image: redis:7
     restart: unless-stopped
     command: ["redis-server", "--appendonly", "yes"]
@@ -29,6 +38,7 @@ services:
       - redisdata:/data
 
   api:
+    logging: *logging
     image: ${API_IMAGE}
     restart: unless-stopped
     env_file: .env
@@ -51,12 +61,14 @@ services:
       start_period: 60s
 
   web:
+    logging: *logging
     image: ${WEB_IMAGE}
     restart: unless-stopped
     depends_on:
       - api
 
   caddy:
+    logging: *logging
     image: caddy:2
     restart: unless-stopped
     ports:

@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { SESSION_MODE_LABELS } from "@dietisy/shared";
 import { trpc } from "@/lib/trpc";
+import { ONLINE_PAYMENTS_ENABLED } from "@/lib/features";
 import { QueryErrorNotice } from "@/components/QueryErrorNotice";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -67,8 +68,8 @@ export default function SatinAlPage() {
         </p>
       </Card>
 
-      <Button className="mt-6 w-full" disabled={isSubmitting} onClick={handlePurchase}>
-        {isSubmitting ? "Yönlendiriliyor..." : "Satın Al"}
+      <Button className="mt-6 w-full" disabled={!ONLINE_PAYMENTS_ENABLED || isSubmitting} onClick={handlePurchase}>
+        {!ONLINE_PAYMENTS_ENABLED ? "Online ödeme yakında" : isSubmitting ? "Yönlendiriliyor..." : "Satın Al"}
       </Button>
       {error && <p className="mt-3 text-sm text-destructive">{error}</p>}
     </div>

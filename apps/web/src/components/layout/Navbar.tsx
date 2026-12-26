@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BookOpen, Calculator, LogIn, LogOut, Mail, Rss, UserPlus, Users, type LucideIcon } from "lucide-react";
+import { useEffect, useState } from "react";
+import { BookOpen, Calculator, LogIn, LogOut, Mail, Menu, Rss, UserPlus, Users, X, type LucideIcon } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { trpc } from "@/lib/trpc";
 import { PANEL_HREFS } from "@/lib/panel-routes";
@@ -46,6 +47,10 @@ export function Navbar() {
   const { status, user, clearSession } = useAuthStore();
   const logoutMutation = trpc.auth.logout.useMutation();
 
+  // Telefon menüsü: sayfa değişince kapanır
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => setMenuOpen(false), [pathname]);
+
   async function handleLogout() {
     await logoutMutation.mutateAsync();
     clearSession();
@@ -73,9 +78,8 @@ export function Navbar() {
                 title={link.label}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 font-medium transition-colors",
-                  // Telefonda yalnızca "Diyetisyenler" kalır; diğerleri altbilgide
-                  link.href === "/diyetisyenler" ? "flex" : "hidden sm:flex",
+                  // Telefonda bağlantılar açılır menüde
+                  "hidden items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 font-medium transition-colors sm:flex",
                   active
                     ? "bg-sage text-accent-foreground"
                     : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -106,9 +110,10 @@ export function Navbar() {
                   <span className="text-xs text-muted-foreground">{ROLE_LABELS[user.role] ?? user.role}</span>
                 </span>
               </Link>
-              <Button variant="outline" size="sm" onClick={handleLogout} aria-label="Çıkış yap">
-                <LogOut className="h-4 w-4 sm:mr-1.5" />
-                <span className="hidden sm:inline">Çıkış Yap</span>
+              {/* Telefonda çıkış açılır menüde: üst çubuk dar ekranda taşmasın */}
+              <Button variant="outline" size="sm" onClick={handleLogout} className="hidden sm:inline-flex">
+                <LogOut className="mr-1.5 h-4 w-4" />
+                Çıkış Yap
               </Button>
             </div>
           ) : (
@@ -127,8 +132,55 @@ export function Navbar() {
               </Button>
             </div>
           )}
+
+          <Button
+            variant="ghost"
+            size="sm"
+            className="sm:hidden"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? "Menüyü kapat" : "Menüyü aç"}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </Button>
         </div>
       </nav>
+
+      {menuOpen && (
+        <div className="border-t bg-background px-4 py-2 sm:hidden">
+          {LINKS.filter((link) => !link.authOnly || authenticated).map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-foreground hover:bg-muted"
+            >
+              <link.icon className="h-4 w-4 text-muted-foreground" />
+              {link.label}
+            </Link>
+          ))}
+          {authenticated ? (
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="flex w-full items-center gap-3 rounded-lg px-3 py-3 font-medium text-foreground hover:bg-muted"
+            >
+              <LogOut className="h-4 w-4 text-muted-foreground" />
+              Çıkış Yap
+            </button>
+          ) : (
+            <Link
+              href="/giris"
+              onClick={() => setMenuOpen(false)}
+              className="flex items-center gap-3 rounded-lg px-3 py-3 font-medium text-foreground hover:bg-muted"
+            >
+              <LogIn className="h-4 w-4 text-muted-foreground" />
+              Giriş Yap
+            </Link>
+          )}
+        </div>
+      )}
+
     </header>
   );
 }

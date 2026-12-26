@@ -95,6 +95,9 @@ jobs:
           echo "WEB_IMAGE=${{ env.IMAGE_PREFIX }}-web:${{ github.sha }}" >> .env
           docker compose pull api web
           docker compose up -d --remove-orphans
+          # Caddyfile değişikliği konteyneri yeniden başlatmaz; ayrıca yüklenmeli
+          # Konteyner yeni açıldıysa yönetim ucu birkaç saniye geç hazır olur
+          timeout 60 sh -c 'until docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile < /dev/null; do sleep 3; done'
           # -a: sha etiketli eski sürümler de silinir (yalnız -f etiketsizleri siler, disk dolar)
           docker image prune -af
           REMOTE

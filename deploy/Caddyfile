@@ -1,13 +1,27 @@
+(guvenlik) {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-X-Powered-By
+		-Server
+	}
+}
+
 dietisy.com {
+	import guvenlik
 	encode zstd gzip
 	reverse_proxy web:3000
 }
 
 www.dietisy.com {
+	import guvenlik
 	redir https://dietisy.com{uri} permanent
 }
 
 api.dietisy.com {
+	import guvenlik
 	encode zstd gzip
 	reverse_proxy api:4000
 }
